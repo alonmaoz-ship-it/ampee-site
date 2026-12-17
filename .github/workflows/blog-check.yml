@@ -1,0 +1,38 @@
+name: Blog build check
+
+# On every pull request that touches the blog, rebuild it and fail if the
+# committed HTML, feed, sitemap or llms.txt are out of date with content/blog/.
+on:
+  pull_request:
+    paths:
+      - "content/blog/**"
+      - "tools/build_blog.py"
+      - "blog/**"
+      - "sitemap.xml"
+      - "llms.txt"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install markdown==3.7
+      - run: python3 tools/build_blog.py
+      - name: Committed output matches the Markdown sources
+        run: |
+          if ! git diff --exit-code; then
+            echo "::error::Run 'python3 tools/build_blog.py' and commit the result."
+            exit 1
+          fi
+          untracked=$(git ls-files --others --exclude-standard)
+          if [ -n "$untracked" ]; then
+            echo "::error::Build created files that are not committed: $untracked"
+            exit 1
+          fi
