@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/images/HXUj3oLt7V8n59WHMW7hyEulqE.png">
+	<link rel="apple-touch-icon" href="/images/uLYWnzUicDAM5wMpcnsn7UjL3I.png">
+	<link rel="preload" href="/assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/blog/blog.css">
+	<link rel="alternate" type="application/rss+xml" title="ampee blog" href="/blog/feed.xml">
+	<meta name="robots" content="max-image-preview:large">
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){window.dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-RW7BZF4NWE');
+	</script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-RW7BZF4NWE"></script>
+<script>
+(function(){try{
+var c=document.createElement('canvas').getContext('webgl'),x=c&&c.getExtension('WEBGL_debug_renderer_info'),
+g=x?c.getParameter(x.UNMASKED_RENDERER_WEBGL):'',u=navigator.userAgentData,
+s=function(a){new Image().src='https://api.reddgrow.ai/t/a.gif?k=47ce6f30e5c04ecd805564dd6c877940&h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(document.referrer)+'&g='+encodeURIComponent(g)+'&a='+(a||'')};
+u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function(v){s(v.architecture)},function(){s()}):s()
+}catch(e){}})();
+</script>
+	<title>Security at ampee</title>
+	<meta name="description" content="How ampee protects your account, finds and fixes vulnerabilities, how to report a security issue, and how we respond to incidents.">
+	<link rel="canonical" href="https://ampee.io/security/">
+	<meta property="og:site_name" content="ampee">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://ampee.io/security/">
+	<meta property="og:title" content="Security at ampee">
+	<meta property="og:description" content="How ampee protects your account, finds and fixes vulnerabilities, how to report a security issue, and how we respond to incidents.">
+	<meta property="og:image" content="https://ampee.io/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Security at ampee">
+	<meta name="twitter:description" content="How ampee protects your account, finds and fixes vulnerabilities, how to report a security issue, and how we respond to incidents.">
+	<meta name="twitter:image" content="https://ampee.io/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "WebPage",
+ "@id": "https://ampee.io/security/",
+ "url": "https://ampee.io/security/",
+ "name": "Security at ampee",
+ "description": "How ampee protects your account, finds and fixes vulnerabilities, and responds to security incidents.",
+ "publisher": {
+  "@id": "https://ampee.io/#org"
+ }
+}</script><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "ampee",
+   "item": "https://ampee.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Security",
+   "item": "https://ampee.io/security/"
+  }
+ ]
+}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/"><img src="/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png" alt="ampee logo" width="28" height="32"><span>ampee</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#how-it-works">How it works</a>
+      <a href="/#features">Features</a>
+      <a href="/#calculator">Savings Calculator</a>
+      <a href="https://app.ampee.io/pricing">Pricing</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a class="btn-pill" href="/#waitlist">Start Free</a>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+<header class="post-head">
+<p class="eyebrow">Security</p>
+<h1>Security at ampee</h1>
+<p class="lede">ampee connects to your car, your solar system and your charger, so we take the access you give us seriously. This page explains how we protect it, how we find and fix security problems, how to report one to us, and what we do if something goes wrong.</p>
+<p class="byline">Last updated December 2026</p>
+</header>
+<div class="prose">
+<h2>How we protect your account and data</h2>
+<ul>
+<li><strong>No ampee passwords.</strong> You sign in with Tesla, Google or Apple, or with a one-time code we email you. Sessions use signed tokens that we can revoke, and on the web they are kept in secure cookies that page scripts can't read.</li>
+<li><strong>Credentials are encrypted twice.</strong> Vehicle tokens, inverter and energy-monitor credentials, and charger tokens are encrypted by our application before they are stored, on top of encryption at rest for the whole database. For Tesla we use Tesla's own Fleet API sign-in, so we never see your Tesla password, and you can remove ampee's access at any time from Tesla's Third-Party Apps page.</li>
+<li><strong>A locked-down cloud.</strong> ampee runs on Amazon Web Services. Our database is not reachable from the internet, all traffic is encrypted with HTTPS (TLS 1.2 or newer), and a web application firewall with rate limiting sits in front of our API.</li>
+<li><strong>No stored cloud keys in our build system.</strong> Our deploys and automated operations reach AWS with short-lived credentials, and each one gets its own narrowly scoped role.</li>
+<li><strong>Payments stay with the payment providers.</strong> Stripe, Apple and Google Play handle your card details. We only store a subscription reference and your plan status.</li>
+<li><strong>Diagnostics without your personal data.</strong> When the app hits an error we capture a diagnostic report, and any screen replay is masked so it doesn't show your text, location or images.</li>
+</ul>
+<p>Our <a href="https://api.ampee.io/privacy">Privacy Policy</a> lists exactly what we collect and who we share it with.</p>
+
+<h2>Vulnerability management</h2>
+<h3>How we find issues</h3>
+<ul>
+<li>Every change to our backend runs our automated test suite, and a deploy only goes ahead when the suite passes.</li>
+<li>We review our application code and our cloud configuration for security issues, and when a review finds a problem we fix it and add a test so it can't quietly come back.</li>
+<li>Error monitoring and uptime checks run around the clock, and our API's health is checked every minute.</li>
+<li>Reports from users and security researchers go straight to the team (see below).</li>
+</ul>
+<h3>How we prioritize</h3>
+<p>We rank every issue by what it could mean for you. Anything that could expose your data or give someone control of your car or charger comes first and is fixed before other work. Lower-risk issues are scheduled into our regular releases.</p>
+<h3>How we patch</h3>
+<p>Fixes go through the same tested, automated pipeline as every other change. Each release is pinned to an exact build, so we can roll back in minutes if a change misbehaves. Fixes to the mobile app go out as an over-the-air update where possible, so you get them without waiting for an app store release.</p>
+
+<h2>Reporting a vulnerability</h2>
+<p>If you think you've found a security issue in ampee, please email <a href="mailto:support@ampee.io?subject=Security%20report">support@ampee.io</a> with "Security" in the subject line. It helps to include:</p>
+<ul>
+<li>what you found and where (a web address, an app screen, or the app version)</li>
+<li>the steps to reproduce it</li>
+<li>what you think the impact is</li>
+</ul>
+<p>We'll let you know we've received your report and keep you updated while we work on it. While you look into an issue, please:</p>
+<ul>
+<li>only use your own account, and don't access, change or delete anyone else's data</li>
+<li>don't do anything that could disrupt the service or anyone's charging</li>
+<li>give us a reasonable chance to fix the issue before you share it publicly</li>
+</ul>
+
+<h2>Incident response</h2>
+<p>If something goes wrong, here's what we do.</p>
+<ol>
+<li><strong>Detect.</strong> Error monitoring, uptime checks and automated watchers alert us to error spikes and unexpected changes. A health check also looks at each account in the background, so we often spot a problem before you do.</li>
+<li><strong>Contain.</strong> We stop the problem from spreading. Depending on what happened, that can mean rolling back to the last good release, blocking traffic at our firewall, signing out affected sessions, or rotating keys and credentials.</li>
+<li><strong>Fix.</strong> We find the root cause, ship a tested fix, and add checks so the same problem is caught early next time.</li>
+<li><strong>Notify.</strong> If your personal data or account was affected, we'll tell you directly by email without undue delay: what happened, what data was involved, what we've done, and anything you should do. We also notify regulators where the law requires it.</li>
+<li><strong>Follow up.</strong> After every incident we review what happened and make the changes that stop it from happening again.</li>
+</ol>
+
+<h2>Questions</h2>
+<p>For anything about security or your data, email <a href="mailto:support@ampee.io">support@ampee.io</a>.</p>
+</div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a class="brand" href="/"><img src="/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png" alt="ampee logo" width="24" height="28"><span>ampee.io</span></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="https://api.ampee.io/guides">Guides</a>
+      <a href="https://api.ampee.io/faq">FAQ</a>
+      <a href="https://api.ampee.io/about">About</a>
+      <a href="https://api.ampee.io/privacy">Privacy Policy</a>
+      <a href="https://api.ampee.io/terms">Terms</a>
+      <a href="mailto:hello@ampee.io">hello@ampee.io</a>
+      <span>&copy; 2026 ampee</span>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
