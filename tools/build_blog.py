@@ -250,6 +250,7 @@ FOOTER = """<footer class="site-footer">
       <a href="https://api.ampee.io/about">About</a>
       <a href="https://api.ampee.io/privacy">Privacy Policy</a>
       <a href="https://api.ampee.io/terms">Terms</a>
+      <a href="/security/">Security</a>
       <a href="mailto:hello@ampee.io">hello@ampee.io</a>
       <span>&copy; {year} ampee</span>
     </nav>
