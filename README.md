@@ -8,3 +8,7 @@ Articles are Markdown files in `content/blog/` (one file per article; see `conte
 `blog/feed.xml` (RSS) and the blog entries in `sitemap.xml` and `llms.txt`, with BlogPosting, BreadcrumbList and
 (when an article has an "FAQ" section) FAQPage structured data. Commit the sources and the output together; the
 "Blog build check" workflow fails a pull request whose output is out of date. Article images go in `blog/images/`.
+
+Extra structured data for one article: put a JSON-LD object (or a list of them) in
+`content/blog/<same-name-as-the-article>.schema.json`. The build adds it to that
+article's `<head>` after the page's own BlogPosting and BreadcrumbList data.

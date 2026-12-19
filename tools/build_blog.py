@@ -122,7 +122,18 @@ def load_posts() -> list[dict]:
         )
         body_html = md.convert(strip_leading_h1(body))
         words = len(re.findall(r"\w+", body))
+        extra_ld = []
+        sidecar = path.with_suffix(".schema.json")
+        if sidecar.exists():
+            try:
+                data = json.loads(sidecar.read_text(encoding="utf-8"))
+            except json.JSONDecodeError as e:
+                raise BuildError(f"{sidecar.name}: not valid JSON ({e})")
+            extra_ld = data if isinstance(data, list) else [data]
+            if not all(isinstance(d, dict) for d in extra_ld):
+                raise BuildError(f"{sidecar.name}: must be a JSON object or a list of objects")
         posts.append({
+            "extra_ld": extra_ld,
             "slug": slug,
             "title": meta["title"],
             "description": meta["description"],
@@ -347,6 +358,7 @@ def render_post(post: dict, posts: list[dict]) -> str:
     if post["tags"]:
         article_ld["keywords"] = ", ".join(post["tags"])
     ld = [article_ld, crumbs([("ampee", f"{SITE}/"), ("Blog", BLOG_URL), (post["title"], post["url"])])]
+    ld.extend(post["extra_ld"])
     if post["faq"]:
         ld.append({
             "@context": "https://schema.org",
