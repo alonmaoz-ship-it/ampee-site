@@ -13,6 +13,12 @@ Extra structured data for one article: put a JSON-LD object (or a list of them) 
 `content/blog/<same-name-as-the-article>.schema.json`. The build adds it to that
 article's `<head>` after the page's own BlogPosting and BreadcrumbList data.
 
+Every blog page also gets a Markdown copy at `<page>/index.md` (written by the build), linked from its `<head>` with
+`rel="alternate" type="text/markdown"`, so AI agents can read the article without the page around it. The homepage
+and /security/ have hand-written copies (`index.md`, `security/index.md`): update them when you change those pages.
+Every page carries the site-wide Organization JSON-LD (`@id` https://ampee.io/#org, with logo and sameAs links to the
+App Store and Google Play listings); other schema nodes point at it by `@id`.
+
 ## Sitemaps
 `sitemap.xml` (the file robots.txt and Search Console point at) is a sitemap index with one sitemap per page type:
 - `sitemap-blog.xml`: every URL under /blog/. The blog build writes it; don't edit it by hand.
