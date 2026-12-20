@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/images/HXUj3oLt7V8n59WHMW7hyEulqE.png">
+	<link rel="apple-touch-icon" href="/images/uLYWnzUicDAM5wMpcnsn7UjL3I.png">
+	<link rel="preload" href="/assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/blog/blog.css">
+	<link rel="alternate" type="application/rss+xml" title="ampee blog" href="/blog/feed.xml">
+	<meta name="robots" content="max-image-preview:large">
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){window.dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-RW7BZF4NWE');
+	</script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-RW7BZF4NWE"></script>
+<script>
+(function(){try{
+var c=document.createElement('canvas').getContext('webgl'),x=c&&c.getExtension('WEBGL_debug_renderer_info'),
+g=x?c.getParameter(x.UNMASKED_RENDERER_WEBGL):'',u=navigator.userAgentData,
+s=function(a){new Image().src='https://api.reddgrow.ai/t/a.gif?k=47ce6f30e5c04ecd805564dd6c877940&h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(document.referrer)+'&g='+encodeURIComponent(g)+'&a='+(a||'')};
+u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function(v){s(v.architecture)},function(){s()}):s()
+}catch(e){}})();
+</script>
+	<title>Use ampee with Claude, ChatGPT and other AI assistants</title>
+	<meta name="description" content="Connect ampee to Claude, ChatGPT or any MCP client to ask about your solar EV charging and control it. Setup steps, what it can do, and how your account stays safe.">
+	<link rel="canonical" href="https://ampee.io/mcp/">
+	<link rel="alternate" type="text/markdown" href="https://ampee.io/mcp/index.md">
+	<meta property="og:site_name" content="ampee">
+	<meta property="og:type" content="website">
+	<meta property="og:url" content="https://ampee.io/mcp/">
+	<meta property="og:title" content="Use ampee with Claude, ChatGPT and other AI assistants">
+	<meta property="og:description" content="Connect ampee to Claude, ChatGPT or any MCP client to ask about your solar EV charging and control it. Setup steps, what it can do, and how your account stays safe.">
+	<meta property="og:image" content="https://ampee.io/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="Use ampee with Claude, ChatGPT and other AI assistants">
+	<meta name="twitter:description" content="Connect ampee to Claude, ChatGPT or any MCP client to ask about your solar EV charging and control it. Setup steps, what it can do, and how your account stays safe.">
+	<meta name="twitter:image" content="https://ampee.io/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://ampee.io/#org",
+ "name": "ampee",
+ "url": "https://ampee.io/",
+ "logo": {
+  "@type": "ImageObject",
+  "url": "https://ampee.io/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png"
+ },
+ "email": "hello@ampee.io",
+ "sameAs": [
+  "https://apps.apple.com/app/id6787160832",
+  "https://play.google.com/store/apps/details?id=io.ampee.app"
+ ]
+}</script><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "url": "https://ampee.io/mcp/",
+ "headline": "Use ampee with Claude, ChatGPT and other AI assistants",
+ "description": "Connect ampee to Claude, ChatGPT or any MCP client to ask about your solar EV charging and control it. Setup steps, what it can do, and how your account stays safe.",
+ "dateModified": "2026-12-20",
+ "publisher": {
+  "@id": "https://ampee.io/#org"
+ }
+}</script><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "ampee",
+   "item": "https://ampee.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "AI assistants",
+   "item": "https://ampee.io/mcp/"
+  }
+ ]
+}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/"><img src="/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png" alt="ampee logo" width="28" height="32"><span>ampee</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#how-it-works">How it works</a>
+      <a href="/#features">Features</a>
+      <a href="/#calculator">Savings Calculator</a>
+      <a href="https://app.ampee.io/pricing">Pricing</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a class="btn-pill" href="/#waitlist">Start Free</a>
+  </div>
+</header>
+<main class="wrap">
+<article class="post">
+<header class="post-head">
+<p class="eyebrow">AI assistants</p>
+<h1>Use ampee with Claude, ChatGPT and other AI assistants</h1>
+<p class="lede">ampee has an MCP server, so you can connect it to Claude, ChatGPT or any other AI app that supports MCP. Then you can ask how your solar charging is going in plain words, and, if you allow it, have the assistant pause, boost or change charging for you.</p>
+<p class="byline">Last updated December 2026</p>
+</header>
+<div class="prose">
+<h2>What you need</h2>
+<ul>
+<li>An ampee account with your car and your solar set up in the ampee app.</li>
+<li>An AI app that supports remote MCP servers, such as Claude, ChatGPT, Claude Code or Cursor.</li>
+<li>The server address: <code>https://api.ampee.io/mcp</code></li>
+</ul>
+
+<h2>Connect it</h2>
+<h3>Claude (claude.ai, desktop and mobile)</h3>
+<ol>
+<li>Open <strong>Customize</strong>, then <strong>Connectors</strong>, and choose <strong>Add custom connector</strong>.</li>
+<li>Paste <code>https://api.ampee.io/mcp</code> as the server URL and choose <strong>Add</strong>.</li>
+<li>Choose <strong>Connect</strong>, sign in with the email address you use for ampee, and choose what to allow.</li>
+</ol>
+<h3>ChatGPT</h3>
+<ol>
+<li>On the web, open <a href="https://chatgpt.com/plugins">ChatGPT Plugins</a>, select <strong>+</strong> and choose <strong>Add custom MCP server</strong>.</li>
+<li>Name it <strong>ampee</strong>, enter <code>https://api.ampee.io/mcp</code> as the server URL and choose <strong>OAuth</strong> for authentication.</li>
+<li>Confirm the warning, choose <strong>Create as a plugin</strong>, then install it and sign in with the email address you use for ampee.</li>
+</ol>
+<h3>Claude Code</h3>
+<p>Run <code>claude mcp add --transport http ampee https://api.ampee.io/mcp</code>, then type <code>/mcp</code> to sign in.</p>
+<h3>Other apps</h3>
+<p>Add a remote MCP server with the URL <code>https://api.ampee.io/mcp</code> and the Streamable HTTP transport. ampee uses standard OAuth sign-in, so the app opens a browser window for you to sign in.</p>
+
+<h2>What you can ask</h2>
+<ul>
+<li>"Is my car charging from solar right now?"</li>
+<li>"How much did I charge from solar this week, and how much did it save me?"</li>
+<li>"Will tomorrow be sunny enough to charge from solar?"</li>
+<li>"Pause charging." or "Go back to solar-only charging."</li>
+<li>"Charge the car to 80% now." or "Set the solar charge limit to 90%."</li>
+</ul>
+<p>Reading your status, history, savings and the solar forecast uses ampee's latest readings, so it never wakes your car. Changing how your car charges only works if you allow control when you connect, and it uses the same checks as the buttons in the app.</p>
+
+<h2>How your account stays safe</h2>
+<ul>
+<li><strong>You sign in with ampee.</strong> The AI app never sees your email code, your car's account or your solar credentials. It gets its own access that works only with ampee's MCP server.</li>
+<li><strong>You choose what it can do.</strong> When you connect, you can allow reading only, or reading and control.</li>
+<li><strong>It only sees your account.</strong> The assistant can reach your own cars and nothing else.</li>
+<li><strong>Every action is logged, with limits.</strong> ampee records each request an assistant makes and limits how often it can change your charging.</li>
+<li><strong>You can disconnect it at any time.</strong> In the ampee web app, open <strong>Settings</strong>, then <strong>AI assistants</strong>, and choose <strong>Disconnect</strong>. You can also remove the connector in the AI app.</li>
+</ul>
+<p>Read more on our <a href="/security/">security page</a> and in our <a href="https://api.ampee.io/privacy">Privacy Policy</a>.</p>
+
+<h2>Questions</h2>
+<p>Email <a href="mailto:support@ampee.io">support@ampee.io</a> if something doesn't work.</p>
+</div>
+</article>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a class="brand" href="/"><img src="/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png" alt="ampee logo" width="24" height="28"><span>ampee.io</span></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="https://api.ampee.io/guides">Guides</a>
+      <a href="https://api.ampee.io/faq">FAQ</a>
+      <a href="https://api.ampee.io/about">About</a>
+      <a href="https://api.ampee.io/privacy">Privacy Policy</a>
+      <a href="https://api.ampee.io/terms">Terms</a>
+      <a href="/security/">Security</a>
+      <a href="mailto:hello@ampee.io">hello@ampee.io</a>
+      <span>&copy; 2026 ampee</span>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
