@@ -1,5 +1,9 @@
 # ampee: open to search engines and AI assistants.
+# Content-Signal (contentsignals.org) and Content-Usage (IETF aipref) state that
+# search, AI answers and AI training may all use ampee.io.
 User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Content-Usage: search=y, ai-use=y, train-ai=y
 Allow: /
 
 Sitemap: https://ampee.io/sitemap.xml

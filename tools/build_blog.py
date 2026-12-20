@@ -2,7 +2,8 @@
 """Build the ampee.io blog from Markdown.
 
 Source:  content/blog/<slug>.md   (front matter + Markdown body)
-Output:  blog/index.html, blog/<slug>/index.html, blog/feed.xml,
+Output:  blog/index.html, blog/<slug>/index.html, a Markdown copy of each
+         (blog/index.md, blog/<slug>/index.md) for AI agents, blog/feed.xml,
          sitemap-blog.xml, the sitemap index sitemap.xml, and the blog
          entries in llms.txt. Pages outside /blog/ are listed by hand in
          sitemap-pages.xml.
@@ -57,6 +58,8 @@ BLOG_TITLE = "ampee blog"
 BLOG_DESCRIPTION = "Articles from ampee on charging an electric car from your own rooftop solar."
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FAQ_HEADINGS = {"faq", "faqs", "frequently asked questions"}
+IOS_APP = "https://apps.apple.com/app/id6787160832"
+ANDROID_APP = "https://play.google.com/store/apps/details?id=io.ampee.app"
 
 
 class BuildError(Exception):
@@ -148,6 +151,7 @@ def load_posts() -> list[dict]:
             "image_alt": meta.get("image_alt", ""),
             "has_own_image": bool(meta.get("image")),
             "html": body_html,
+            "md": strip_leading_h1(body),
             "words": words,
             "minutes": max(1, math.ceil(words / 220)),
             "faq": extract_faq(body_html),
@@ -275,13 +279,15 @@ def page(*, title: str, description: str, canonical: str, og_type: str, image: s
          ld: list[dict], body: str, extra_head: str = "", blog_current: bool = False,
          noindex: bool = False) -> str:
     robots = '\n\t<meta name="robots" content="noindex">' if noindex else ""
+    markdown_copy = f'\n\t<link rel="alternate" type="text/markdown" href="{esc(canonical)}index.md">'
+    ld = [ORGANIZATION] + ld
     return f"""<!doctype html>
 <html lang="en">
 <head>
 {HEAD_COMMON}
 \t<title>{esc(title)}</title>
 \t<meta name="description" content="{esc(description)}">
-\t<link rel="canonical" href="{esc(canonical)}">{robots}
+\t<link rel="canonical" href="{esc(canonical)}">{markdown_copy}{robots}
 \t<meta property="og:site_name" content="ampee">
 \t<meta property="og:type" content="{og_type}">
 \t<meta property="og:url" content="{esc(canonical)}">
@@ -305,12 +311,27 @@ def page(*, title: str, description: str, canonical: str, og_type: str, image: s
 """
 
 
-ORG = {"@id": f"{SITE}/#org"}
+ORG_ID = f"{SITE}/#org"
+ORG = {"@id": ORG_ID}
+
+# The company behind the site, on every page, so agents can tie each page to one
+# entity. Other nodes (publisher, author) point at it by @id. sameAs lists only
+# ampee's own official profiles (its app store listings).
+ORGANIZATION = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "@id": ORG_ID,
+    "name": "ampee",
+    "url": f"{SITE}/",
+    "logo": {"@type": "ImageObject", "url": f"{SITE}{LOGO}"},
+    "email": "hello@ampee.io",
+    "sameAs": [IOS_APP, ANDROID_APP],
+}
 
 
 def person_or_org(post: dict) -> dict:
     if post["author"] == DEFAULT_AUTHOR:
-        return {"@type": "Organization", "@id": f"{SITE}/#org", "name": "ampee", "url": f"{SITE}/"}
+        return dict(ORG)
     person = {"@type": "Person", "name": post["author"]}
     if post["author_url"]:
         person["url"] = post["author_url"]
@@ -351,8 +372,7 @@ def render_post(post: dict, posts: list[dict]) -> str:
         "inLanguage": "en",
         "wordCount": post["words"],
         "author": person_or_org(post),
-        "publisher": {"@type": "Organization", "@id": f"{SITE}/#org", "name": "ampee",
-                      "url": f"{SITE}/", "logo": {"@type": "ImageObject", "url": abs_url(LOGO)}},
+        "publisher": dict(ORG),
         "image": abs_url(post["image"]),
         "isPartOf": {"@type": "Blog", "@id": f"{BLOG_URL}#blog", "name": BLOG_TITLE, "url": BLOG_URL},
         "about": {"@type": "MobileApplication", "@id": f"{SITE}/#app", "name": "ampee"},
@@ -406,10 +426,11 @@ def render_post(post: dict, posts: list[dict]) -> str:
                 body=body, extra_head=extra_head)
 
 
-def card(post: dict) -> str:
+def card(post: dict, level: int = 3) -> str:
+    """level: the title's heading level, one below the heading the cards sit under."""
     return f"""<a class="card" href="/blog/{post["slug"]}/">
   <p class="card-meta"><time datetime="{post["date"].isoformat()}">{human_date(post["date"])}</time> · {post["minutes"]} min read</p>
-  <h3>{esc(post["title"])}</h3>
+  <h{level}>{esc(post["title"])}</h{level}>
   <p>{esc(post["description"])}</p>
 </a>"""
 
@@ -433,7 +454,8 @@ def render_index(posts: list[dict]) -> str:
     }
     ld = [blog_ld, crumbs([("ampee", f"{SITE}/"), ("Blog", BLOG_URL)])]
     if posts:
-        listing = '<div class="cards">\n' + "\n".join(card(p) for p in posts) + "\n</div>"
+        # The cards sit right under the page's h1, so their titles are h2s.
+        listing = '<div class="cards">\n' + "\n".join(card(p, level=2) for p in posts) + "\n</div>"
     else:
         listing = '<p class="empty">The first articles are on their way.</p>'
     body = f"""<section class="blog-head">
@@ -475,6 +497,28 @@ def render_feed(posts: list[dict]) -> str:
 </channel>
 </rss>
 """
+
+
+# ---------------------------------------------------------------- Markdown copies
+# Each page also exists as Markdown at <page>/index.md, linked from the page's
+# <head> with rel="alternate" type="text/markdown", so an AI agent can read the
+# article without the page around it. (GitHub Pages can't answer an
+# "Accept: text/markdown" request with it, so the link is how agents find it.)
+
+def render_post_md(post: dict) -> str:
+    dates = f'Published {post["date"].isoformat()}'
+    if post["updated"]:
+        dates += f', updated {post["updated"].isoformat()}'
+    lines = [f'# {post["title"]}', "", post["description"], "",
+             f'By {post["author"]}. {dates}.', f'Source: {post["url"]}', "",
+             post["md"].rstrip(), ""]
+    return "\n".join(lines)
+
+
+def render_index_md(posts: list[dict]) -> str:
+    lines = [f"# {BLOG_TITLE}", "", BLOG_DESCRIPTION, "", f"Source: {BLOG_URL}", ""]
+    lines += [f'- [{p["title"]}]({p["url"]}) ({p["date"].isoformat()}): {p["description"]}' for p in posts]
+    return "\n".join(lines) + "\n"
 
 
 # ---------------------------------------------------------------- site files
@@ -551,14 +595,16 @@ def main() -> int:
         return 1
     # Remove pages of articles that were deleted, renamed or set back to draft.
     live = {p["slug"] for p in posts}
-    for old in OUT.glob("*/index.html"):
+    for old in [*OUT.glob("*/index.html"), *OUT.glob("*/index.md")]:
         if old.parent.name not in live:
             old.unlink()
             if not any(old.parent.iterdir()):
                 old.parent.rmdir()
     for p in posts:
         write(OUT / p["slug"] / "index.html", render_post(p, posts))
+        write(OUT / p["slug"] / "index.md", render_post_md(p))
     write(OUT / "index.html", render_index(posts))
+    write(OUT / "index.md", render_index_md(posts))
     write(OUT / "feed.xml", render_feed(posts))
     try:
         update_sitemap(posts)
