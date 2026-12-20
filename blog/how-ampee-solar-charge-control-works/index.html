@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="icon" href="/images/HXUj3oLt7V8n59WHMW7hyEulqE.png">
+	<link rel="apple-touch-icon" href="/images/uLYWnzUicDAM5wMpcnsn7UjL3I.png">
+	<link rel="preload" href="/assets/GrgcKwrN6d3Uz8EwcLHZxwEfC4.woff2" as="font" type="font/woff2" crossorigin>
+	<link rel="stylesheet" href="/blog/blog.css">
+	<link rel="alternate" type="application/rss+xml" title="ampee blog" href="/blog/feed.xml">
+	<meta name="robots" content="max-image-preview:large">
+	<script>
+	  window.dataLayer = window.dataLayer || [];
+	  function gtag(){window.dataLayer.push(arguments);}
+	  gtag('js', new Date());
+	  gtag('config', 'G-RW7BZF4NWE');
+	</script>
+	<script async src="https://www.googletagmanager.com/gtag/js?id=G-RW7BZF4NWE"></script>
+<script>
+(function(){try{
+var c=document.createElement('canvas').getContext('webgl'),x=c&&c.getExtension('WEBGL_debug_renderer_info'),
+g=x?c.getParameter(x.UNMASKED_RENDERER_WEBGL):'',u=navigator.userAgentData,
+s=function(a){new Image().src='https://api.reddgrow.ai/t/a.gif?k=47ce6f30e5c04ecd805564dd6c877940&h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(document.referrer)+'&g='+encodeURIComponent(g)+'&a='+(a||'')};
+u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function(v){s(v.architecture)},function(){s()}):s()
+}catch(e){}})();
+</script>
+	<title>How ampee&#x27;s solar charge control works: the loop, the numbers and the limits | ampee blog</title>
+	<meta name="description" content="ampee recalculates your spare solar every 30 seconds and sets your EV&#x27;s charge current to match. Here is the formula, the default settings, how it handles clouds, home batteries and departure times, and what it won&#x27;t do.">
+	<link rel="canonical" href="https://ampee.io/blog/how-ampee-solar-charge-control-works/">
+	<link rel="alternate" type="text/markdown" href="https://ampee.io/blog/how-ampee-solar-charge-control-works/index.md">
+	<meta property="og:site_name" content="ampee">
+	<meta property="og:type" content="article">
+	<meta property="og:url" content="https://ampee.io/blog/how-ampee-solar-charge-control-works/">
+	<meta property="og:title" content="How ampee&#x27;s solar charge control works: the loop, the numbers and the limits | ampee blog">
+	<meta property="og:description" content="ampee recalculates your spare solar every 30 seconds and sets your EV&#x27;s charge current to match. Here is the formula, the default settings, how it handles clouds, home batteries and departure times, and what it won&#x27;t do.">
+	<meta property="og:image" content="https://ampee.io/assets/IVAd1kq3HBDSqnIAhRdTppRK3o.png">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="How ampee&#x27;s solar charge control works: the loop, the numbers and the limits | ampee blog">
+	<meta name="twitter:description" content="ampee recalculates your spare solar every 30 seconds and sets your EV&#x27;s charge current to match. Here is the formula, the default settings, how it handles clouds, home batteries and departure times, and what it won&#x27;t do.">
+	<meta name="twitter:image" content="https://ampee.io/assets/IVAd1kq3HBDSqnIAhRdTppRK3o.png">
+	<meta property="article:published_time" content="2026-12-20">
+	<meta property="article:modified_time" content="2026-12-20">
+<script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "Organization",
+ "@id": "https://ampee.io/#org",
+ "name": "ampee",
+ "url": "https://ampee.io/",
+ "logo": {
+  "@type": "ImageObject",
+  "url": "https://ampee.io/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png"
+ },
+ "email": "hello@ampee.io",
+ "sameAs": [
+  "https://apps.apple.com/app/id6787160832",
+  "https://play.google.com/store/apps/details?id=io.ampee.app"
+ ]
+}</script><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BlogPosting",
+ "@id": "https://ampee.io/blog/how-ampee-solar-charge-control-works/#article",
+ "mainEntityOfPage": "https://ampee.io/blog/how-ampee-solar-charge-control-works/",
+ "url": "https://ampee.io/blog/how-ampee-solar-charge-control-works/",
+ "headline": "How ampee's solar charge control works: the loop, the numbers and the limits",
+ "description": "ampee recalculates your spare solar every 30 seconds and sets your EV's charge current to match. Here is the formula, the default settings, how it handles clouds, home batteries and departure times, and what it won't do.",
+ "datePublished": "2026-12-20",
+ "dateModified": "2026-12-20",
+ "inLanguage": "en",
+ "wordCount": 1420,
+ "author": {
+  "@id": "https://ampee.io/#org"
+ },
+ "publisher": {
+  "@id": "https://ampee.io/#org"
+ },
+ "image": "https://ampee.io/assets/IVAd1kq3HBDSqnIAhRdTppRK3o.png",
+ "isPartOf": {
+  "@type": "Blog",
+  "@id": "https://ampee.io/blog/#blog",
+  "name": "ampee blog",
+  "url": "https://ampee.io/blog/"
+ },
+ "about": {
+  "@type": "MobileApplication",
+  "@id": "https://ampee.io/#app",
+  "name": "ampee"
+ },
+ "keywords": "How it works, Solar surplus charging"
+}</script><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "ampee",
+   "item": "https://ampee.io/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Blog",
+   "item": "https://ampee.io/blog/"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "How ampee's solar charge control works: the loop, the numbers and the limits",
+   "item": "https://ampee.io/blog/how-ampee-solar-charge-control-works/"
+  }
+ ]
+}</script><script type="application/ld+json">{
+ "@context": "https://schema.org",
+ "@type": "FAQPage",
+ "mainEntity": [
+  {
+   "@type": "Question",
+   "name": "How quickly does ampee react to a cloud?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Within one 30-second pass when solar drops by more than 800 W, provided your solar readings are that fresh. With a 5-minute or 15-minute cloud source, ampee can only react as fast as the readings arrive, which is why a local bridge or an energy monitor gives a closer match."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Does ampee need a home battery?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "No. The car's own battery stores the spare solar. If you do have a home battery, ampee protects it as described above."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "Will the car pull power from the grid?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "ampee aims to take only spare solar, with a 200 W buffer by default, and rounds the current down. Short dips can still draw a little from the grid before the next pass catches them. Departure, Boost, Overnight and Charge to modes use grid power on purpose."
+   }
+  },
+  {
+   "@type": "Question",
+   "name": "What data does ampee use?",
+   "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Your solar and home energy readings and your car's charging state, to run the loop above. ampee's privacy policy lists what it collects and how to delete it, and the security page explains how it is protected."
+   }
+  }
+ ]
+}</script>
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href="/"><img src="/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png" alt="ampee logo" width="28" height="32"><span>ampee</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#how-it-works">How it works</a>
+      <a href="/#features">Features</a>
+      <a href="/#calculator">Savings Calculator</a>
+      <a href="https://app.ampee.io/pricing">Pricing</a>
+      <a href="/blog/">Blog</a>
+    </nav>
+    <a class="btn-pill" href="/#waitlist">Start Free</a>
+  </div>
+</header>
+<main class="wrap">
+<nav class="crumbs" aria-label="Breadcrumb"><a href="/">ampee</a> <span>›</span> <a href="/blog/">Blog</a></nav>
+<article class="post">
+<header class="post-head">
+<p class="tags"><span class="tag">How it works</span><span class="tag">Solar surplus charging</span></p>
+<h1>How ampee&#x27;s solar charge control works: the loop, the numbers and the limits</h1>
+<p class="lede">ampee recalculates your spare solar every 30 seconds and sets your EV&#x27;s charge current to match. Here is the formula, the default settings, how it handles clouds, home batteries and departure times, and what it won&#x27;t do.</p>
+<p class="byline">By The ampee team · <time datetime="2026-12-20">December 20, 2026</time> · 7 min read</p>
+</header>
+<div class="prose">
+<p>ampee is an iPhone and Android app that sets your electric car's charge current to the solar power your home isn't using. Every 30 seconds it reads your solar production and home use, works out the spare power, turns it into amps and sends that to the car or charger. This page sets out exactly how that works, with the default numbers, so you can check what to expect from your own setup.</p>
+<p>The figures below are ampee's defaults as of December 2026. Several of them, such as the buffer and the maximum current, can be changed per car in the app.</p>
+<h2 id="the-control-loop">The control loop</h2>
+<p>ampee runs one loop per car. Each pass:</p>
+<ol>
+<li>Reads the latest solar production and home consumption for your home.</li>
+<li>Works out the spare solar power.</li>
+<li>Turns that power into a whole number of amps.</li>
+<li>Sends the new current to the car (a Tesla) or to the charger (an OCPP 1.6 charger, for any other EV).</li>
+</ol>
+<p>The loop runs every 30 seconds. A Tesla also streams its charging state to ampee through Tesla's Fleet Telemetry, so when the car starts charging the loop runs at once rather than waiting for the next pass. If you press Boost or Resume in the app, ampee acts on it within about 15 seconds.</p>
+<h2 id="how-spare-solar-is-calculated">How spare solar is calculated</h2>
+<p>The spare power is:</p>
+<p>available = solar production − home use − buffer</p>
+<p>The buffer is a small safety margin so a brief dip doesn't pull power from the grid. It defaults to 200 W per car, and you can set it anywhere from 0 to 10,000 W.</p>
+<p>To avoid chasing every flicker of the kettle or the fridge, ampee averages the available power over the last 8 passes. That average is dropped at once when solar jumps or falls by more than 800 W in one pass, or when home use jumps by more than 1,000 W, so a passing cloud or the dryer starting is handled on the next pass instead of minutes later.</p>
+<p>If your energy monitor measures the whole home, including the car, ampee subtracts the car's own draw so it doesn't count the car as house load.</p>
+<h2 id="from-watts-to-amps">From watts to amps</h2>
+<p>ampee divides the available power by your supply's watts per amp and rounds down:</p>
+<ul>
+<li><strong>Single phase:</strong> watts per amp is the supply voltage, 240 V by default.</li>
+<li><strong>Three phase:</strong> watts per amp is √3 × the line voltage, about 693 W per amp at 400 V.</li>
+</ul>
+<p>Rounding down means the car takes slightly less than the spare power, not more. To avoid overshoot, the current rises by at most 4 A per pass and falls by at most 2 A per pass, apart from the sudden drops above. ampee also checks the car's measured power against the setting and corrects a phase setting that is clearly wrong.</p>
+<p>Worked example on a single-phase 240 V home: solar 5,000 W, home use 1,500 W, buffer 200 W. Available is 3,300 W, and 3,300 ÷ 240 = 13.75, so ampee sets 13 A.</p>
+<h2 id="minimum-and-maximum-current">Minimum and maximum current</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum current, OCPP chargers</td>
+<td>6 A (the lowest current the J1772 standard allows)</td>
+</tr>
+<tr>
+<td>Minimum current, Tesla</td>
+<td>down to 2 A</td>
+</tr>
+<tr>
+<td>Maximum current</td>
+<td>48 A, or 32 A on 230 V single-phase homes</td>
+</tr>
+</tbody>
+</table>
+<p>ampee never sends a current outside the car's minimum and maximum.</p>
+<p>When the spare solar falls below the minimum:</p>
+<ul>
+<li><strong>Tesla:</strong> ampee keeps the car at the minimum for up to 10 minutes (20 passes) before stopping, so a dryer cycle or a cloud doesn't end the session.</li>
+<li><strong>OCPP charger:</strong> ampee pauses the charger at 0 A and keeps the session open, then raises the current again when solar returns. It doesn't send a stop, because some chargers lock when told to stop.</li>
+</ul>
+<p>Charging starts again when the spare power covers at least the minimum current. Before waking a sleeping Tesla, ampee waits for that surplus to hold for 150 seconds.</p>
+<h2 id="homes-with-a-battery">Homes with a battery</h2>
+<ul>
+<li>In solar mode, power flowing out of a home battery is always subtracted, so the car never charges from your battery.</li>
+<li>If the battery discharges more than 1,500 W, ampee stops the car's charge on that pass.</li>
+<li>With battery priority on, the battery fills first: the car only gets power beyond what the battery is taking, or, in the strict setting, nothing until the battery reaches its target (90% by default). A battery at 98% or more counts as full.</li>
+<li>Battery assist is an opt-in setting that lets the car take up to 3,000 W from the battery on top of solar.</li>
+</ul>
+<p>With more than one car at a home, ampee splits the spare power between them so their combined draw stays within it.</p>
+<h2 id="charging-modes">Charging modes</h2>
+<ul>
+<li><strong>Solar:</strong> follows spare solar, as above, up to a charge limit of 90% by default.</li>
+<li><strong>Boost:</strong> charges at the maximum current for 30 minutes, then goes back to solar.</li>
+<li><strong>Overnight:</strong> waits for the cheapest hour of your time-of-use rate, avoids the peak, and charges to 80% by default.</li>
+<li><strong>Charge to:</strong> charges at the maximum current to a set level, then goes back to solar.</li>
+<li><strong>Paused:</strong> keeps the car from charging.</li>
+</ul>
+<p><strong>Departure time:</strong> if you set a departure time and level, and the car is below that level within 8 hours of departure, ampee switches to Charge to, which can use grid power, so the car is ready when you leave. With battery priority on, an automatic departure charge stays on solar only. Departure charging needs the car's battery level, which Teslas report and most cars on OCPP chargers don't.</p>
+<h2 id="where-the-readings-come-from">Where the readings come from</h2>
+<p>How closely ampee can follow your solar depends on how fresh the readings are:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>How often ampee gets a new reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ampee local bridge (a small program on your home network)</td>
+<td>every 5 to 20 seconds, depending on the inverter</td>
+</tr>
+<tr>
+<td>Sense and Emporia energy monitors</td>
+<td>every 30-second pass</td>
+</tr>
+<tr>
+<td>Tesla Powerwall</td>
+<td>every 60 seconds while charging with the app open, otherwise every 5 minutes</td>
+</tr>
+<tr>
+<td>Most inverter cloud services</td>
+<td>every 5 minutes</td>
+</tr>
+<tr>
+<td>SolarEdge cloud</td>
+<td>every 15 minutes, its own data resolution</td>
+</tr>
+</tbody>
+</table>
+<p>Readings more than 2 minutes old are treated as stale. A stale cloud reading can only lower the current, never raise it, and if a solar source goes silent for about 90 seconds, ampee holds the car rather than guess.</p>
+<p>The full list of supported cars, chargers, inverters and monitors is on the <a href="https://api.ampee.io/integrations">integrations page</a>.</p>
+<h2 id="how-commands-reach-the-car">How commands reach the car</h2>
+<ul>
+<li><strong>Tesla:</strong> through Tesla's Fleet API and Vehicle Command Proxy, using the set charging amps, charge start and charge stop commands. ampee doesn't resend the same current within 60 seconds, and it checks the car's state 90 seconds after a start or stop.</li>
+<li><strong>Other EVs:</strong> through an OCPP 1.6 charger, using a charging profile in whole amps.</li>
+</ul>
+<h2 id="what-it-wont-do">What it won't do</h2>
+<ul>
+<li>Charge from your own solar at night. Overnight charging uses the grid.</li>
+<li>Guarantee a full battery. On a cloudy day or with a small array, the car gets less.</li>
+<li>Exceed the maximum current you set for the car.</li>
+<li>Draw your home battery down in solar mode.</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="how-quickly-does-ampee-react-to-a-cloud">How quickly does ampee react to a cloud?</h3>
+<p>Within one 30-second pass when solar drops by more than 800 W, provided your solar readings are that fresh. With a 5-minute or 15-minute cloud source, ampee can only react as fast as the readings arrive, which is why a local bridge or an energy monitor gives a closer match.</p>
+<h3 id="does-ampee-need-a-home-battery">Does ampee need a home battery?</h3>
+<p>No. The car's own battery stores the spare solar. If you do have a home battery, ampee protects it as described above.</p>
+<h3 id="will-the-car-pull-power-from-the-grid">Will the car pull power from the grid?</h3>
+<p>ampee aims to take only spare solar, with a 200 W buffer by default, and rounds the current down. Short dips can still draw a little from the grid before the next pass catches them. Departure, Boost, Overnight and Charge to modes use grid power on purpose.</p>
+<h3 id="what-data-does-ampee-use">What data does ampee use?</h3>
+<p>Your solar and home energy readings and your car's charging state, to run the loop above. ampee's <a href="https://api.ampee.io/privacy">privacy policy</a> lists what it collects and how to delete it, and the <a href="https://ampee.io/security/">security page</a> explains how it is protected.</p>
+</div>
+</article>
+<section class="cta">
+  <p class="eyebrow">Start free</p>
+  <h2>Never waste sunshine again</h2>
+  <p>Download ampee, connect your car and solar, and start turning your extra sunshine into miles today.</p>
+  <div class="stores">
+    <a class="store" href="https://apps.apple.com/us/app/id6787160832"><small>Download on the</small>App Store</a>
+    <a class="store" href="https://play.google.com/store/apps/details?id=io.ampee.app"><small>Get it on</small>Google Play</a>
+  </div>
+</section>
+<section class="more"><h2>More from the blog</h2>
+<a class="card" href="/blog/getting-started-with-ampee/">
+  <p class="card-meta"><time datetime="2026-12-20">December 20, 2026</time> · 6 min read</p>
+  <h3>Getting started with ampee for solar-aware EV charging</h3>
+  <p>How to set up ampee to charge your EV from spare rooftop solar without a home battery: check your car and charger, connect your solar, watch the live dashboard, then turn on solar charging and a departure time.</p>
+</a>
+<a class="card" href="/blog/solar-matched-ev-charging-setup-guide/">
+  <p class="card-meta"><time datetime="2026-12-17">December 17, 2026</time> · 11 min read</p>
+  <h3>How to maximize solar power for EV charging, with a step-by-step setup</h3>
+  <p>To maximize solar power usage for EV charging, configure real-time dynamic surplus diversion rather than relying on unmanaged timers.</p>
+</a>
+<a class="card" href="/blog/optimize-home-solar-ev-charging-without-a-battery/">
+  <p class="card-meta"><time datetime="2026-12-17">December 17, 2026</time> · 9 min read</p>
+  <h3>How to optimize home solar charging for an EV without a home battery</h3>
+  <p>The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time.</p>
+</a>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a class="brand" href="/"><img src="/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png" alt="ampee logo" width="24" height="28"><span>ampee.io</span></a>
+    <nav class="footer-links" aria-label="Footer">
+      <a href="/blog/">Blog</a>
+      <a href="https://api.ampee.io/guides">Guides</a>
+      <a href="https://api.ampee.io/faq">FAQ</a>
+      <a href="https://api.ampee.io/about">About</a>
+      <a href="https://api.ampee.io/privacy">Privacy Policy</a>
+      <a href="https://api.ampee.io/terms">Terms</a>
+      <a href="/security/">Security</a>
+      <a href="mailto:hello@ampee.io">hello@ampee.io</a>
+      <span>&copy; 2026 ampee</span>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
