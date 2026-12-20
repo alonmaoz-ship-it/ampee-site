@@ -1,7 +1,7 @@
 name: Blog build check
 
 # On every pull request that touches the blog, rebuild it and fail if the
-# committed HTML, feed, sitemap or llms.txt are out of date with content/blog/.
+# committed HTML, feed, sitemaps or llms.txt are out of date with content/blog/.
 on:
   pull_request:
     paths:
@@ -9,6 +9,8 @@ on:
       - "tools/build_blog.py"
       - "blog/**"
       - "sitemap.xml"
+      - "sitemap-blog.xml"
+      - "sitemap-pages.xml"
       - "llms.txt"
 
 permissions:
