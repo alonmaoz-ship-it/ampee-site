@@ -1,0 +1,46 @@
+# Handles a failed run the moment it fails (same script as the ampee repo's ci-failure.yml):
+#   - on an open PR's branch: comments on that PR, for whoever owns it to fix there;
+#   - anywhere else: opens or updates one "CI failure: <workflow> on <branch>" issue labeled ci-failure,
+#     which Claude Duet turns into a task and fixes.
+# This repo is public, so the issue and comment give the failed step and the run link, not log lines.
+# There is no fix agent here (CI_FIX_AGENT is empty), and nothing here merges or deploys.
+#
+# workflow_run needs workflow names, not a wildcard: add every new workflow's name to the list.
+
+name: CI failure watch
+
+on:
+  workflow_run:
+    types: [completed]
+    workflows:
+      - Blog build check
+      - IndexNow ping
+
+permissions:
+  actions: read
+  contents: read
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: ci-failure-${{ github.event.workflow_run.name }}-${{ github.event.workflow_run.head_branch }}
+  cancel-in-progress: false
+
+jobs:
+  handle:
+    if: >-
+      contains(fromJSON('["failure","timed_out","startup_failure"]'), github.event.workflow_run.conclusion) &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          sparse-checkout: .github/scripts
+      - name: File the failure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          CI_FIX_AGENT: ""
+          CI_SHOW_LOGS: "0"
+        run: python3 .github/scripts/ci_failure.py
