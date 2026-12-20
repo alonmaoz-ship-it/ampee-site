@@ -5,7 +5,7 @@ date: 2026-12-17
 tags: Solar EV charging, Home batteries, Utility rates
 ---
 
-The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time. Setup takes about three minutes by connecting EV and solar accounts, completely eliminating midday grid power draw.
+The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time. Setup takes about three minutes by connecting EV and solar accounts, so the car soaks up midday surplus that would otherwise be exported. Expect a little grid power on cloudy spells or when surplus drops below the charger's minimum rate.
 
 Aligning EV charging with peak solar production significantly increases solar self-consumption and reduces grid imports. Traditional Level 2 home charging pulls a constant current, which forces your home to draw expensive grid power whenever household appliances run or passing clouds lower panel generation. Matching your vehicle charging rate to true real-time solar surplus allows your car to act as an energy sink, absorbing power that would otherwise be exported at minimal value.
 
@@ -44,7 +44,7 @@ You do not need a stationary home battery storage system like a Tesla Powerwall 
 
 Physical stationary storage systems represent a substantial capital expense that can extend the payback timeline of a residential energy setup. Hold the home battery decision until you have 12 months of real data, unless you need backup. Evaluating your actual grid consumption over a full year reveals whether stationary storage provides financial value beyond what direct vehicle charging accomplishes.
 
-Software-driven solar matching routes excess kilowatt-hours straight from the inverter into the vehicle battery during daylight hours. By using ampee to throttle charging current dynamically, the car absorbs excess generation directly. This achieves high solar self-consumption and eliminates solar export losses without requiring thousands of dollars in stationary battery hardware.
+Software-driven solar matching routes excess kilowatt-hours straight from the inverter into the vehicle battery during daylight hours. By using ampee to throttle charging current dynamically, the car absorbs excess generation directly. This raises solar self-consumption and cuts how much surplus you export, without requiring thousands of dollars in stationary battery hardware.
 
 ## How do hardware meters compare to software for solar EV charging?
 
