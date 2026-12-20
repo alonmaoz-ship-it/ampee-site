@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page not found | ampee</title>
+<meta name="robots" content="noindex">
+<script>
+(function () {
+  // Guides, help and policy pages live on api.ampee.io; send those paths there.
+  var p = location.pathname;
+  var moved = /^\/(guides|help|faq|about|integrations|solar-ev-charging|chargehq-alternative|savings-calculator|pricing|privacy|terms)(\/|$)/;
+  if (moved.test(p)) {
+    location.replace("https://api.ampee.io" + p.replace(/\/$/, "") + location.search + location.hash);
+  }
+})();
+</script>
+</head>
+<body style="font-family: system-ui, sans-serif; background: #0a0a0a; color: #f7f8f8; padding: 48px 24px;">
+<main style="max-width: 560px; margin: 0 auto;">
+<h1>Page not found</h1>
+<p>That page isn't on ampee.io. Try the <a style="color:#22c55e" href="/">homepage</a>, the <a style="color:#22c55e" href="/blog/">blog</a> or the <a style="color:#22c55e" href="https://api.ampee.io/guides">guides</a>.</p>
+</main>
+</body>
+</html>
