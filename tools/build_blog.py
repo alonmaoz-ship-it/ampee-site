@@ -239,8 +239,8 @@ HEADER = """<header class="site-header">
     <nav class="nav" aria-label="Main">
       <a href="/#how-it-works">How it works</a>
       <a href="/#features">Features</a>
-      <a href="/#calculator">Savings Calculator</a>
-      <a href="https://app.ampee.io/pricing">Pricing</a>
+      <a href="https://api.ampee.io/savings-calculator">Savings Calculator</a>
+      <a href="https://api.ampee.io/pricing">Pricing</a>
       <a href="/blog/"{blog_current}>Blog</a>
     </nav>
     <a class="btn-pill" href="/#waitlist">Start Free</a>

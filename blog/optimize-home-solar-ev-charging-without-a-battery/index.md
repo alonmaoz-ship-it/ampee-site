@@ -5,7 +5,7 @@ The best way to optimize home solar charging for an electric car without buying 
 By The ampee team. Published 2026-12-17.
 Source: https://ampee.io/blog/optimize-home-solar-ev-charging-without-a-battery/
 
-The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time. Setup takes about three minutes by connecting EV and solar accounts, completely eliminating midday grid power draw.
+The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time. Setup takes about three minutes by connecting EV and solar accounts, so the car soaks up midday surplus that would otherwise be exported. Expect a little grid power on cloudy spells or when surplus drops below the charger's minimum rate.
 
 Aligning EV charging with peak solar production significantly increases solar self-consumption and reduces grid imports. Traditional Level 2 home charging pulls a constant current, which forces your home to draw expensive grid power whenever household appliances run or passing clouds lower panel generation. Matching your vehicle charging rate to true real-time solar surplus allows your car to act as an energy sink, absorbing power that would otherwise be exported at minimal value.
 
@@ -44,7 +44,7 @@ You do not need a stationary home battery storage system like a Tesla Powerwall 
 
 Physical stationary storage systems represent a substantial capital expense that can extend the payback timeline of a residential energy setup. Hold the home battery decision until you have 12 months of real data, unless you need backup. Evaluating your actual grid consumption over a full year reveals whether stationary storage provides financial value beyond what direct vehicle charging accomplishes.
 
-Software-driven solar matching routes excess kilowatt-hours straight from the inverter into the vehicle battery during daylight hours. By using ampee to throttle charging current dynamically, the car absorbs excess generation directly. This achieves high solar self-consumption and eliminates solar export losses without requiring thousands of dollars in stationary battery hardware.
+Software-driven solar matching routes excess kilowatt-hours straight from the inverter into the vehicle battery during daylight hours. By using ampee to throttle charging current dynamically, the car absorbs excess generation directly. This raises solar self-consumption and cuts how much surplus you export, without requiring thousands of dollars in stationary battery hardware.
 
 ## How do hardware meters compare to software for solar EV charging?
 
@@ -77,9 +77,9 @@ Seasonal sunlight variations alter generation profiles throughout the year. Poli
 
 Time-of-use tariffs and net billing frameworks fundamentally dictate the economic return of solar EV charging. Under California Net Energy Metering rules (NEM 3.0), solar exported to the utility grid earns tiny wholesale credits of approximately $0.03 per kWh. Exporting excess solar to the utility grid yields lower financial returns under net billing structures compared to consuming those kilowatt-hours on site.
 
-Under rate structures such as California E-ELEC, daytime utility electricity costs roughly $0.37 per kWh, overnight off-peak power costs $0.31 per kWh, and solar export credits sit near $0.03 per kWh. Drawing daytime grid electricity to charge an EV while panels export power results in an immediate economic loss of $0.34 per kWh. Homeowners can model these financial metrics directly using the [ampee savings calculator](https://ampee.io/#calculator).
+Under rate structures such as California E-ELEC, daytime utility electricity costs roughly $0.37 per kWh, overnight off-peak power costs $0.31 per kWh, and solar export credits sit near $0.03 per kWh. Drawing daytime grid electricity to charge an EV while panels export power results in an immediate economic loss of $0.34 per kWh. Homeowners can model these financial metrics directly using the [ampee savings calculator](https://api.ampee.io/savings-calculator).
 
-Rate differences change charging priorities across regions. If your export rate is higher than your off-peak charging rate, exporting the solar and charging off-peak costs less. Conversely, if your export rate is low, using the surplus in the car wins. In areas where net billing minimizes export values, dynamic charging ensures every excess watt powers vehicle miles instead of returning to the grid for pennies. Review subscription details and tiers on the [ampee pricing page](https://app.ampee.io/pricing).
+Rate differences change charging priorities across regions. If your export rate is higher than your off-peak charging rate, exporting the solar and charging off-peak costs less. Conversely, if your export rate is low, using the surplus in the car wins. In areas where net billing minimizes export values, dynamic charging ensures every excess watt powers vehicle miles instead of returning to the grid for pennies. Review subscription details and tiers on the [ampee pricing page](https://api.ampee.io/pricing).
 
 ## Which common solar EV charging mistakes should you avoid?
 

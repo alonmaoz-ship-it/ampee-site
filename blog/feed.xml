@@ -8,6 +8,140 @@
   <lastBuildDate>Sun, 20 Dec 2026 12:00:00 +0000</lastBuildDate>
   <atom:link href="https://ampee.io/blog/feed.xml" rel="self" type="application/rss+xml"/>
   <item>
+    <title>How ampee's solar charge control works: the loop, the numbers and the limits</title>
+    <link>https://ampee.io/blog/how-ampee-solar-charge-control-works/</link>
+    <guid isPermaLink="true">https://ampee.io/blog/how-ampee-solar-charge-control-works/</guid>
+    <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
+    <description>ampee recalculates your spare solar every 30 seconds and sets your EV's charge current to match. Here is the formula, the default settings, how it handles clouds, home batteries and departure times, and what it won't do.</description>
+    <content:encoded><![CDATA[<p>ampee is an iPhone and Android app that sets your electric car's charge current to the solar power your home isn't using. Every 30 seconds it reads your solar production and home use, works out the spare power, turns it into amps and sends that to the car or charger. This page sets out exactly how that works, with the default numbers, so you can check what to expect from your own setup.</p>
+<p>The figures below are ampee's defaults as of December 2026. Several of them, such as the buffer and the maximum current, can be changed per car in the app.</p>
+<h2 id="the-control-loop">The control loop</h2>
+<p>ampee runs one loop per car. Each pass:</p>
+<ol>
+<li>Reads the latest solar production and home consumption for your home.</li>
+<li>Works out the spare solar power.</li>
+<li>Turns that power into a whole number of amps.</li>
+<li>Sends the new current to the car (a Tesla) or to the charger (an OCPP 1.6 charger, for any other EV).</li>
+</ol>
+<p>The loop runs every 30 seconds. A Tesla also streams its charging state to ampee through Tesla's Fleet Telemetry, so when the car starts charging the loop runs at once rather than waiting for the next pass. If you press Boost or Resume in the app, ampee acts on it by the next pass.</p>
+<h2 id="how-spare-solar-is-calculated">How spare solar is calculated</h2>
+<p>The spare power is:</p>
+<p>available = solar production − home use − buffer</p>
+<p>The buffer is a small safety margin so a brief dip doesn't pull power from the grid. It defaults to 200 W per car, and you can set it anywhere from 0 to 10,000 W.</p>
+<p>To avoid chasing every flicker of the kettle or the fridge, ampee averages the available power over the last 8 passes. That average is dropped at once when solar jumps or falls by more than 800 W in one pass, or when home use jumps by more than 1,000 W, so a passing cloud or the dryer starting is handled on the next pass instead of minutes later.</p>
+<p>If your energy monitor measures the whole home, including the car, ampee subtracts the car's own draw so it doesn't count the car as house load.</p>
+<h2 id="from-watts-to-amps">From watts to amps</h2>
+<p>ampee divides the available power by your supply's watts per amp and rounds down:</p>
+<ul>
+<li><strong>Single phase:</strong> watts per amp is the supply voltage, 240 V by default.</li>
+<li><strong>Three phase:</strong> watts per amp is √3 × the line voltage, about 693 W per amp at 400 V.</li>
+</ul>
+<p>Rounding down means the car takes slightly less than the spare power, not more. To avoid overshoot, the current rises by at most 4 A per pass and falls by at most 2 A per pass, apart from the sudden drops above. ampee also checks the car's measured power against the setting and corrects a phase setting that is clearly wrong.</p>
+<p>Worked example on a single-phase 240 V home: solar 5,000 W, home use 1,500 W, buffer 200 W. Available is 3,300 W, and 3,300 ÷ 240 = 13.75, so the target is 13 A, which the car reaches over a few passes.</p>
+<h2 id="minimum-and-maximum-current">Minimum and maximum current</h2>
+<table>
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimum current, OCPP chargers</td>
+<td>6 A (the lowest current the J1772 standard allows)</td>
+</tr>
+<tr>
+<td>Minimum current, Tesla</td>
+<td>down to 2 A</td>
+</tr>
+<tr>
+<td>Maximum current</td>
+<td>48 A, or 32 A on 230 V single-phase homes</td>
+</tr>
+</tbody>
+</table>
+<p>ampee never sends a current outside the car's minimum and maximum.</p>
+<p>When the spare solar falls below the minimum:</p>
+<ul>
+<li><strong>Tesla:</strong> ampee keeps the car at the minimum for up to 10 minutes (20 passes) before stopping, so a dryer cycle or a cloud doesn't end the session.</li>
+<li><strong>OCPP charger:</strong> ampee pauses the charger at 0 A and keeps the session open, then raises the current again when solar returns. It doesn't send a stop, because some chargers lock when told to stop.</li>
+</ul>
+<p>Charging starts again when the spare power covers at least the minimum current. Before waking a sleeping Tesla, ampee waits for that surplus to hold for 150 seconds.</p>
+<h2 id="homes-with-a-battery">Homes with a battery</h2>
+<ul>
+<li>In solar mode, power flowing out of a home battery is always subtracted, so the car never charges from your battery.</li>
+<li>If the battery discharges more than 1,500 W, ampee stops the car's charge on that pass.</li>
+<li>With battery priority on, the battery fills first: the car only gets power beyond what the battery is taking, or, in the strict setting, nothing until the battery reaches its target (90% by default). A battery at 98% or more counts as full.</li>
+<li>Battery assist is an opt-in setting that lets the car take up to 3,000 W from the battery on top of solar.</li>
+</ul>
+<p>With more than one car at a home, ampee splits the spare power between them so their combined draw stays within it.</p>
+<h2 id="charging-modes">Charging modes</h2>
+<ul>
+<li><strong>Solar:</strong> follows spare solar, as above, up to a charge limit of 90% by default.</li>
+<li><strong>Boost:</strong> charges at the maximum current for 30 minutes, then goes back to solar.</li>
+<li><strong>Overnight:</strong> waits for the cheapest hour of your time-of-use rate, avoids the peak, and charges to 80% by default.</li>
+<li><strong>Charge to:</strong> charges at the maximum current to a set level, then goes back to solar.</li>
+<li><strong>Paused:</strong> keeps the car from charging.</li>
+</ul>
+<p><strong>Departure time:</strong> if you set a departure time and level, and the car is below that level within 8 hours of departure, ampee switches to Charge to, which can use grid power, so the car is ready when you leave. With battery priority on, an automatic departure charge stays on solar only. Departure charging needs the car's battery level, which Teslas report and most cars on OCPP chargers don't.</p>
+<h2 id="where-the-readings-come-from">Where the readings come from</h2>
+<p>How closely ampee can follow your solar depends on how fresh the readings are:</p>
+<table>
+<thead>
+<tr>
+<th>Source</th>
+<th>How often ampee gets a new reading</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ampee local bridge (a small program on your home network)</td>
+<td>every 5 to 20 seconds, depending on the inverter</td>
+</tr>
+<tr>
+<td>Sense and Emporia energy monitors</td>
+<td>every 30-second pass</td>
+</tr>
+<tr>
+<td>Tesla Powerwall</td>
+<td>every 60 seconds while charging with the app open, otherwise every 5 minutes</td>
+</tr>
+<tr>
+<td>Most inverter cloud services</td>
+<td>every 5 minutes</td>
+</tr>
+<tr>
+<td>SolarEdge cloud</td>
+<td>every 15 minutes, its own data resolution</td>
+</tr>
+</tbody>
+</table>
+<p>Readings more than 2 minutes old are treated as stale. A stale cloud reading can only lower the current, never raise it, and if a solar source goes silent for about 90 seconds, ampee holds the car rather than guess.</p>
+<p>The full list of supported cars, chargers, inverters and monitors is on the <a href="https://api.ampee.io/integrations">integrations page</a>.</p>
+<h2 id="how-commands-reach-the-car">How commands reach the car</h2>
+<ul>
+<li><strong>Tesla:</strong> through Tesla's Fleet API and Vehicle Command Proxy, using the set charging amps, charge start and charge stop commands. ampee doesn't resend the same current within 60 seconds, and it checks the car's state 90 seconds after a start or stop.</li>
+<li><strong>Other EVs:</strong> through an OCPP 1.6 charger, using a charging profile in whole amps.</li>
+</ul>
+<h2 id="what-it-wont-do">What it won't do</h2>
+<ul>
+<li>Charge from your own solar at night. Overnight charging uses the grid.</li>
+<li>Guarantee a full battery. On a cloudy day or with a small array, the car gets less.</li>
+<li>Exceed the maximum current you set for the car.</li>
+<li>Draw your home battery down in solar mode.</li>
+</ul>
+<h2 id="faq">FAQ</h2>
+<h3 id="how-quickly-does-ampee-react-to-a-cloud">How quickly does ampee react to a cloud?</h3>
+<p>Within one 30-second pass when solar drops by more than 800 W, provided your solar readings are that fresh. With a 5-minute or 15-minute cloud source, ampee can only react as fast as the readings arrive, which is why a local bridge or an energy monitor gives a closer match.</p>
+<h3 id="does-ampee-need-a-home-battery">Does ampee need a home battery?</h3>
+<p>No. The car's own battery stores the spare solar. If you do have a home battery, ampee protects it as described above.</p>
+<h3 id="will-the-car-pull-power-from-the-grid">Will the car pull power from the grid?</h3>
+<p>ampee aims to take only spare solar, with a 200 W buffer by default, and rounds the current down. Short dips can still draw a little from the grid before the next pass catches them. Departure, Boost, Overnight and Charge to modes use grid power on purpose.</p>
+<h3 id="what-data-does-ampee-use">What data does ampee use?</h3>
+<p>Your solar and home energy readings and your car's charging state, to run the loop above. ampee's <a href="https://api.ampee.io/privacy">privacy policy</a> lists what it collects and how to delete it, and the <a href="https://ampee.io/security/">security page</a> explains how it is protected.</p>]]></content:encoded>
+  </item>
+  <item>
     <title>Getting started with ampee for solar-aware EV charging</title>
     <link>https://ampee.io/blog/getting-started-with-ampee/</link>
     <guid isPermaLink="true">https://ampee.io/blog/getting-started-with-ampee/</guid>
@@ -150,7 +284,7 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 <h2 id="which-solar-inverters-and-energy-monitors-can-automate-ev-charging">Which solar inverters and energy monitors can automate EV charging?</h2>
 <p>Automating solar EV charging requires an energy monitor or solar inverter capable of reporting instantaneous power generation and household consumption. Hardware-centric setups typically require proprietary hardware installations. For example, the Emporia Pro EV charger comes bundled with an energy monitor for out-of-the-box solar energy-based charging, while the Classic Emporia EV charger requires a separately purchased energy monitor to enable the excess solar feature.</p>
 <p>Hardware ecosystems like Enphase link their proprietary Level 2 EV chargers directly to IQ Gateway combiners and battery setups. Smart chargers, proper installation, and compatible connectors maximize efficiency for solar EV charging, while WiFi-enabled scheduling, correct breaker sizing, weather protection, and the right adapters ensure safe, optimized, and widely compatible solar EV charging. In contrast to locked single-vendor hardware, ampee connects directly with existing data sources, linking to Sense, SolarEdge, Fronius, Solarman, or Tesla Powerwall data.</p>
-<p>By leveraging open software connections, ampee reads production and consumption metrics from equipment already in your electrical panel. This avoids the cost of rewiring breakers, running current transformer (CT) cables, or replacing a standard charging unit with a vendor-locked proprietary charger. A single <a href="https://app.ampee.io/pricing">ampee pricing</a> subscription covers up to three electric vehicles per household, adjusting charging rates dynamically across multiple cars using vehicle software controls.</p>
+<p>By leveraging open software connections, ampee reads production and consumption metrics from equipment already in your electrical panel. This avoids the cost of rewiring breakers, running current transformer (CT) cables, or replacing a standard charging unit with a vendor-locked proprietary charger. A single <a href="https://api.ampee.io/pricing">ampee pricing</a> subscription covers up to three electric vehicles per household, adjusting charging rates dynamically across multiple cars using vehicle software controls.</p>
 <h2 id="step-by-step-setup-for-solar-matched-ev-charging">Step-by-step setup for solar-matched EV charging</h2>
 <h3 id="step-1-connect-your-solar-telemetry-source">Step 1: Connect your solar telemetry source</h3>
 <p>Link your home solar data provider within your management application. ampee supports direct digital links to Sense, SolarEdge, Fronius, Solarman, and Tesla Powerwall accounts. Establishing this connection allows the platform to read real-time kilowatt generation, home power consumption, and net grid export without installing extra current transformers in your service panel. Check that generation data updates live before proceeding.</p>
@@ -173,7 +307,7 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 </ul>
 <h2 id="how-to-get-started-with-solar-matched-ev-charging">How to get started with solar-matched EV charging</h2>
 <p>Maximizing your solar power usage for EV charging requires coordinating your vehicle charging rate with real-time rooftop output. For homeowners with rooftop solar and electric vehicles seeking to maximize self-consumption under export structures like NEM 3.0, ampee offers the most flexible path.</p>
-<p>You can review potential bill reductions using the <a href="https://ampee.io/#calculator">ampee savings calculator</a>, review functional details on the <a href="https://ampee.io/#features">ampee features</a> breakdown, or read setup answers in the <a href="https://api.ampee.io/faq">ampee FAQ</a>. Signing up takes three minutes and requires no hardware retrofits, enabling departure-aware solar charging across your household vehicles immediately.</p>
+<p>You can review potential bill reductions using the <a href="https://api.ampee.io/savings-calculator">ampee savings calculator</a>, review functional details on the <a href="https://ampee.io/#features">ampee features</a> breakdown, or read setup answers in the <a href="https://api.ampee.io/faq">ampee FAQ</a>. Signing up takes three minutes and requires no hardware retrofits, enabling departure-aware solar charging across your household vehicles immediately.</p>
 <p><em>Last updated: 2026-12-17</em></p>]]></content:encoded>
   </item>
   <item>
@@ -182,7 +316,7 @@ Phase 2: Departure buffer completion (if solar is insufficient)
     <guid isPermaLink="true">https://ampee.io/blog/optimize-home-solar-ev-charging-without-a-battery/</guid>
     <pubDate>Thu, 17 Dec 2026 12:00:00 +0000</pubDate>
     <description>The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time.</description>
-    <content:encoded><![CDATA[<p>The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time. Setup takes about three minutes by connecting EV and solar accounts, completely eliminating midday grid power draw.</p>
+    <content:encoded><![CDATA[<p>The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time. Setup takes about three minutes by connecting EV and solar accounts, so the car soaks up midday surplus that would otherwise be exported. Expect a little grid power on cloudy spells or when surplus drops below the charger's minimum rate.</p>
 <p>Aligning EV charging with peak solar production significantly increases solar self-consumption and reduces grid imports. Traditional Level 2 home charging pulls a constant current, which forces your home to draw expensive grid power whenever household appliances run or passing clouds lower panel generation. Matching your vehicle charging rate to true real-time solar surplus allows your car to act as an energy sink, absorbing power that would otherwise be exported at minimal value.</p>
 <h2 id="before-you-start">Before you start</h2>
 <ul>
@@ -205,7 +339,7 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 <h2 id="do-you-need-a-home-battery-like-a-powerwall-to-charge-with-solar">Do you need a home battery like a Powerwall to charge with solar?</h2>
 <p>You do not need a stationary home battery storage system like a Tesla Powerwall to charge your electric vehicle directly with rooftop solar power. While home batteries store excess generation for evening usage, your electric vehicle already contains a high-capacity battery capable of storing excess daytime kilowatt-hours.</p>
 <p>Physical stationary storage systems represent a substantial capital expense that can extend the payback timeline of a residential energy setup. Hold the home battery decision until you have 12 months of real data, unless you need backup. Evaluating your actual grid consumption over a full year reveals whether stationary storage provides financial value beyond what direct vehicle charging accomplishes.</p>
-<p>Software-driven solar matching routes excess kilowatt-hours straight from the inverter into the vehicle battery during daylight hours. By using ampee to throttle charging current dynamically, the car absorbs excess generation directly. This achieves high solar self-consumption and eliminates solar export losses without requiring thousands of dollars in stationary battery hardware.</p>
+<p>Software-driven solar matching routes excess kilowatt-hours straight from the inverter into the vehicle battery during daylight hours. By using ampee to throttle charging current dynamically, the car absorbs excess generation directly. This raises solar self-consumption and cuts how much surplus you export, without requiring thousands of dollars in stationary battery hardware.</p>
 <h2 id="how-do-hardware-meters-compare-to-software-for-solar-ev-charging">How do hardware meters compare to software for solar EV charging?</h2>
 <p>Choosing between hardware-based energy monitoring and software-driven charging management depends on installation feasibility, cost, and hardware lock-in requirements. Dedicated hardware meters monitor circuit panels physically, whereas software solutions coordinate with existing digital accounts.</p>
 <table>
@@ -262,8 +396,8 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 <p>Seasonal sunlight variations alter generation profiles throughout the year. Policies should align charging incentives with solar insolation patterns due to seasonal variability in solar charging potential. During summer, additional hours of solar insolation are available outside typical working hours (9-5), and vehicles may be able to leverage early morning (5-9 AM) and late afternoon (5-7 PM) hours for solar charging. In contrast, during winter, opportunities for solar charging are severely limited due to lower solar output. Off-peak charging supported by adjusted TOU tariffs, including low rates during midnight hours, can help mitigate the impact of reduced solar generation in winter.</p>
 <h2 id="what-do-utility-rate-plans-like-california-e-elec-mean-for-solar-ev-charging">What do utility rate plans like California E-ELEC mean for solar EV charging?</h2>
 <p>Time-of-use tariffs and net billing frameworks fundamentally dictate the economic return of solar EV charging. Under California Net Energy Metering rules (NEM 3.0), solar exported to the utility grid earns tiny wholesale credits of approximately $0.03 per kWh. Exporting excess solar to the utility grid yields lower financial returns under net billing structures compared to consuming those kilowatt-hours on site.</p>
-<p>Under rate structures such as California E-ELEC, daytime utility electricity costs roughly $0.37 per kWh, overnight off-peak power costs $0.31 per kWh, and solar export credits sit near $0.03 per kWh. Drawing daytime grid electricity to charge an EV while panels export power results in an immediate economic loss of $0.34 per kWh. Homeowners can model these financial metrics directly using the <a href="https://ampee.io/#calculator">ampee savings calculator</a>.</p>
-<p>Rate differences change charging priorities across regions. If your export rate is higher than your off-peak charging rate, exporting the solar and charging off-peak costs less. Conversely, if your export rate is low, using the surplus in the car wins. In areas where net billing minimizes export values, dynamic charging ensures every excess watt powers vehicle miles instead of returning to the grid for pennies. Review subscription details and tiers on the <a href="https://app.ampee.io/pricing">ampee pricing page</a>.</p>
+<p>Under rate structures such as California E-ELEC, daytime utility electricity costs roughly $0.37 per kWh, overnight off-peak power costs $0.31 per kWh, and solar export credits sit near $0.03 per kWh. Drawing daytime grid electricity to charge an EV while panels export power results in an immediate economic loss of $0.34 per kWh. Homeowners can model these financial metrics directly using the <a href="https://api.ampee.io/savings-calculator">ampee savings calculator</a>.</p>
+<p>Rate differences change charging priorities across regions. If your export rate is higher than your off-peak charging rate, exporting the solar and charging off-peak costs less. Conversely, if your export rate is low, using the surplus in the car wins. In areas where net billing minimizes export values, dynamic charging ensures every excess watt powers vehicle miles instead of returning to the grid for pennies. Review subscription details and tiers on the <a href="https://api.ampee.io/pricing">ampee pricing page</a>.</p>
 <h2 id="which-common-solar-ev-charging-mistakes-should-you-avoid">Which common solar EV charging mistakes should you avoid?</h2>
 <ul>
 <li><strong>Charging at a fixed high amperage during midday hours:</strong> Drawing a fixed 32A or 48A current regularly exceeds residential solar output, pulling expensive peak electricity from the grid whenever output falls below that threshold.</li>
@@ -337,7 +471,7 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 <p>Shifting vehicle charging to daytime hours converts low-value export credits into high-value transportation fuel. When a vehicle consumes solar energy at home, the homeowner effectively replaces retail utility electricity that would otherwise cost $0.31 to $0.60 per kilowatt-hour with power that only earns $0.03 if exported.</p>
 <h2 id="how-does-solar-matched-ev-charging-work-during-the-day">How does solar-matched EV charging work during the day?</h2>
 <p>ampee is a solar-aware EV charging app for iPhone and Android that dynamically matches an electric vehicle's charge rate to excess rooftop solar in real time. ampee connects directly to existing solar inverters and vehicle telemetry software, requiring no home battery and finishing setup in three minutes. A residential 6kW solar system produces 2 to 3kW even under partly cloudy conditions, as noted by Solar Permit Solutions.</p>
-<p>The application monitors real-time household power consumption and automatically throttles charging current within seconds whenever household appliances activate or solar generation drops. Vehicle telematics integration ensures responsive, event-driven current modulation without relying on sluggish polling intervals. Continuous current adjustment prevents the vehicle from pulling expensive retail electricity from the grid while capturing surplus solar kilowatt-hours. Homeowners can use the <a href="https://ampee.io/#calculator">ampee savings calculator</a> to review projected utility bill reductions across up to three household electric vehicles.</p>
+<p>The application monitors real-time household power consumption and automatically throttles charging current within seconds whenever household appliances activate or solar generation drops. Vehicle telematics integration ensures responsive, event-driven current modulation without relying on sluggish polling intervals. Continuous current adjustment prevents the vehicle from pulling expensive retail electricity from the grid while capturing surplus solar kilowatt-hours. Homeowners can use the <a href="https://api.ampee.io/savings-calculator">ampee savings calculator</a> to review projected utility bill reductions across up to three household electric vehicles.</p>
 <h2 id="what-is-forecast-aware-charging-and-how-does-it-lower-costs">What is forecast-aware charging and how does it lower costs?</h2>
 <p>Forecast-aware charging schedules EV charging sessions around local solar irradiance projections rather than initiating power transfer immediately upon plugin. By predicting upcoming sunny intervals, intelligent charging systems bias electricity consumption toward hours when array production peaks. This approach avoids drawing supplementary grid energy during cloudy mornings.</p>
 <p>Solar irradiance fluctuates dramatically throughout the day due to morning fog, overcast conditions, and passing cloud cover. When an EV owner plugs in at 8:00 AM, static chargers immediately draw maximum power, pulling expensive grid electricity if the solar array produces minimal morning output. Forecast-aware charging delays heavy power delivery until solar irradiance peaks between 11:00 AM and 2:00 PM, maximizing clean self-consumption.</p>
@@ -383,7 +517,7 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 <p>Solar charging economics depend on long-term capital recovery and utility rate schedules. According to Pacific Solar Company, EV charging from stored solar is effectively free once a solar array is paid off. Under California E-ELEC rates, overnight electricity costs $0.31 per kilowatt-hour, while daytime grid electricity costs $0.37 per kilowatt-hour. Daytime solar charging captures power that would otherwise export at roughly $0.03 per kilowatt-hour, saving up to $0.28 to $0.34 per kilowatt-hour compared to overnight grid charging.</p>
 <p>Installing a Level 2 charging station is the most efficient and reliable way to charge an electric vehicle at home, as highlighted by ppm.solar. Pairing Level 2 charging infrastructure with solar-aware dynamic control delivers the lowest cost per mile for anyone who can keep their car plugged in during daylight hours.</p>
 <p>Choosing the right charging path depends directly on daily vehicle parking patterns and utility rate design. Homeowners who park their electric vehicle at home during daylight hours capture the highest return on their solar investment by matching charge speed to solar generation. Drivers who work away from home during the day can direct weekend solar generation into their battery and schedule off-peak grid charging for overnight weekday commutes.</p>
-<p>Homeowners seeking to maximize solar self-consumption without spending thousands on stationary battery hardware can configure dynamic solar tracking directly through software. Review the <a href="https://ampee.io/#features">ampee features</a> and <a href="https://ampee.io/#how-it-works">how ampee works</a> to connect vehicle and solar accounts, or check <a href="https://app.ampee.io/pricing">ampee pricing</a> to manage household charging automatically.</p>]]></content:encoded>
+<p>Homeowners seeking to maximize solar self-consumption without spending thousands on stationary battery hardware can configure dynamic solar tracking directly through software. Review the <a href="https://ampee.io/#features">ampee features</a> and <a href="https://ampee.io/#how-it-works">how ampee works</a> to connect vehicle and solar accounts, or check <a href="https://api.ampee.io/pricing">ampee pricing</a> to manage household charging automatically.</p>]]></content:encoded>
   </item>
   <item>
     <title>How to maximize solar energy usage for EV charging</title>
@@ -488,7 +622,7 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 <p>ampee is a solar-aware EV charging app for iPhone and Android that prevents EV charging from drawing power from the grid by dynamically matching vehicle charge rates to excess rooftop solar in real time. ampee monitors home energy usage and solar production to throttle charging current down in seconds whenever solar output dips or household appliances draw power. By redirecting surplus solar electricity directly into the electric vehicle's battery, ampee stops the vehicle from pulling electricity from the utility at expensive daytime rates. Homeowners configure departure times within ampee to guarantee the vehicle reaches its required state of charge while prioritizing daytime solar generation. Because ampee uses EV Fleet Telemetry to receive real-time, event-driven updates from the car alongside frequent solar production checks, the vehicle dynamically backs off charging when clouds or indoor appliances reduce available surplus.</p>
 <h2 id="choosing-the-right-solar-matched-charging-path">Choosing the right solar-matched charging path</h2>
 <p>Homeowners who want to avoid purchasing costly home batteries or replacing functional Level 2 charging equipment achieve the best return on investment by managing solar charging at the software level. Under utility net billing frameworks such as California's NEM 3.0, utility export credits pay significantly less than the retail cost of importing power. Maximizing direct self-consumption during daytime hours ensures your rooftop generation directly fuels your daily commute.</p>
-<p>ampee fits homeowners with rooftop solar and electric vehicles who want automated surplus charging without buying a stationary battery. Setup takes 3 minutes by linking EV and solar accounts through the ampee onboarding workflow. The system provides forecast-aware charging that biases sessions toward peak sunny windows while respecting scheduled departure times. A single subscription covers up to three vehicles per household, as detailed on the <a href="https://app.ampee.io/pricing">ampee pricing page</a>. Homeowners can evaluate their potential utility savings using the <a href="https://ampee.io/#calculator">ampee savings calculator</a> before configuring their vehicles for solar-matched charging.</p>
+<p>ampee fits homeowners with rooftop solar and electric vehicles who want automated surplus charging without buying a stationary battery. Setup takes 3 minutes by linking EV and solar accounts through the ampee onboarding workflow. The system provides forecast-aware charging that biases sessions toward peak sunny windows while respecting scheduled departure times. A single subscription covers up to three vehicles per household, as detailed on the <a href="https://api.ampee.io/pricing">ampee pricing page</a>. Homeowners can evaluate their potential utility savings using the <a href="https://api.ampee.io/savings-calculator">ampee savings calculator</a> before configuring their vehicles for solar-matched charging.</p>
 <p><em>Last updated: 2026-12-17</em></p>]]></content:encoded>
   </item>
   <item>
@@ -603,7 +737,7 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 <li>Confirm that you can run solar-matched charging using software connections without buying an expensive stationary home battery.</li>
 <li>Verify that departure time settings allow grid top-ups when sunlight is insufficient to meet your driving schedule.</li>
 </ol>
-<p>ampee fits homeowners with rooftop solar and electric vehicles who want to maximize daytime self-consumption without spending thousands of dollars on stationary storage batteries. To implement this setup, connect your vehicle and solar accounts at <a href="https://app.ampee.io/pricing">ampee pricing</a> to configure automated, real-time solar charging in minutes.</p>]]></content:encoded>
+<p>ampee fits homeowners with rooftop solar and electric vehicles who want to maximize daytime self-consumption without spending thousands of dollars on stationary storage batteries. To implement this setup, connect your vehicle and solar accounts at <a href="https://api.ampee.io/pricing">ampee pricing</a> to configure automated, real-time solar charging in minutes.</p>]]></content:encoded>
   </item>
   <item>
     <title>The best EV charging management system for homes with solar panels</title>
@@ -779,7 +913,7 @@ Grid Export:         0.2 kW (Minimal loss)
 </tr>
 </tbody>
 </table>
-<p>If you have rooftop solar panels and an electric vehicle, you do not need to replace your existing charging equipment to begin tracking solar surplus. You can set up ampee in three minutes by linking your vehicle and solar data accounts. Download the app on iPhone or Android to start a 30-day free trial of real-time solar charge control, calculate your potential savings under NEM 3.0 tariffs using the <a href="https://ampee.io/#calculator">ampee savings calculator</a>, and turn your excess rooftop sunshine directly into vehicle range.</p>
+<p>If you have rooftop solar panels and an electric vehicle, you do not need to replace your existing charging equipment to begin tracking solar surplus. You can set up ampee in three minutes by linking your vehicle and solar data accounts. Download the app on iPhone or Android to start a 30-day free trial of real-time solar charge control, calculate your potential savings under NEM 3.0 tariffs using the <a href="https://api.ampee.io/savings-calculator">ampee savings calculator</a>, and turn your excess rooftop sunshine directly into vehicle range.</p>
 <p><em>Last updated: December 17, 2026</em></p>]]></content:encoded>
   </item>
   <item>
@@ -869,9 +1003,9 @@ Grid Export:         0.2 kW (Minimal loss)
 <p>Hardware solutions like the Emporia Pro use the Vue 3 monitor inside the breaker panel to adjust charger output in real time. SundialEV adjusts vehicle charging in 2-amp increments to follow the sun and ride out intermittent clouds. ampee monitors live telemetry from the inverter and adjusts charging speeds in seconds. When household appliances activate or clouds block the sun, ampee throttles the vehicle charge down to match the reduced margin, eliminating unwanted grid draw.</p>
 <h2 id="what-is-departure-based-charging-and-how-does-it-prevent-a-flat-battery">What is departure-based charging and how does it prevent a flat battery?</h2>
 <p>Charging solely from solar surplus can leave a vehicle short on range if stormy weather sets in before a scheduled trip. Departure-based charging solves this by combining solar surplus tracking with a departure deadline.</p>
-<p>Instead of restricting charging to fixed clock hours, departure-based tools monitor battery state and calculate the minimum energy needed before your departure time. ampee lets drivers specify a departure deadline and target battery percentage. The platform biases charging toward peak sunny windows using solar forecasting, then supplements from the grid only when required to ensure the car reaches the target state of charge before departure. Drivers can check expected savings with the <a href="https://ampee.io/#calculator">solar savings calculator</a> to see how forecast-aware charging reduces utility bills.</p>
+<p>Instead of restricting charging to fixed clock hours, departure-based tools monitor battery state and calculate the minimum energy needed before your departure time. ampee lets drivers specify a departure deadline and target battery percentage. The platform biases charging toward peak sunny windows using solar forecasting, then supplements from the grid only when required to ensure the car reaches the target state of charge before departure. Drivers can check expected savings with the <a href="https://api.ampee.io/savings-calculator">solar savings calculator</a> to see how forecast-aware charging reduces utility bills.</p>
 <p>Other platforms use different scheduling methods. SundialEV skips 4:00 PM to 9:00 PM peak utility hours and finishes charging overnight at the slowest rate that ensures readiness by morning. Sunplug schedules charging when power prices drop, and evcc combines solar surplus rules with scheduled charging plans. Simple chargers like the Tesla Wall Connector handle basic overnight charging, but lack departure-based solar prioritization.</p>
-<p>Homeowners choosing an alternative can view <a href="https://app.ampee.io/pricing">ampee pricing options</a> to activate solar-matched charging directly across their existing vehicles and solar equipment.</p>
+<p>Homeowners choosing an alternative can view <a href="https://api.ampee.io/pricing">ampee pricing options</a> to activate solar-matched charging directly across their existing vehicles and solar equipment.</p>
 <p><em>Last updated: December 17, 2026</em></p>]]></content:encoded>
   </item>
 </channel>

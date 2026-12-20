@@ -66,7 +66,7 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
  "datePublished": "2026-12-17",
  "dateModified": "2026-12-17",
  "inLanguage": "en",
- "wordCount": 1546,
+ "wordCount": 1548,
  "author": {
   "@id": "https://ampee.io/#org"
  },
@@ -141,8 +141,8 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
     <nav class="nav" aria-label="Main">
       <a href="/#how-it-works">How it works</a>
       <a href="/#features">Features</a>
-      <a href="/#calculator">Savings Calculator</a>
-      <a href="https://app.ampee.io/pricing">Pricing</a>
+      <a href="https://api.ampee.io/savings-calculator">Savings Calculator</a>
+      <a href="https://api.ampee.io/pricing">Pricing</a>
       <a href="/blog/">Blog</a>
     </nav>
     <a class="btn-pill" href="/#waitlist">Start Free</a>
@@ -239,9 +239,9 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
 <p>Hardware solutions like the Emporia Pro use the Vue 3 monitor inside the breaker panel to adjust charger output in real time. SundialEV adjusts vehicle charging in 2-amp increments to follow the sun and ride out intermittent clouds. ampee monitors live telemetry from the inverter and adjusts charging speeds in seconds. When household appliances activate or clouds block the sun, ampee throttles the vehicle charge down to match the reduced margin, eliminating unwanted grid draw.</p>
 <h2 id="what-is-departure-based-charging-and-how-does-it-prevent-a-flat-battery">What is departure-based charging and how does it prevent a flat battery?</h2>
 <p>Charging solely from solar surplus can leave a vehicle short on range if stormy weather sets in before a scheduled trip. Departure-based charging solves this by combining solar surplus tracking with a departure deadline.</p>
-<p>Instead of restricting charging to fixed clock hours, departure-based tools monitor battery state and calculate the minimum energy needed before your departure time. ampee lets drivers specify a departure deadline and target battery percentage. The platform biases charging toward peak sunny windows using solar forecasting, then supplements from the grid only when required to ensure the car reaches the target state of charge before departure. Drivers can check expected savings with the <a href="https://ampee.io/#calculator">solar savings calculator</a> to see how forecast-aware charging reduces utility bills.</p>
+<p>Instead of restricting charging to fixed clock hours, departure-based tools monitor battery state and calculate the minimum energy needed before your departure time. ampee lets drivers specify a departure deadline and target battery percentage. The platform biases charging toward peak sunny windows using solar forecasting, then supplements from the grid only when required to ensure the car reaches the target state of charge before departure. Drivers can check expected savings with the <a href="https://api.ampee.io/savings-calculator">solar savings calculator</a> to see how forecast-aware charging reduces utility bills.</p>
 <p>Other platforms use different scheduling methods. SundialEV skips 4:00 PM to 9:00 PM peak utility hours and finishes charging overnight at the slowest rate that ensures readiness by morning. Sunplug schedules charging when power prices drop, and evcc combines solar surplus rules with scheduled charging plans. Simple chargers like the Tesla Wall Connector handle basic overnight charging, but lack departure-based solar prioritization.</p>
-<p>Homeowners choosing an alternative can view <a href="https://app.ampee.io/pricing">ampee pricing options</a> to activate solar-matched charging directly across their existing vehicles and solar equipment.</p>
+<p>Homeowners choosing an alternative can view <a href="https://api.ampee.io/pricing">ampee pricing options</a> to activate solar-matched charging directly across their existing vehicles and solar equipment.</p>
 <p><em>Last updated: December 17, 2026</em></p>
 </div>
 </article>
@@ -255,6 +255,11 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
   </div>
 </section>
 <section class="more"><h2>More from the blog</h2>
+<a class="card" href="/blog/how-ampee-solar-charge-control-works/">
+  <p class="card-meta"><time datetime="2026-12-20">December 20, 2026</time> · 7 min read</p>
+  <h3>How ampee&#x27;s solar charge control works: the loop, the numbers and the limits</h3>
+  <p>ampee recalculates your spare solar every 30 seconds and sets your EV&#x27;s charge current to match. Here is the formula, the default settings, how it handles clouds, home batteries and departure times, and what it won&#x27;t do.</p>
+</a>
 <a class="card" href="/blog/getting-started-with-ampee/">
   <p class="card-meta"><time datetime="2026-12-20">December 20, 2026</time> · 6 min read</p>
   <h3>Getting started with ampee for solar-aware EV charging</h3>
@@ -264,11 +269,6 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
   <p class="card-meta"><time datetime="2026-12-17">December 17, 2026</time> · 11 min read</p>
   <h3>How to maximize solar power for EV charging, with a step-by-step setup</h3>
   <p>To maximize solar power usage for EV charging, configure real-time dynamic surplus diversion rather than relying on unmanaged timers.</p>
-</a>
-<a class="card" href="/blog/optimize-home-solar-ev-charging-without-a-battery/">
-  <p class="card-meta"><time datetime="2026-12-17">December 17, 2026</time> · 9 min read</p>
-  <h3>How to optimize home solar charging for an EV without a home battery</h3>
-  <p>The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time.</p>
 </a>
 </section>
 

@@ -66,7 +66,7 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
  "datePublished": "2026-12-17",
  "dateModified": "2026-12-17",
  "inLanguage": "en",
- "wordCount": 1888,
+ "wordCount": 1915,
  "author": {
   "@id": "https://ampee.io/#org"
  },
@@ -142,8 +142,8 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
     <nav class="nav" aria-label="Main">
       <a href="/#how-it-works">How it works</a>
       <a href="/#features">Features</a>
-      <a href="/#calculator">Savings Calculator</a>
-      <a href="https://app.ampee.io/pricing">Pricing</a>
+      <a href="https://api.ampee.io/savings-calculator">Savings Calculator</a>
+      <a href="https://api.ampee.io/pricing">Pricing</a>
       <a href="/blog/">Blog</a>
     </nav>
     <a class="btn-pill" href="/#waitlist">Start Free</a>
@@ -159,7 +159,7 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
 <p class="byline">By The ampee team · <time datetime="2026-12-17">December 17, 2026</time> · 9 min read</p>
 </header>
 <div class="prose">
-<p>The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time. Setup takes about three minutes by connecting EV and solar accounts, completely eliminating midday grid power draw.</p>
+<p>The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time. Setup takes about three minutes by connecting EV and solar accounts, so the car soaks up midday surplus that would otherwise be exported. Expect a little grid power on cloudy spells or when surplus drops below the charger's minimum rate.</p>
 <p>Aligning EV charging with peak solar production significantly increases solar self-consumption and reduces grid imports. Traditional Level 2 home charging pulls a constant current, which forces your home to draw expensive grid power whenever household appliances run or passing clouds lower panel generation. Matching your vehicle charging rate to true real-time solar surplus allows your car to act as an energy sink, absorbing power that would otherwise be exported at minimal value.</p>
 <h2 id="before-you-start">Before you start</h2>
 <ul>
@@ -182,7 +182,7 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
 <h2 id="do-you-need-a-home-battery-like-a-powerwall-to-charge-with-solar">Do you need a home battery like a Powerwall to charge with solar?</h2>
 <p>You do not need a stationary home battery storage system like a Tesla Powerwall to charge your electric vehicle directly with rooftop solar power. While home batteries store excess generation for evening usage, your electric vehicle already contains a high-capacity battery capable of storing excess daytime kilowatt-hours.</p>
 <p>Physical stationary storage systems represent a substantial capital expense that can extend the payback timeline of a residential energy setup. Hold the home battery decision until you have 12 months of real data, unless you need backup. Evaluating your actual grid consumption over a full year reveals whether stationary storage provides financial value beyond what direct vehicle charging accomplishes.</p>
-<p>Software-driven solar matching routes excess kilowatt-hours straight from the inverter into the vehicle battery during daylight hours. By using ampee to throttle charging current dynamically, the car absorbs excess generation directly. This achieves high solar self-consumption and eliminates solar export losses without requiring thousands of dollars in stationary battery hardware.</p>
+<p>Software-driven solar matching routes excess kilowatt-hours straight from the inverter into the vehicle battery during daylight hours. By using ampee to throttle charging current dynamically, the car absorbs excess generation directly. This raises solar self-consumption and cuts how much surplus you export, without requiring thousands of dollars in stationary battery hardware.</p>
 <h2 id="how-do-hardware-meters-compare-to-software-for-solar-ev-charging">How do hardware meters compare to software for solar EV charging?</h2>
 <p>Choosing between hardware-based energy monitoring and software-driven charging management depends on installation feasibility, cost, and hardware lock-in requirements. Dedicated hardware meters monitor circuit panels physically, whereas software solutions coordinate with existing digital accounts.</p>
 <table>
@@ -239,8 +239,8 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
 <p>Seasonal sunlight variations alter generation profiles throughout the year. Policies should align charging incentives with solar insolation patterns due to seasonal variability in solar charging potential. During summer, additional hours of solar insolation are available outside typical working hours (9-5), and vehicles may be able to leverage early morning (5-9 AM) and late afternoon (5-7 PM) hours for solar charging. In contrast, during winter, opportunities for solar charging are severely limited due to lower solar output. Off-peak charging supported by adjusted TOU tariffs, including low rates during midnight hours, can help mitigate the impact of reduced solar generation in winter.</p>
 <h2 id="what-do-utility-rate-plans-like-california-e-elec-mean-for-solar-ev-charging">What do utility rate plans like California E-ELEC mean for solar EV charging?</h2>
 <p>Time-of-use tariffs and net billing frameworks fundamentally dictate the economic return of solar EV charging. Under California Net Energy Metering rules (NEM 3.0), solar exported to the utility grid earns tiny wholesale credits of approximately $0.03 per kWh. Exporting excess solar to the utility grid yields lower financial returns under net billing structures compared to consuming those kilowatt-hours on site.</p>
-<p>Under rate structures such as California E-ELEC, daytime utility electricity costs roughly $0.37 per kWh, overnight off-peak power costs $0.31 per kWh, and solar export credits sit near $0.03 per kWh. Drawing daytime grid electricity to charge an EV while panels export power results in an immediate economic loss of $0.34 per kWh. Homeowners can model these financial metrics directly using the <a href="https://ampee.io/#calculator">ampee savings calculator</a>.</p>
-<p>Rate differences change charging priorities across regions. If your export rate is higher than your off-peak charging rate, exporting the solar and charging off-peak costs less. Conversely, if your export rate is low, using the surplus in the car wins. In areas where net billing minimizes export values, dynamic charging ensures every excess watt powers vehicle miles instead of returning to the grid for pennies. Review subscription details and tiers on the <a href="https://app.ampee.io/pricing">ampee pricing page</a>.</p>
+<p>Under rate structures such as California E-ELEC, daytime utility electricity costs roughly $0.37 per kWh, overnight off-peak power costs $0.31 per kWh, and solar export credits sit near $0.03 per kWh. Drawing daytime grid electricity to charge an EV while panels export power results in an immediate economic loss of $0.34 per kWh. Homeowners can model these financial metrics directly using the <a href="https://api.ampee.io/savings-calculator">ampee savings calculator</a>.</p>
+<p>Rate differences change charging priorities across regions. If your export rate is higher than your off-peak charging rate, exporting the solar and charging off-peak costs less. Conversely, if your export rate is low, using the surplus in the car wins. In areas where net billing minimizes export values, dynamic charging ensures every excess watt powers vehicle miles instead of returning to the grid for pennies. Review subscription details and tiers on the <a href="https://api.ampee.io/pricing">ampee pricing page</a>.</p>
 <h2 id="which-common-solar-ev-charging-mistakes-should-you-avoid">Which common solar EV charging mistakes should you avoid?</h2>
 <ul>
 <li><strong>Charging at a fixed high amperage during midday hours:</strong> Drawing a fixed 32A or 48A current regularly exceeds residential solar output, pulling expensive peak electricity from the grid whenever output falls below that threshold.</li>
@@ -265,6 +265,11 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
   </div>
 </section>
 <section class="more"><h2>More from the blog</h2>
+<a class="card" href="/blog/how-ampee-solar-charge-control-works/">
+  <p class="card-meta"><time datetime="2026-12-20">December 20, 2026</time> · 7 min read</p>
+  <h3>How ampee&#x27;s solar charge control works: the loop, the numbers and the limits</h3>
+  <p>ampee recalculates your spare solar every 30 seconds and sets your EV&#x27;s charge current to match. Here is the formula, the default settings, how it handles clouds, home batteries and departure times, and what it won&#x27;t do.</p>
+</a>
 <a class="card" href="/blog/getting-started-with-ampee/">
   <p class="card-meta"><time datetime="2026-12-20">December 20, 2026</time> · 6 min read</p>
   <h3>Getting started with ampee for solar-aware EV charging</h3>
@@ -274,11 +279,6 @@ u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function
   <p class="card-meta"><time datetime="2026-12-17">December 17, 2026</time> · 11 min read</p>
   <h3>How to maximize solar power for EV charging, with a step-by-step setup</h3>
   <p>To maximize solar power usage for EV charging, configure real-time dynamic surplus diversion rather than relying on unmanaged timers.</p>
-</a>
-<a class="card" href="/blog/most-cost-effective-way-to-charge-an-ev-with-home-solar/">
-  <p class="card-meta"><time datetime="2026-12-17">December 17, 2026</time> · 10 min read</p>
-  <h3>The most cost-effective way to charge an EV with home solar panels</h3>
-  <p>The most cost-effective way to charge an electric vehicle with home solar panels is to dynamically match charging to excess daytime solar production using ampee.</p>
 </a>
 </section>
 

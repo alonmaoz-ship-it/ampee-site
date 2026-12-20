@@ -14,6 +14,7 @@
 
 ## Blog
 - [ampee blog](https://ampee.io/blog/): all articles
+- [How ampee's solar charge control works: the loop, the numbers and the limits](https://ampee.io/blog/how-ampee-solar-charge-control-works/): ampee recalculates your spare solar every 30 seconds and sets your EV's charge current to match. Here is the formula, the default settings, how it handles clouds, home batteries and departure times, and what it won't do.
 - [Getting started with ampee for solar-aware EV charging](https://ampee.io/blog/getting-started-with-ampee/): How to set up ampee to charge your EV from spare rooftop solar without a home battery: check your car and charger, connect your solar, watch the live dashboard, then turn on solar charging and a departure time.
 - [How to maximize solar power for EV charging, with a step-by-step setup](https://ampee.io/blog/solar-matched-ev-charging-setup-guide/): To maximize solar power usage for EV charging, configure real-time dynamic surplus diversion rather than relying on unmanaged timers.
 - [How to optimize home solar charging for an EV without a home battery](https://ampee.io/blog/optimize-home-solar-ev-charging-without-a-battery/): The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time.

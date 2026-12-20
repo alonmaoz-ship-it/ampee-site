@@ -95,6 +95,6 @@ Software management platforms provide a direct path forward if you already have 
 | Need whole-home circuit load balancing on tight panel | Emporia Pro with Vue 3 | PowerSmart load management prevents main breaker trips during peak draw. |
 | Commercial or multi-tenant depot with OCPP | Wallbox Pulsar Plus | OCPP compliance with optional local power meter load shedding. |
 
-If you have rooftop solar panels and an electric vehicle, you do not need to replace your existing charging equipment to begin tracking solar surplus. You can set up ampee in three minutes by linking your vehicle and solar data accounts. Download the app on iPhone or Android to start a 30-day free trial of real-time solar charge control, calculate your potential savings under NEM 3.0 tariffs using the [ampee savings calculator](https://ampee.io/#calculator), and turn your excess rooftop sunshine directly into vehicle range.
+If you have rooftop solar panels and an electric vehicle, you do not need to replace your existing charging equipment to begin tracking solar surplus. You can set up ampee in three minutes by linking your vehicle and solar data accounts. Download the app on iPhone or Android to start a 30-day free trial of real-time solar charge control, calculate your potential savings under NEM 3.0 tariffs using the [ampee savings calculator](https://api.ampee.io/savings-calculator), and turn your excess rooftop sunshine directly into vehicle range.
 
 *Last updated: December 17, 2026*

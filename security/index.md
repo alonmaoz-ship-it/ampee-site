@@ -2,7 +2,7 @@
 
 ampee connects to your car, your solar system and your charger, so we take the access you give us seriously. This page explains how we protect it, how we find and fix security problems, how to report one to us, and what we do if something goes wrong.
 
-Last updated December 2026
+Published 2026-12-18.
 
 Source: https://ampee.io/security/
 
