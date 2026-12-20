@@ -23,7 +23,7 @@
 <li>Turns that power into a whole number of amps.</li>
 <li>Sends the new current to the car (a Tesla) or to the charger (an OCPP 1.6 charger, for any other EV).</li>
 </ol>
-<p>The loop runs every 30 seconds. A Tesla also streams its charging state to ampee through Tesla's Fleet Telemetry, so when the car starts charging the loop runs at once rather than waiting for the next pass. If you press Boost or Resume in the app, ampee acts on it within about 15 seconds.</p>
+<p>The loop runs every 30 seconds. A Tesla also streams its charging state to ampee through Tesla's Fleet Telemetry, so when the car starts charging the loop runs at once rather than waiting for the next pass. If you press Boost or Resume in the app, ampee acts on it by the next pass.</p>
 <h2 id="how-spare-solar-is-calculated">How spare solar is calculated</h2>
 <p>The spare power is:</p>
 <p>available = solar production − home use − buffer</p>
@@ -37,7 +37,7 @@
 <li><strong>Three phase:</strong> watts per amp is √3 × the line voltage, about 693 W per amp at 400 V.</li>
 </ul>
 <p>Rounding down means the car takes slightly less than the spare power, not more. To avoid overshoot, the current rises by at most 4 A per pass and falls by at most 2 A per pass, apart from the sudden drops above. ampee also checks the car's measured power against the setting and corrects a phase setting that is clearly wrong.</p>
-<p>Worked example on a single-phase 240 V home: solar 5,000 W, home use 1,500 W, buffer 200 W. Available is 3,300 W, and 3,300 ÷ 240 = 13.75, so ampee sets 13 A.</p>
+<p>Worked example on a single-phase 240 V home: solar 5,000 W, home use 1,500 W, buffer 200 W. Available is 3,300 W, and 3,300 ÷ 240 = 13.75, so the target is 13 A, which the car reaches over a few passes.</p>
 <h2 id="minimum-and-maximum-current">Minimum and maximum current</h2>
 <table>
 <thead>
