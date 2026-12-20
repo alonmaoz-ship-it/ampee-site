@@ -9,6 +9,7 @@
 - [FAQ](https://api.ampee.io/faq): cost, hardware, safety, setup
 - [ChargeHQ alternative](https://api.ampee.io/chargehq-alternative): migrating from ChargeHQ
 - [About ampee](https://api.ampee.io/about): who makes it, pricing, privacy
+- [Use ampee with AI assistants](https://ampee.io/mcp/): connect Claude, ChatGPT or any MCP client to ampee (server: https://api.ampee.io/mcp)
 - [Full text of every guide](https://api.ampee.io/llms-full.txt): all guides in one plain-text file
 
 ## Blog
