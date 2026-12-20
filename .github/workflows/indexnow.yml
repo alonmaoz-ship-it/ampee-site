@@ -1,0 +1,29 @@
+name: IndexNow ping
+
+# After a change to the blog or the sitemaps reaches main (and GitHub Pages has published it),
+# tell Bing and the other IndexNow engines about ampee.io's pages so new posts are crawled quickly.
+on:
+  push:
+    branches: [main]
+    paths:
+      - "blog/**"
+      - "sitemap.xml"
+      - "sitemap-blog.xml"
+      - "sitemap-pages.xml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Wait for GitHub Pages to publish
+        run: sleep 120
+      - run: python3 tools/indexnow.py
