@@ -46,7 +46,7 @@ ampee is designed around existing solar households, not only the small slice tha
 - **Multi-inverter support:** connect Tesla Powerwall / Gateway, Enphase, SolarEdge, Fronius, Solis, GoodWe, SolaX, Solarman (Deye and others), Growatt and Sungrow (Australia), Sense and Emporia Vue monitors, or Shelly and Home Assistant through ampee’s Push API as your solar source.
 - **Departure charging:** tell ampee when you need the car ready, then let solar do as much of the work as possible.
 - **Forecast-aware charging:** sunny afternoon ahead? ampee can bias charging toward cheaper self-consumption windows.
-- **Savings dashboard:** free in the app’s Stats tab: see solar kWh captured, export value avoided, and how much charging shifted into your roof's output.
+- **Savings stats:** free in the app’s Stats tab: see solar kWh captured, export value avoided, and how much charging shifted into your roof's output.
 - **Push notifications:** know when solar charging starts, pauses, catches a cloud bank, or finishes before departure.
 
 ## What solar EV owners ask first
