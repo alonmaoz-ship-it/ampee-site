@@ -102,4 +102,4 @@ If you only evaluate three things when setting up home solar EV charging, check 
 2. Confirm that you can run solar-matched charging using software connections without buying an expensive stationary home battery.
 3. Verify that departure time settings allow grid top-ups when sunlight is insufficient to meet your driving schedule.
 
-ampee fits homeowners with rooftop solar and electric vehicles who want to maximize daytime self-consumption without spending thousands of dollars on stationary storage batteries. To implement this setup, connect your vehicle and solar accounts at [ampee pricing](https://app.ampee.io/pricing) to configure automated, real-time solar charging in minutes.
+ampee fits homeowners with rooftop solar and electric vehicles who want to maximize daytime self-consumption without spending thousands of dollars on stationary storage batteries. To implement this setup, connect your vehicle and solar accounts at [ampee pricing](https://api.ampee.io/pricing) to configure automated, real-time solar charging in minutes.

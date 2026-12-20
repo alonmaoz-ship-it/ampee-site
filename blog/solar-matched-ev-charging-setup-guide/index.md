@@ -78,7 +78,7 @@ Automating solar EV charging requires an energy monitor or solar inverter capabl
 
 Hardware ecosystems like Enphase link their proprietary Level 2 EV chargers directly to IQ Gateway combiners and battery setups. Smart chargers, proper installation, and compatible connectors maximize efficiency for solar EV charging, while WiFi-enabled scheduling, correct breaker sizing, weather protection, and the right adapters ensure safe, optimized, and widely compatible solar EV charging. In contrast to locked single-vendor hardware, ampee connects directly with existing data sources, linking to Sense, SolarEdge, Fronius, Solarman, or Tesla Powerwall data.
 
-By leveraging open software connections, ampee reads production and consumption metrics from equipment already in your electrical panel. This avoids the cost of rewiring breakers, running current transformer (CT) cables, or replacing a standard charging unit with a vendor-locked proprietary charger. A single [ampee pricing](https://app.ampee.io/pricing) subscription covers up to three electric vehicles per household, adjusting charging rates dynamically across multiple cars using vehicle software controls.
+By leveraging open software connections, ampee reads production and consumption metrics from equipment already in your electrical panel. This avoids the cost of rewiring breakers, running current transformer (CT) cables, or replacing a standard charging unit with a vendor-locked proprietary charger. A single [ampee pricing](https://api.ampee.io/pricing) subscription covers up to three electric vehicles per household, adjusting charging rates dynamically across multiple cars using vehicle software controls.
 
 ## Step-by-step setup for solar-matched EV charging
 
@@ -115,6 +115,6 @@ Enable forecast-aware solar charging inside the app. ampee reviews local weather
 
 Maximizing your solar power usage for EV charging requires coordinating your vehicle charging rate with real-time rooftop output. For homeowners with rooftop solar and electric vehicles seeking to maximize self-consumption under export structures like NEM 3.0, ampee offers the most flexible path.
 
-You can review potential bill reductions using the [ampee savings calculator](https://ampee.io/#calculator), review functional details on the [ampee features](https://ampee.io/#features) breakdown, or read setup answers in the [ampee FAQ](https://api.ampee.io/faq). Signing up takes three minutes and requires no hardware retrofits, enabling departure-aware solar charging across your household vehicles immediately.
+You can review potential bill reductions using the [ampee savings calculator](https://api.ampee.io/savings-calculator), review functional details on the [ampee features](https://ampee.io/#features) breakdown, or read setup answers in the [ampee FAQ](https://api.ampee.io/faq). Signing up takes three minutes and requires no hardware retrofits, enabling departure-aware solar charging across your household vehicles immediately.
 
 *Last updated: 2026-12-17*
