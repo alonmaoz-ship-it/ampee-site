@@ -24,3 +24,11 @@ App Store and Google Play listings); other schema nodes point at it by `@id`.
 - `sitemap-blog.xml`: every URL under /blog/. The blog build writes it; don't edit it by hand.
 - `sitemap-pages.xml`: every other page. Add a line here by hand when you add a page outside /blog/, then run
   `python3 tools/build_blog.py` so the index picks up the new date.
+
+## Guide and help paths
+Guides, help, FAQ, about, pricing and policy pages live on api.ampee.io. `guides/`, `faq/`, `about/` and the other
+folders of that kind hold small pages that send ampee.io visitors and AI agents to the api.ampee.io page (canonical,
+meta refresh and a plain link). `python3 tools/guide_redirects.py . "slug-a slug-b"` writes them; with no slugs it
+rewrites the ones already under `guides/`. Add a guide's slug when you add a guide in the ampee repo
+(`backend/app/geo_content/<slug>.md`). `404.html` forwards any other path under those names.
+
