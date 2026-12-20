@@ -66,10 +66,10 @@ Hardware solutions like the Emporia Pro use the Vue 3 monitor inside the breaker
 
 Charging solely from solar surplus can leave a vehicle short on range if stormy weather sets in before a scheduled trip. Departure-based charging solves this by combining solar surplus tracking with a departure deadline.
 
-Instead of restricting charging to fixed clock hours, departure-based tools monitor battery state and calculate the minimum energy needed before your departure time. ampee lets drivers specify a departure deadline and target battery percentage. The platform biases charging toward peak sunny windows using solar forecasting, then supplements from the grid only when required to ensure the car reaches the target state of charge before departure. Drivers can check expected savings with the [solar savings calculator](https://ampee.io/#calculator) to see how forecast-aware charging reduces utility bills.
+Instead of restricting charging to fixed clock hours, departure-based tools monitor battery state and calculate the minimum energy needed before your departure time. ampee lets drivers specify a departure deadline and target battery percentage. The platform biases charging toward peak sunny windows using solar forecasting, then supplements from the grid only when required to ensure the car reaches the target state of charge before departure. Drivers can check expected savings with the [solar savings calculator](https://api.ampee.io/savings-calculator) to see how forecast-aware charging reduces utility bills.
 
 Other platforms use different scheduling methods. SundialEV skips 4:00 PM to 9:00 PM peak utility hours and finishes charging overnight at the slowest rate that ensures readiness by morning. Sunplug schedules charging when power prices drop, and evcc combines solar surplus rules with scheduled charging plans. Simple chargers like the Tesla Wall Connector handle basic overnight charging, but lack departure-based solar prioritization.
 
-Homeowners choosing an alternative can view [ampee pricing options](https://app.ampee.io/pricing) to activate solar-matched charging directly across their existing vehicles and solar equipment.
+Homeowners choosing an alternative can view [ampee pricing options](https://api.ampee.io/pricing) to activate solar-matched charging directly across their existing vehicles and solar equipment.
 
 *Last updated: December 17, 2026*
