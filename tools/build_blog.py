@@ -3,7 +3,9 @@
 
 Source:  content/blog/<slug>.md   (front matter + Markdown body)
 Output:  blog/index.html, blog/<slug>/index.html, blog/feed.xml,
-         and the blog entries in sitemap.xml and llms.txt.
+         sitemap-blog.xml, the sitemap index sitemap.xml, and the blog
+         entries in llms.txt. Pages outside /blog/ are listed by hand in
+         sitemap-pages.xml.
 
 Adding an article = drop one .md file in content/blog/ and run:
     python3 tools/build_blog.py
@@ -477,20 +479,47 @@ def render_feed(posts: list[dict]) -> str:
 
 # ---------------------------------------------------------------- site files
 
+SITEMAP_NS = "http://www.sitemaps.org/schemas/sitemap/0.9"
+# sitemap.xml is a sitemap index (robots.txt points at it). It lists one
+# sitemap per page type: sitemap-pages.xml (every page outside /blog/, kept
+# by hand) and sitemap-blog.xml (every /blog/ URL, written by this script).
+SITEMAP_FILES = ("sitemap-pages.xml", "sitemap-blog.xml")
+
+
+def urlset(entries: list[str]) -> str:
+    body = "\n".join(entries)
+    return ('<?xml version="1.0" encoding="UTF-8"?>\n'
+            f'<urlset xmlns="{SITEMAP_NS}">\n'
+            f"{body}\n</urlset>\n")
+
+
 def update_sitemap(posts: list[dict]) -> None:
-    path = ROOT / "sitemap.xml"
-    text = path.read_text(encoding="utf-8")
-    kept = [u for u in re.findall(r"<url>.*?</url>", text, re.S) if f"<loc>{BLOG_URL}" not in u]
     blog = []
     if posts:
         newest = max((p["updated"] or p["date"]) for p in posts)
         blog.append(f"<url><loc>{BLOG_URL}</loc><lastmod>{newest.isoformat()}</lastmod></url>")
         for p in posts:
             blog.append(f'<url><loc>{p["url"]}</loc><lastmod>{(p["updated"] or p["date"]).isoformat()}</lastmod></url>')
-    body = "\n".join(kept + blog)
-    path.write_text('<?xml version="1.0" encoding="UTF-8"?>\n'
-                    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                    f"{body}\n</urlset>\n", encoding="utf-8")
+    (ROOT / "sitemap-blog.xml").write_text(urlset(blog), encoding="utf-8")
+
+    # Pages that are not on the blog must not slip into the blog sitemap, and
+    # blog URLs must not be listed in the pages sitemap.
+    pages = (ROOT / "sitemap-pages.xml").read_text(encoding="utf-8")
+    stray = [u for u in re.findall(r"<loc>(.*?)</loc>", pages) if u.startswith(BLOG_URL)]
+    if stray:
+        raise BuildError("sitemap-pages.xml lists blog URLs (they belong in sitemap-blog.xml): "
+                         + ", ".join(stray))
+
+    entries = []
+    for name in SITEMAP_FILES:
+        text = (ROOT / name).read_text(encoding="utf-8")
+        dates = re.findall(r"<lastmod>(\d{4}-\d{2}-\d{2})</lastmod>", text)
+        lastmod = f"<lastmod>{max(dates)}</lastmod>" if dates else ""
+        entries.append(f"<sitemap><loc>{SITE}/{name}</loc>{lastmod}</sitemap>")
+    (ROOT / "sitemap.xml").write_text(
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        f'<sitemapindex xmlns="{SITEMAP_NS}">\n'
+        + "\n".join(entries) + "\n</sitemapindex>\n", encoding="utf-8")
 
 
 def update_llms(posts: list[dict]) -> None:
@@ -531,7 +560,11 @@ def main() -> int:
         write(OUT / p["slug"] / "index.html", render_post(p, posts))
     write(OUT / "index.html", render_index(posts))
     write(OUT / "feed.xml", render_feed(posts))
-    update_sitemap(posts)
+    try:
+        update_sitemap(posts)
+    except BuildError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 1
     update_llms(posts)
     print(f"built {len(posts)} article(s): " + (", ".join(p["slug"] for p in posts) or "none"))
     return 0
