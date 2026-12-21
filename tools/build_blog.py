@@ -223,15 +223,7 @@ HEAD_COMMON = """\t<meta charset="utf-8">
 \t  gtag('js', new Date());
 \t  gtag('config', 'G-RW7BZF4NWE');
 \t</script>
-\t<script async src="https://www.googletagmanager.com/gtag/js?id=G-RW7BZF4NWE"></script>
-<script>
-(function(){try{
-var c=document.createElement('canvas').getContext('webgl'),x=c&&c.getExtension('WEBGL_debug_renderer_info'),
-g=x?c.getParameter(x.UNMASKED_RENDERER_WEBGL):'',u=navigator.userAgentData,
-s=function(a){new Image().src='https://api.reddgrow.ai/t/a.gif?k=47ce6f30e5c04ecd805564dd6c877940&h='+encodeURIComponent(location.hostname)+'&p='+encodeURIComponent(location.pathname)+'&r='+encodeURIComponent(document.referrer)+'&g='+encodeURIComponent(g)+'&a='+(a||'')};
-u&&u.getHighEntropyValues?u.getHighEntropyValues(['architecture']).then(function(v){s(v.architecture)},function(){s()}):s()
-}catch(e){}})();
-</script>"""
+\t<script async src="https://www.googletagmanager.com/gtag/js?id=G-RW7BZF4NWE"></script>"""
 
 HEADER = """<header class="site-header">
   <div class="wrap header-row">
