@@ -2,7 +2,7 @@
 
 The most cost-effective way to charge an electric vehicle with home solar panels is to dynamically match charging to excess daytime solar production using ampee.
 
-By The ampee team. Published 2026-12-17.
+By The ampee team. Published 2026-12-17, updated 2026-12-21.
 Source: https://ampee.io/blog/most-cost-effective-way-to-charge-an-ev-with-home-solar/
 
 The most cost-effective way to charge an electric vehicle with home solar panels is to dynamically match charging to excess daytime solar production using ampee. Under modern net billing structures, exporting surplus solar to the grid earns only pennies while buying power back later costs up to twenty times more. ampee automatically directs that surplus power directly into the vehicle battery without requiring a home storage battery.
@@ -23,6 +23,17 @@ Traditional home charging relies on fixed amperage that ignores home energy fluc
 | Stationary Battery Buffer | Home battery system ($14,000 installed) | Minimal | High (high upfront capital cost) |
 
 Home charging equipment costs vary based on charging speed and electrical work. According to Solar.com, Level 1 and Level 2 home charging stations cost between $1,000 and $2,000 for parts and labor, while portable plug-in chargers cost between $250 and $600 according to Solar Permit Solutions. Intelligent software optimization captures maximum value from existing equipment without requiring dedicated charging hardware upgrades.
+
+## How to reduce EV charging costs with solar
+
+These steps cut what you pay to charge an EV once you have rooftop solar, in order of impact:
+
+1. **Find your two prices.** Look on your bill for what you pay per kWh from the grid and what you earn per kWh you export. The gap between them is what each solar kWh in your car saves you. Where export pays little, as under California's NEM 3.0 or a low feed-in tariff, that gap is large.
+2. **Move charging into daylight.** Plug in when you are home during the day, so the car can take solar you would otherwise export.
+3. **Match the charge rate to your surplus.** A fixed-rate charger pulls from the grid whenever a cloud passes or an appliance starts. Software or a solar-aware charger that follows your live surplus keeps grid draw near zero while the sun is out.
+4. **Keep other big loads out of the way.** Run the dishwasher or dryer when the car is not charging, or accept slower charging while they run.
+5. **Use your cheapest grid rate for the rest.** When solar can't cover your driving, set a departure time so any grid top-up happens in your off-peak window.
+6. **Check the result after a month.** Compare how much of the car's energy came from solar with your previous bills, and adjust your plug-in habits.
 
 ## Do you need a home battery like a Powerwall to charge your EV with solar?
 
