@@ -1,0 +1,36 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.ampee/ampee",
+  "title": "ampee solar EV charging",
+  "description": "See and control solar EV charging with ampee: live solar, car status, sessions and savings.",
+  "version": "1.0.2",
+  "websiteUrl": "https://ampee.io/mcp",
+  "icons": [
+    {
+      "src": "https://ampee.io/mcp/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    },
+    {
+      "src": "https://ampee.io/mcp/icon-128.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "128x128"
+      ]
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/alonmaoz-ship-it/ampee-site",
+    "source": "github",
+    "id": "1446453209",
+    "subfolder": "mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://api.ampee.io/mcp"
+    }
+  ]
+}
