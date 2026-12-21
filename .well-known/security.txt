@@ -1,0 +1,5 @@
+Contact: mailto:support@ampee.io
+Expires: 2027-12-21T00:00:00.000Z
+Preferred-Languages: en
+Policy: https://ampee.io/security/
+Canonical: https://ampee.io/.well-known/security.txt

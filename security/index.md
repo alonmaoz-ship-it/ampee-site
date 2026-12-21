@@ -36,6 +36,8 @@ Fixes go through the same tested, automated pipeline as every other change. Each
 
 ## Reporting a vulnerability
 
+This section is ampee's vulnerability disclosure policy. It is also published in machine-readable form at [ampee.io/.well-known/security.txt](https://ampee.io/.well-known/security.txt).
+
 If you think you've found a security issue in ampee, please email [support@ampee.io](mailto:support@ampee.io?subject=Security%20report) with "Security" in the subject line. It helps to include:
 
 - what you found and where (a web address, an app screen, or the app version)
