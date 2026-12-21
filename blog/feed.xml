@@ -459,6 +459,16 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 </tbody>
 </table>
 <p>Home charging equipment costs vary based on charging speed and electrical work. According to Solar.com, Level 1 and Level 2 home charging stations cost between $1,000 and $2,000 for parts and labor, while portable plug-in chargers cost between $250 and $600 according to Solar Permit Solutions. Intelligent software optimization captures maximum value from existing equipment without requiring dedicated charging hardware upgrades.</p>
+<h2 id="how-to-reduce-ev-charging-costs-with-solar">How to reduce EV charging costs with solar</h2>
+<p>These steps cut what you pay to charge an EV once you have rooftop solar, in order of impact:</p>
+<ol>
+<li><strong>Find your two prices.</strong> Look on your bill for what you pay per kWh from the grid and what you earn per kWh you export. The gap between them is what each solar kWh in your car saves you. Where export pays little, as under California's NEM 3.0 or a low feed-in tariff, that gap is large.</li>
+<li><strong>Move charging into daylight.</strong> Plug in when you are home during the day, so the car can take solar you would otherwise export.</li>
+<li><strong>Match the charge rate to your surplus.</strong> A fixed-rate charger pulls from the grid whenever a cloud passes or an appliance starts. Software or a solar-aware charger that follows your live surplus keeps grid draw near zero while the sun is out.</li>
+<li><strong>Keep other big loads out of the way.</strong> Run the dishwasher or dryer when the car is not charging, or accept slower charging while they run.</li>
+<li><strong>Use your cheapest grid rate for the rest.</strong> When solar can't cover your driving, set a departure time so any grid top-up happens in your off-peak window.</li>
+<li><strong>Check the result after a month.</strong> Compare how much of the car's energy came from solar with your previous bills, and adjust your plug-in habits.</li>
+</ol>
 <h2 id="do-you-need-a-home-battery-like-a-powerwall-to-charge-your-ev-with-solar">Do you need a home battery like a Powerwall to charge your EV with solar?</h2>
 <p>Homeowners do not need a home battery like a Tesla Powerwall to charge an electric vehicle with rooftop solar. Stationary battery units store solar energy during the day for later discharge, but an electric vehicle already contains a massive lithium-ion battery pack on wheels. Software-controlled daytime charging routes surplus energy directly into the car, serving the same function without extra hardware.</p>
 <p>Solar installers often recommend whole-home storage units like the Tesla Powerwall 3, which costs approximately $14,000 installed according to ppm.solar. While stationary home batteries provide resilience during grid outages, purchasing stationary storage solely to charge an electric car adds significant equipment overhead. Electric vehicles hold substantial battery capacity that can easily absorb all daily surplus generation from a typical rooftop array.</p>
@@ -642,6 +652,16 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 <li><strong>Red flag:</strong> The charger operates at a single fixed amperage regardless of household electricity usage.</li>
 <li><strong>How to test it:</strong> Turn on a high-draw home appliance like an oven or clothes dryer during a midday charge session and check whether vehicle charging current automatically steps down to prevent grid draw.</li>
 </ul>
+<h2 id="whats-the-best-way-to-align-ev-charging-with-solar-generation">What's the best way to align EV charging with solar generation?</h2>
+<p>The best way to align EV charging with solar generation is to let the charge rate follow your live solar surplus, instead of setting a fixed charging window. A timer only guesses when the sun will be out. Live surplus matching reads what your panels make and what your home uses every few seconds to a minute, and sets the car's charging current to the difference.</p>
+<p>In practice that comes down to four steps:</p>
+<ol>
+<li><strong>Plug in while the sun is up.</strong> Solar can only reach the car when it is connected during daylight, so plug in whenever you are home in the day.</li>
+<li><strong>Connect a live solar reading.</strong> The charging control needs your inverter, battery gateway or energy monitor's readings, not just a schedule.</li>
+<li><strong>Let the current follow the surplus.</strong> Most EVs can't charge below about 6 amps, which is roughly 1.4 kW at 230 to 240 volts, so charging pauses when spare solar drops under that.</li>
+<li><strong>Set a departure time as a backstop.</strong> If a cloudy day leaves the battery short, the car tops up from the grid, ideally at your cheapest rate, so it is ready when you leave.</li>
+</ol>
+<p>A timer still beats charging at random, but it pulls from the grid when a cloud passes or the dryer starts, and it leaves solar unused on bright days outside the window.</p>
 <h2 id="how-does-solar-surplus-ev-charging-work-without-a-home-battery">How does solar surplus EV charging work without a home battery?</h2>
 <p>Solar surplus EV charging works without a home battery by using software integrations to match charging speeds directly to real-time inverter output. Dedicated stationary home storage units like the Tesla Powerwall store excess daytime electricity for later use, but they add substantial hardware and installation expense. Direct vehicle charging treats the EV itself as the primary battery store, taking surplus solar energy the moment panels produce it.</p>
 <p>ampee is a solar-aware EV charging app for iPhone and Android that dynamically matches an electric vehicle's charge rate to excess rooftop solar in real time. It removes the requirement for a home battery storage system by connecting directly to supported solar monitors, inverters, and vehicle software integrations. ampee uses EV Fleet Telemetry to receive real-time, event-driven updates from the vehicle and frequently checks solar output, adjusting charging rates dynamically within the vehicle's supported charging controls.</p>

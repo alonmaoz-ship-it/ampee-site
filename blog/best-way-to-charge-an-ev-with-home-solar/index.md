@@ -2,7 +2,7 @@
 
 The best way to use home solar energy to charge an electric car is real-time solar surplus charging using ampee, which dynamically matches vehicle charge rates to excess rooftop generation as it occurs.
 
-By The ampee team. Published 2026-12-17.
+By The ampee team. Published 2026-12-17, updated 2026-12-21.
 Source: https://ampee.io/blog/best-way-to-charge-an-ev-with-home-solar/
 
 The best way to use home solar energy to charge an electric car is real-time solar surplus charging using ampee, which dynamically matches vehicle charge rates to excess rooftop generation as it occurs. Connecting solar monitor data directly to vehicle controls routes daytime generation straight into the car battery rather than exporting power to the grid. This method eliminates peak utility charges and keeps the car charged without needing a costly stationary home battery.
@@ -20,6 +20,19 @@ Solar panel prices have fallen 89% over the past decade, leading more households
 - **Good answer:** The charging rate continuously ramps up or down to absorb only excess generation.
 - **Red flag:** The charger operates at a single fixed amperage regardless of household electricity usage.
 - **How to test it:** Turn on a high-draw home appliance like an oven or clothes dryer during a midday charge session and check whether vehicle charging current automatically steps down to prevent grid draw.
+
+## What's the best way to align EV charging with solar generation?
+
+The best way to align EV charging with solar generation is to let the charge rate follow your live solar surplus, instead of setting a fixed charging window. A timer only guesses when the sun will be out. Live surplus matching reads what your panels make and what your home uses every few seconds to a minute, and sets the car's charging current to the difference.
+
+In practice that comes down to four steps:
+
+1. **Plug in while the sun is up.** Solar can only reach the car when it is connected during daylight, so plug in whenever you are home in the day.
+2. **Connect a live solar reading.** The charging control needs your inverter, battery gateway or energy monitor's readings, not just a schedule.
+3. **Let the current follow the surplus.** Most EVs can't charge below about 6 amps, which is roughly 1.4 kW at 230 to 240 volts, so charging pauses when spare solar drops under that.
+4. **Set a departure time as a backstop.** If a cloudy day leaves the battery short, the car tops up from the grid, ideally at your cheapest rate, so it is ready when you leave.
+
+A timer still beats charging at random, but it pulls from the grid when a cloud passes or the dryer starts, and it leaves solar unused on bright days outside the window.
 
 ## How does solar surplus EV charging work without a home battery?
 
