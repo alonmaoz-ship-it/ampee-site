@@ -4,7 +4,7 @@ Solar EV charging app with a free savings calculator.
 
 ampee matches your EV's charge rate to excess home solar in real time, so NEM 3.0 export losses turn into miles instead of low-value grid credits. It is a phone app for iPhone and Android, built for EV and rooftop solar homes.
 
-Source: https://ampee.io/ (page text last updated 2026-12-21)
+Source: https://ampee.io/ (page text last updated 2026-12-22)
 
 - **No Powerwall required:** works with any solar setup, battery or none.
 - **3-minute setup:** connect your EV and solar accounts, then go.
@@ -15,6 +15,15 @@ Download: [App Store](https://apps.apple.com/app/id6787160832) · [Google Play](
 ## Your solar is worth more in your EV than on the grid
 
 In California, exported solar can earn roughly 2-8¢/kWh while retail power costs around 50-60¢/kWh at peak. Exporting unused solar instead of using it for EV charging, or pulling from the grid unnecessarily, can mean roughly $50-$200 a month of lost value (an illustrative range; your figure depends on your system, driving and rates). ampee solves for both.
+
+## See ampee at work
+
+One real sunny day, and a quick tour of the app. A real day of solar EV charging at our home, recorded by ampee on 18 July 2026 in 4-minute readings. The home battery fills first, then the car takes the spare solar: about 7 kW at midday, turned down when the house needs more. That day, 43 of the 68 kWh of solar went into the car (whole home, estimated from the readings).
+
+- [Charging an EV on surplus solar: one real day](https://www.youtube.com/watch?v=byaTCnWU_AQ) (1:49)
+- [A quick tour of the ampee app](https://www.youtube.com/watch?v=VminMyLKcCU) (1:20)
+- [Set up ampee with a Fronius inverter and a Raspberry Pi](https://www.youtube.com/watch?v=-gxRs1zbIcY) (1:41)
+- [ChargeHQ closed: how to move your solar EV charging to ampee](https://www.youtube.com/watch?v=TNptpesy1L8) (2:05)
 
 ## Every watt, tracked in real time
 
