@@ -1,8 +1,10 @@
 # ampee: never waste sunlight again
 
+Solar EV charging app with a free savings calculator.
+
 ampee matches your EV's charge rate to excess home solar in real time, so NEM 3.0 export losses turn into miles instead of low-value grid credits. It is a phone app for iPhone and Android, built for EV and rooftop solar homes.
 
-Source: https://ampee.io/ (page text last updated 2026-12-20)
+Source: https://ampee.io/ (page text last updated 2026-12-21)
 
 - **No Powerwall required:** works with any solar setup, battery or none.
 - **3-minute setup:** connect your EV and solar accounts, then go.
