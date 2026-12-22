@@ -51,6 +51,28 @@ ampee is designed around existing solar households, not only the small slice tha
 - **Savings stats:** free in the app’s Stats tab: see solar kWh captured, export value avoided, and how much charging shifted into your roof's output.
 - **Push notifications:** know when solar charging starts, pauses, catches a cloud bank, or finishes before departure.
 
+## What ampee users say
+
+The written reviews ampee has on the App Store, quoted as posted. App Store ratings on December 21, 2026: 4.3 out of 5 from 4 ratings in the US, and 5.0 from 1 rating in Australia.
+
+> **Very good app** (5 stars)
+>
+> I have been using this software for several months. It has undergone considerable enhancement over that time. It now exceeds the capabilities of the discontinued ChargeHQ software that I’d previously been using. Ampee reliably and efficiently utilises excess solar to charge my Tesla utilising my Fronius inverter and consumption meter. Because I have a 3 phase home it can uniquely also reduce the minimum charging amps per phase to be within the capacity of my 5kW solar system -something the standard Tesla charging software cannot do. I would highly recommend this app to anyone wanting to only run their EV on sunshine!
+>
+> blakey!, [App Store, Australia](https://apps.apple.com/au/app/id6787160832), Nov 1, 2026
+
+> **Love it!** (5 stars)
+>
+> Great app! I just started using it, and setup was incredibly easy. If you have solar panels and an EV, this is a smart way to use your excess solar energy instead of exporting it to the grid. My car charges automatically when there’s surplus solar, and I’m already seeing the benefits.
+>
+> MovieNight123, [App Store, US](https://apps.apple.com/us/app/id6787160832), Aug 5, 2026
+
+> **Good value for money** (5 stars)
+>
+> I have it for a couple of weeks it saved me 22$. Good app, I like it
+>
+> imvestor2, [App Store, US](https://apps.apple.com/us/app/id6787160832), Aug 5, 2026
+
 ## What solar EV owners ask first
 
 ### What will ampee cost?
