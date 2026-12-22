@@ -60,6 +60,7 @@ SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FAQ_HEADINGS = {"faq", "faqs", "frequently asked questions"}
 IOS_APP = "https://apps.apple.com/app/id6787160832"
 ANDROID_APP = "https://play.google.com/store/apps/details?id=io.ampee.app"
+YOUTUBE = "https://www.youtube.com/channel/UCx0sWiWxPe1uFBrGyN0pp4A"  # ampee's YouTube channel (@ampeellc)
 
 
 class BuildError(Exception):
@@ -317,7 +318,7 @@ ORGANIZATION = {
     "url": f"{SITE}/",
     "logo": {"@type": "ImageObject", "url": f"{SITE}{LOGO}"},
     "email": "hello@ampee.io",
-    "sameAs": [IOS_APP, ANDROID_APP],
+    "sameAs": [IOS_APP, ANDROID_APP, YOUTUBE],
 }
 
 
