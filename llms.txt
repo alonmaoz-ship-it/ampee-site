@@ -13,9 +13,10 @@
 - [Full text of every guide](https://api.ampee.io/llms-full.txt): all guides in one plain-text file
 
 ## Key facts
-- Pricing: the dashboard, live solar data and charging history are free. Automatic solar charge control is a subscription: US$6.99 a month or US$69.90 a year in the US, per home, covering up to 3 cars, after a 30-day free trial. App stores show local prices. [Pricing](https://api.ampee.io/pricing)
-- Security: ampee publishes how it protects data, manages vulnerabilities and responds to incidents, and how to report a vulnerability, on its [security page](https://ampee.io/security/), with a machine-readable [security.txt](https://ampee.io/.well-known/security.txt).
-- Car safety: ampee changes only the charge current, through the car's or charger's own supported controls, the same way the owner could in the car's app. The car's own charging limits and the owner's set maximum and minimum charge levels always apply. [FAQ](https://api.ampee.io/faq)
+- [Pricing](https://api.ampee.io/pricing): the dashboard, live solar data and charging history are free. Automatic solar charge control is a subscription: US$6.99 a month or US$69.90 a year in the US, per home, covering up to 3 cars, after a 30-day free trial. App stores show local prices.
+- [Security](https://ampee.io/security/): how ampee protects data, manages vulnerabilities and responds to incidents, and how to report a vulnerability.
+- [security.txt](https://ampee.io/.well-known/security.txt): machine-readable security contact.
+- [Car safety](https://api.ampee.io/faq): ampee changes only the charge current, through the car's or charger's own supported controls, the same way the owner could in the car's app. The car's own charging limits and the owner's set maximum and minimum charge levels always apply.
 
 ## Blog
 - [ampee blog](https://ampee.io/blog/): all articles
