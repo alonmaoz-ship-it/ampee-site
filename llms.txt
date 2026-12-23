@@ -2,21 +2,61 @@
 
 > ampee is a solar-aware EV charging app (iOS and Android). It watches your home's live solar production and usage and sets your car's charge rate to your surplus solar, so spare sunshine charges the car instead of being exported. Works with Tesla directly and any EV through a supported OCPP smart charger; connects to major solar inverters and home batteries. ampee is software (a phone app that sets how fast your existing car draws power from your surplus solar). It is not a hardware EV charger, not a public charging network, and unrelated to the electrical unit ampere, the AmpMe music app, Ampere (carmaker or chips), AmpUp or AMPECO.
 
-## Guides and reference
-- [How to charge your EV from solar](https://api.ampee.io/solar-ev-charging): the complete guide
-- [All guides](https://api.ampee.io/guides): by country, inverter and car
-- [Integrations](https://api.ampee.io/integrations): supported cars, inverters, chargers, batteries
-- [FAQ](https://api.ampee.io/faq): cost, hardware, safety, setup
-- [ChargeHQ alternative](https://api.ampee.io/chargehq-alternative): migrating from ChargeHQ
+## Product
+- [ampee home page](https://ampee.io/): what the app does and how it charges your car from spare solar
+- [Pricing](https://api.ampee.io/pricing): the dashboard, live solar data and charging history are free. Automatic solar charge control is a subscription: US$6.99 a month or US$69.90 a year in the US, per home, covering up to 3 cars, after a 30-day free trial. App stores show local prices.
+- [Car safety](https://api.ampee.io/faq): ampee changes only the charge current, through the car's or charger's own supported controls, the same way the owner could in the car's app. The car's own charging limits and the owner's set maximum and minimum charge levels always apply.
+- [Savings calculator](https://api.ampee.io/savings-calculator): estimate what solar-matched charging is worth compared with a fixed charge rate
 - [About ampee](https://api.ampee.io/about): who makes it, pricing, privacy
 - [Use ampee with AI assistants](https://ampee.io/mcp/): connect Claude, ChatGPT or any MCP client to ampee (server: https://api.ampee.io/mcp)
-- [Full text of every guide](https://api.ampee.io/llms-full.txt): all guides in one plain-text file
 
-## Key facts
-- [Pricing](https://api.ampee.io/pricing): the dashboard, live solar data and charging history are free. Automatic solar charge control is a subscription: US$6.99 a month or US$69.90 a year in the US, per home, covering up to 3 cars, after a 30-day free trial. App stores show local prices.
-- [Security](https://ampee.io/security/): how ampee protects data, manages vulnerabilities and responds to incidents, and how to report a vulnerability.
-- [security.txt](https://ampee.io/.well-known/security.txt): machine-readable security contact.
-- [Car safety](https://api.ampee.io/faq): ampee changes only the charge current, through the car's or charger's own supported controls, the same way the owner could in the car's app. The car's own charging limits and the owner's set maximum and minimum charge levels always apply.
+## Guides
+- [How to charge your EV from solar](https://api.ampee.io/solar-ev-charging): the complete guide
+- [All guides](https://api.ampee.io/guides): by country, utility, solar system, charger and car
+- [Best apps to charge an EV from solar](https://api.ampee.io/guides/best-solar-ev-charging-apps): the options compared
+- [What is solar surplus charging?](https://api.ampee.io/guides/what-is-solar-surplus-charging): the idea in plain terms
+- [Charge an EV from solar in the USA](https://api.ampee.io/guides/charge-ev-from-solar-usa)
+- [Charge your EV from solar with PG&E](https://api.ampee.io/guides/solar-ev-charging-pge)
+- [Charge your EV from solar with SCE](https://api.ampee.io/guides/solar-ev-charging-sce)
+- [Charge your EV from solar with SDG&E](https://api.ampee.io/guides/solar-ev-charging-sdge)
+- [Charge your EV from solar with APS](https://api.ampee.io/guides/solar-ev-charging-aps)
+- [Charge your EV from solar with SRP](https://api.ampee.io/guides/solar-ev-charging-srp)
+- [Charge your EV from solar with TEP](https://api.ampee.io/guides/solar-ev-charging-tep)
+- [Solar EV charging in Australia](https://api.ampee.io/guides/solar-ev-charging-australia)
+- [EV charging with Amber Electric](https://api.ampee.io/guides/ev-charging-with-amber-electric)
+- [Charge an EV from solar in the UK](https://api.ampee.io/guides/solar-ev-charging-uk)
+
+## Integrations
+- [Integrations](https://api.ampee.io/integrations): supported cars, chargers, solar inverters, energy monitors and home batteries
+- [Charge your EV from Fronius solar surplus](https://api.ampee.io/guides/charge-ev-from-fronius-solar)
+- [Charge your EV from GoodWe solar surplus](https://api.ampee.io/guides/charge-ev-from-goodwe-solar)
+- [Charge your EV from Sungrow solar surplus in Australia](https://api.ampee.io/guides/charge-ev-from-sungrow-solar)
+- [Charge your EV from Tesla Powerwall and solar](https://api.ampee.io/guides/charge-ev-from-tesla-powerwall-solar)
+- [Charge your EV from solar with a Sense monitor](https://api.ampee.io/guides/charge-ev-from-sense-solar)
+- [Charge your EV from solar with an Emporia Vue](https://api.ampee.io/guides/charge-ev-from-emporia-vue-solar)
+- [Send your own solar data to ampee](https://api.ampee.io/guides/send-solar-data-to-ampee-push-api): the push API, for Home Assistant, a Shelly meter or a script
+- [What app lets me charge my Tesla from home solar surplus?](https://api.ampee.io/guides/tesla-solar-charging-app)
+- [Can a Tesla Wall Connector charge from solar surplus?](https://api.ampee.io/guides/tesla-wall-connector-solar-charging)
+- [Charge your EV from solar with a Wallbox Pulsar Plus](https://api.ampee.io/guides/charge-ev-from-solar-wallbox-pulsar)
+- [Can I charge my EV with solar without a special smart charger?](https://api.ampee.io/guides/charge-ev-from-solar-without-smart-charger)
+
+## Comparisons
+- [ChargeHQ alternative](https://api.ampee.io/chargehq-alternative): migrating from ChargeHQ
+- [How to compare solar EV charging apps](https://api.ampee.io/guides/solar-ev-charging-app-subscription): live surplus, departure times and subscription value
+- [ampee vs Home Assistant and evcc](https://api.ampee.io/guides/ampee-vs-home-assistant-evcc): DIY or app
+- [ampee vs Optiwatt](https://api.ampee.io/guides/ampee-vs-optiwatt)
+- [ampee vs OverflowEV](https://api.ampee.io/guides/ampee-vs-overflowev)
+- [ampee vs SundialEV](https://api.ampee.io/guides/ampee-vs-sundialev)
+- [ampee vs Tesla Charge on Solar](https://api.ampee.io/guides/ampee-vs-tesla-charge-on-solar)
+- [ampee vs a smart solar charger](https://api.ampee.io/guides/ampee-vs-smart-solar-chargers): app or new hardware
+
+## Support and legal
+- [FAQ](https://api.ampee.io/faq): cost, hardware, safety, setup
+- [Help](https://api.ampee.io/help): setting up solar and a charger, with support at support@ampee.io
+- [Security](https://ampee.io/security/): how ampee protects data, manages vulnerabilities and responds to incidents, and how to report a vulnerability
+- [security.txt](https://ampee.io/.well-known/security.txt): machine-readable security contact
+- [Privacy policy](https://api.ampee.io/privacy)
+- [Terms of service](https://api.ampee.io/terms)
 
 ## Blog
 - [ampee blog](https://ampee.io/blog/): all articles
@@ -33,3 +73,11 @@
 ## Apps
 - [iOS](https://apps.apple.com/app/id6787160832)
 - [Android](https://play.google.com/store/apps/details?id=io.ampee.app)
+
+## Optional
+- [Full text of every guide](https://api.ampee.io/llms-full.txt): all guides in one plain-text file
+- [Can I charge my EV from solar at night without a battery?](https://api.ampee.io/guides/charge-ev-from-solar-at-night)
+- [How much solar do I need to charge an EV?](https://api.ampee.io/guides/how-much-solar-to-charge-an-ev)
+- [Is it better to export solar or use it to charge my EV?](https://api.ampee.io/guides/export-or-self-consume-solar-ev)
+- [What is a kWh of surplus solar worth? Export vs import prices](https://api.ampee.io/guides/solar-export-vs-import-prices)
+- [Net metering vs net billing vs feed-in tariff](https://api.ampee.io/guides/net-metering-vs-net-billing-vs-feed-in-tariff)
