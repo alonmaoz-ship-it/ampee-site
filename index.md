@@ -22,8 +22,6 @@ A quick tour of the app, and one real sunny day. A real day of solar EV charging
 
 - [A quick tour of the ampee app](https://www.youtube.com/watch?v=VminMyLKcCU) (1:20)
 - [Charging an EV on surplus solar: one real day](https://www.youtube.com/watch?v=byaTCnWU_AQ) (1:49)
-- [Set up ampee with a Fronius inverter and a Raspberry Pi](https://www.youtube.com/watch?v=-gxRs1zbIcY) (1:41)
-- [ChargeHQ closed: how to move your solar EV charging to ampee](https://www.youtube.com/watch?v=TNptpesy1L8) (2:05)
 
 ## Every watt, tracked in real time
 
