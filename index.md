@@ -18,10 +18,10 @@ In California, exported solar can earn roughly 2-8¢/kWh while retail power cost
 
 ## See ampee at work
 
-One real sunny day, and a quick tour of the app. A real day of solar EV charging at our home, recorded by ampee on 18 July 2026 in 4-minute readings. The home battery fills first, then the car takes the spare solar: about 7 kW at midday, turned down when the house needs more. That day, 43 of the 68 kWh of solar went into the car (whole home, estimated from the readings).
+A quick tour of the app, and one real sunny day. A real day of solar EV charging at our home, recorded by ampee on 18 July 2026 in 4-minute readings. The home battery fills first, then the car takes the spare solar: about 7 kW at midday, turned down when the house needs more. That day, 43 of the 68 kWh of solar went into the car (whole home, estimated from the readings).
 
-- [Charging an EV on surplus solar: one real day](https://www.youtube.com/watch?v=byaTCnWU_AQ) (1:49)
 - [A quick tour of the ampee app](https://www.youtube.com/watch?v=VminMyLKcCU) (1:20)
+- [Charging an EV on surplus solar: one real day](https://www.youtube.com/watch?v=byaTCnWU_AQ) (1:49)
 - [Set up ampee with a Fronius inverter and a Raspberry Pi](https://www.youtube.com/watch?v=-gxRs1zbIcY) (1:41)
 - [ChargeHQ closed: how to move your solar EV charging to ampee](https://www.youtube.com/watch?v=TNptpesy1L8) (2:05)
 
