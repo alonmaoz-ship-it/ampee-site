@@ -14,7 +14,7 @@ Download: [App Store](https://apps.apple.com/app/id6787160832) · [Google Play](
 
 ## Your solar is worth more in your EV than on the grid
 
-In California, exported solar can earn roughly 2-8¢/kWh while retail power costs around 50-60¢/kWh at peak. Exporting unused solar instead of using it for EV charging, or pulling from the grid unnecessarily, can mean roughly $50-$200 a month of lost value (an illustrative range; your figure depends on your system, driving and rates). ampee solves for both.
+In California, exported solar can earn roughly 2-8¢/kWh while retail power costs around 50-60¢/kWh at peak. Exporting unused solar instead of using it for EV charging, or pulling from the grid unnecessarily, can mean roughly $40-$60/month per EV in lost value (an illustrative range; your figure depends on your system, driving and rates). ampee solves for both.
 
 ## See ampee at work
 
