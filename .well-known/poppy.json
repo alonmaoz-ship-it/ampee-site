@@ -1,0 +1,11 @@
+{
+  "protocol_version": "1.0",
+  "organization": {
+    "name": "ampee",
+    "domain": "ampee.io",
+    "logo_uri": "https://ampee.io/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png"
+  },
+  "web": {
+    "disabled": false
+  }
+}
