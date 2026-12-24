@@ -21,7 +21,7 @@ store listings and ampee's social pages); other schema nodes point at it by `@id
 
 ## Social pages
 `tools/social.py` holds the one list of ampee's own pages elsewhere (YouTube, Facebook, Instagram, LinkedIn). The blog and
-video builds put it in the footer and in `sameAs`; the homepage, /security/, /mcp/, `llms.txt` and `index.md` are edited by
+video builds put it in the footer (as icons from `images/social.svg`) and in `sameAs`; the homepage, /security/, /mcp/, `llms.txt` and `index.md` are edited by
 hand. `python3 tools/social.py` checks that they all agree. The ampee repo keeps the same list for the api.ampee.io pages.
 
 ## Videos (ampee.io/videos/)
