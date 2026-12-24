@@ -254,7 +254,12 @@ def main() -> None:
               f"[YouTube](https://www.youtube.com/watch?v={v['yt']}))\n\n"
               + "\n\n".join(to_md(p) for p in v["body"]) + "\n")
 
-    head = ld(ORG) + "\n" + ld(crumbs(("ampee", f"{SITE}/"), ("Videos", f"{SITE}/videos/")))
+    collection = {
+        "@type": "CollectionPage", "@id": f"{SITE}/videos/#webpage", "url": f"{SITE}/videos/", "name": LIST_TITLE,
+        "description": LIST_DESC, "inLanguage": "en", "isPartOf": {"@id": f"{SITE}/#site"},
+        "publisher": {"@id": f"{SITE}/#org"},
+    }
+    head = "\n".join([ld(ORG), ld(collection), ld(crumbs(("ampee", f"{SITE}/"), ("Videos", f"{SITE}/videos/")))])
     listing = ('<header class="blog-head"><h1>ampee videos</h1><p class="lede">Short videos on charging your car '
                'from your own rooftop solar.</p></header>\n<section class="cards">\n'
                + "\n".join(card(v) for v in VIDEOS) + "\n</section>")

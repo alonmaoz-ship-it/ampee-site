@@ -379,6 +379,7 @@ def render_post(post: dict, posts: list[dict]) -> str:
         ld.append({
             "@context": "https://schema.org",
             "@type": "FAQPage",
+            "publisher": dict(ORG),
             "mainEntity": [
                 {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
                 for q, a in post["faq"]
