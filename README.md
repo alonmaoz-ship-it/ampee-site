@@ -19,6 +19,12 @@ and /security/ have hand-written copies (`index.md`, `security/index.md`): updat
 Every page carries the site-wide Organization JSON-LD (`@id` https://ampee.io/#org, with logo and sameAs links to the
 App Store and Google Play listings); other schema nodes point at it by `@id`.
 
+## Videos (ampee.io/videos/)
+Google only indexes a video that is the main content of its own page, so every video has a watch page under `/videos/`,
+written by `python3 tools/build_videos.py` from the list at the top of that file. Keep `VideoObject` data and players
+off every other page: the homepage tiles link to the watch pages (and play in place on a click). The homepage's moving
+background is an animated picture (`assets/*.avif`, with a `.jpg` still), not a `<video>`, for the same reason.
+
 ## Sitemaps
 `sitemap.xml` (the file robots.txt and Search Console point at) is a sitemap index with one sitemap per page type:
 - `sitemap-blog.xml`: every URL under /blog/. The blog build writes it; don't edit it by hand.

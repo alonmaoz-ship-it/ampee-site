@@ -16,9 +16,9 @@ Download: [App Store](https://apps.apple.com/app/id6787160832) · [Google Play](
 
 A 25-second intro, a quick tour of the app, and one real sunny day. A real day of solar EV charging at our home, recorded by ampee on 18 July 2026 in 4-minute readings. The home battery fills first, then the car takes the spare solar: about 7 kW at midday, turned down when the house needs more. That day, 43 of the 68 kWh of solar went into the car (whole home, estimated from the readings).
 
-- [ampee in 25 seconds](https://www.youtube.com/watch?v=6DabbSZVnqg) (0:25)
-- [A quick tour of the ampee app](https://www.youtube.com/watch?v=VminMyLKcCU) (1:20)
-- [Charging an EV on surplus solar: one real day](https://www.youtube.com/watch?v=byaTCnWU_AQ) (1:49)
+- [ampee in 25 seconds](https://ampee.io/videos/charge-your-ev-with-your-own-sunshine/) (0:25)
+- [A quick tour of the ampee app](https://ampee.io/videos/ampee-app-tour/) (1:20)
+- [Charging an EV on surplus solar: one real day](https://ampee.io/videos/one-real-day-of-solar-ev-charging/) (1:49)
 
 ## Your solar is worth more in your EV than on the grid
 

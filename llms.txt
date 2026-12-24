@@ -8,6 +8,7 @@
 - [Car safety](https://api.ampee.io/faq): ampee changes only the charge current, through the car's or charger's own supported controls, the same way the owner could in the car's app. The car's own charging limits and the owner's set maximum and minimum charge levels always apply.
 - [Savings calculator](https://api.ampee.io/savings-calculator): estimate what solar-matched charging is worth compared with a fixed charge rate
 - [About ampee](https://api.ampee.io/about): who makes it, pricing, privacy
+- [Videos](https://ampee.io/videos/): a 25-second intro, an app tour, one real sunny day, and moving over from ChargeHQ
 - [Use ampee with AI assistants](https://ampee.io/mcp/): connect Claude, ChatGPT or any MCP client to ampee (server: https://api.ampee.io/mcp)
 
 ## Guides
