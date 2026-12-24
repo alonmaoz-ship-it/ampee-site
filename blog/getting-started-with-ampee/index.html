@@ -31,7 +31,7 @@
 	<meta name="twitter:description" content="How to set up ampee to charge your EV from spare rooftop solar without a home battery: check your car and charger, connect your solar, watch the live dashboard, then turn on solar charging and a departure time.">
 	<meta name="twitter:image" content="https://ampee.io/assets/IVAd1kq3HBDSqnIAhRdTppRK3o.png">
 	<meta property="article:published_time" content="2026-12-20">
-	<meta property="article:modified_time" content="2026-12-20">
+	<meta property="article:modified_time" content="2026-12-24">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@type": "Organization",
@@ -61,9 +61,9 @@
  "headline": "Getting started with ampee for solar-aware EV charging",
  "description": "How to set up ampee to charge your EV from spare rooftop solar without a home battery: check your car and charger, connect your solar, watch the live dashboard, then turn on solar charging and a departure time.",
  "datePublished": "2026-12-20",
- "dateModified": "2026-12-20",
+ "dateModified": "2026-12-24",
  "inLanguage": "en",
- "wordCount": 1260,
+ "wordCount": 1684,
  "author": {
   "@id": "https://ampee.io/#org"
  },
@@ -118,7 +118,7 @@
    "name": "Do I need a home battery to use ampee?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No. Your car's battery stores the surplus solar. If you do have a home battery, ampee can let it fill first or share the surplus with the car."
+    "text": "No. Your car's battery stores the surplus solar. If you do have a home battery, ampee can let it fill first and give the car what is left over."
    }
   },
   {
@@ -134,7 +134,7 @@
    "name": "Do I need new hardware or an electrician?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "No for most setups. ampee connects to the car, charger and inverter accounts you already have. The exception is a local bridge, such as the one for Enphase, which runs on a computer you already own or a small Raspberry Pi."
+    "text": "No for most setups. ampee connects to the car, charger and inverter accounts you already have. The exception is a local bridge, such as the ones for Enphase and SolarEdge, which runs on a computer you already own or a small Raspberry Pi."
    }
   },
   {
@@ -150,7 +150,7 @@
    "name": "Will ampee drain my car's 12V battery or charge it past my limit?",
    "acceptedAnswer": {
     "@type": "Answer",
-    "text": "ampee only uses the car's own supported charging controls, respects your maximum charge level and minimum floor, and is designed to avoid waking the car more than it needs to."
+    "text": "ampee only uses the car's own supported charging controls, stops solar charging at the level you set (90% by default), and is designed to avoid waking the car more than it needs to."
    }
   },
   {
@@ -185,62 +185,65 @@
 <p class="tags"><span class="tag">Getting started</span><span class="tag">Setup guide</span><span class="tag">Solar EV charging</span></p>
 <h1>Getting started with ampee for solar-aware EV charging</h1>
 <p class="lede">How to set up ampee to charge your EV from spare rooftop solar without a home battery: check your car and charger, connect your solar, watch the live dashboard, then turn on solar charging and a departure time.</p>
-<p class="byline">By The ampee team · <time datetime="2026-12-20">December 20, 2026</time> · 6 min read</p>
+<p class="byline">By The ampee team · <time datetime="2026-12-20">December 20, 2026</time> · Updated <time datetime="2026-12-24">December 24, 2026</time> · 8 min read</p>
 </header>
 <div class="prose">
-<p>ampee is an iPhone and Android app that reads your home's live solar production and usage, then sets your car's charge rate to whatever solar is spare. Getting started takes four steps: check that your car or charger can take commands, connect your solar, watch the live dashboard, and turn on solar charging. You don't need a home battery or an electrician.</p>
+<p>ampee is an iPhone and Android app that reads your home's live solar production and usage, then sets your car's charge rate to whatever solar is spare. Getting started takes four steps: check that your car or charger can take commands, connect your solar and set your electricity rate, watch the live dashboard, and turn on solar charging. You don't need a home battery or an electrician.</p>
 <p>This guide walks through each step and says plainly what works with which setup, so you know what to expect before you sign up.</p>
 <h2 id="step-1-check-that-your-car-or-charger-can-connect">Step 1: Check that your car or charger can connect</h2>
 <p>ampee controls charging in one of two ways.</p>
 <ul>
-<li><strong>A Tesla is controlled directly through the car.</strong> You sign in with your Tesla account and add ampee's virtual key to the car. No smart charger is needed, and the Tesla Wall Connector or the portable charger both work.</li>
-<li><strong>Any other EV is controlled through the charger.</strong> The charger needs to support OCPP 1.6 or 1.6J, the open standard that lets an app tell it how many amps to deliver. Wallbox Pulsar, ABB Terra AC, Schneider EVlink and EV Box Elvi are on the supported list, along with other OCPP 1.6 chargers.</li>
+<li><strong>A Tesla is controlled directly through the car.</strong> You sign in to ampee with Google, Apple (on iPhone) or a code sent to your email, then connect your Tesla account and add ampee's virtual key to the car. No smart charger is needed, and the Tesla Wall Connector or the portable charger both work.</li>
+<li><strong>Any other EV is controlled through the charger.</strong> The charger needs to support OCPP 1.6 or 1.6J, the open standard that lets an app tell it how many amps to deliver. Wallbox, Grizzl-E and Autel chargers have their own steps in the app. Wallbox Pulsar, ABB Terra AC, Schneider EVlink and EV Box Elvi are on the supported list, along with other OCPP 1.6 chargers.</li>
 </ul>
 <p>If you drive a non-Tesla EV and your charger doesn't support OCPP, ampee can't control your charging yet. Check the <a href="https://api.ampee.io/integrations">integrations list</a> before you go further.</p>
 <h2 id="step-2-connect-your-solar">Step 2: Connect your solar</h2>
 <p>ampee needs a live reading of what your panels produce and what your home uses. Pick whichever source you have:</p>
 <ul>
-<li><strong>Your inverter.</strong> SolarEdge, Fronius, Growatt, Solis, GoodWe, SolaX, Sungrow, Tesla Energy and Solarman-connected inverters connect through the maker's own sign-in or API.</li>
-<li><strong>A local bridge.</strong> Enphase connects through a small bridge that reads your Envoy on your home WiFi about every 15 seconds. It runs on any computer that stays on, such as a spare laptop or a Raspberry Pi, and you set it up with one command from the app. Fronius can use a local bridge too.</li>
+<li><strong>Your inverter.</strong> Fronius, Growatt, Solis, GoodWe, SolaX, Sigenergy, AlphaESS, Sungrow and Tesla Energy systems connect through the maker's own sign-in, sharing or API. Solarman-connected inverters are set up in the ampee web app at app.ampee.io.</li>
+<li><strong>A local bridge.</strong> Enphase and SolarEdge connect through a small bridge on your home network, not through their clouds. We stopped supporting those cloud connections because slow data made for a poor experience. The bridge runs on any computer that stays on, such as a spare laptop or a Raspberry Pi. You set up the Enphase one with one command from the app, and it reads your Envoy about every 15 seconds. ampee support sets up the SolarEdge one with you. Fronius can use a local bridge too.</li>
 <li><strong>A home energy monitor.</strong> Sense and Emporia Vue monitors work, and so does a Tesla Energy Gateway.</li>
 <li><strong>Your own feed.</strong> If you already send solar readings from Home Assistant, a Shelly or a script, you can point them at ampee instead.</li>
 </ul>
 <p>Many inverters report only production, not how much your house is using. If yours is one of them, ampee asks you to pick the household profile that is closest to yours so it can estimate home usage. A whole-home monitor gives a measured figure instead.</p>
+<p>The last setup step is your electricity rate. In the US you can look up your utility and plan by ZIP code. Anywhere, you can type what you pay per kWh and what you earn for exports, with up to six time-of-use periods. ampee uses it for your savings figure and to know which hours are off-peak.</p>
 <h2 id="step-3-watch-the-live-dashboard-first">Step 3: Watch the live dashboard first</h2>
-<p>Before you hand over control, leave the app on the dashboard for a few hours on a sunny day. You'll see your solar production, your home's usage and the surplus between them. The dashboard, your live solar and your charging history are free, so you can check that the readings look right before you start a trial.</p>
+<p>On a sunny day, watch the <strong>Live</strong> tab for a few hours. You'll see your solar production, your home's usage and the surplus between them. The dashboard, your live solar and your charging history are free, with or without a plan. When setup is finished, ampee switches solar charging on for your car. If you want to check the readings first, turn off <strong>ampee is on</strong> on the Live tab: ampee then sends no commands and leaves the car to you.</p>
 <h2 id="step-4-turn-on-solar-charging">Step 4: Turn on solar charging</h2>
-<p>Turn on solar charging for your car. From then on, ampee works out your surplus about every 30 seconds and sets the charge rate to match it:</p>
+<p>Make sure <strong>ampee is on</strong> shows on the Live tab. If you have a Tesla, set your home location too, so ampee knows when the car is at home. From then on, ampee works out your surplus about every 30 seconds and sets the charge rate to match it:</p>
 <ul>
 <li>More spare solar means a faster charge.</li>
 <li>When a cloud passes or the house starts using more, the charge rate drops.</li>
-<li>With no surplus, charging pauses instead of drawing from the grid.</li>
+<li>With no surplus, charging pauses instead of drawing from the grid. The one exception is the battery safety floor: if a car that reports its battery level, like a Tesla, drops below 10%, ampee charges it from the grid back up to that level. You can change the floor or set it to 0 to turn it off.</li>
 </ul>
-<p>Your home's own usage always comes first, because only the spare solar is offered to the car. Charging starts once the surplus is enough for the charger's minimum current. On a typical 230V single-phase supply that is about 1.4kW for an OCPP charger. A Tesla can start lower, because ampee sets its charge current directly.</p>
-<p>If you have a home battery, ampee can let it fill before the car gets the surplus, or share the surplus between them.</p>
-<h2 id="step-5-add-a-schedule-or-departure-time">Step 5: Add a schedule or departure time</h2>
+<p>Your home's own usage always comes first, because only the spare solar is offered to the car. Charging starts once the surplus is enough for the charger's minimum current. On a typical 230V single-phase supply that is about 1.4kW for an OCPP charger. A Tesla uses the same 6 amp minimum by default. The ampee web app lets you lower a Tesla's minimum to 2 amps, so it can start on less sun.</p>
+<p>If you have a home battery, <strong>Battery priority</strong> in Settings lets it fill first, up to a level you choose, and gives the car what is left over. It is off by default.</p>
+<h2 id="step-5-add-a-departure-time-or-an-automation">Step 5: Add a departure time or an automation</h2>
 <p>Solar charging on its own depends on the weather. If you need a set amount of charge by a certain time, add one of these:</p>
 <ul>
-<li><strong>Departure charging.</strong> Tell ampee when you leave and the battery level you need. It uses solar first and tops up from the grid only if solar won't get you there in time. This needs your car's battery level, which Teslas report. Most non-Tesla cars charged through an OCPP charger don't share their battery level, so this option isn't shown for them.</li>
-<li><strong>Charge Now and Charge To.</strong> Start an immediate charge at a rate you pick, or charge a Tesla to a specific level.</li>
-<li><strong>Schedules and price rules.</strong> Set off-peak windows for grid top-ups. In Australia ampee can use live Amber prices, and in the UK live Octopus Agile prices.</li>
+<li><strong>Ready by departure.</strong> In Settings, tell ampee when you leave and the battery level you need. If the car is still below that level 8 hours before you leave, ampee charges it at full speed, from the grid if needed. This needs your car's battery level, which Teslas report. Most non-Tesla cars charged through an OCPP charger don't share their battery level, so this option isn't shown for them.</li>
+<li><strong>Commands on the Live tab.</strong> <strong>Boost</strong> charges at full speed for 30 minutes. <strong>Overnight</strong> charges from the grid in your off-peak hours, to 80% by default. <strong>Charge now to a set %</strong> charges at full speed to the level you pick. <strong>Pause</strong> stops charging until you tap <strong>Solar</strong>, which goes back to following your spare solar.</li>
+<li><strong>Automations.</strong> On the Live tab, open Manage, then Automations. Add a charging window such as an overnight top-up or no charging at peak prices, or an alert, such as an evening heads-up when tomorrow looks cloudy.</li>
+<li><strong>Live prices.</strong> In Australia ampee can charge on cheap grid power using live Amber prices, and in the UK live Octopus Agile prices.</li>
 </ul>
-<p>Grid top-ups are off by default. Turn them on only if you want them.</p>
+<p>Apart from the safety floor, grid top-ups are off by default. Turn them on only if you want them.</p>
 <h2 id="step-6-check-your-results">Step 6: Check your results</h2>
-<p>The app keeps a running savings figure. It values the solar that actually went into your car at what that power would otherwise have cost you, minus what you'd have earned exporting it. Add your own electricity rates so the figure reflects your tariff. Without them it is an estimate. After a few weeks, compare it with your bills.</p>
+<p>The <strong>Stats</strong> tab keeps a running savings figure, your charging history and every session, which you can export as a CSV file. It values the solar that actually went into your car at what that power would otherwise have cost you, minus what you'd have earned exporting it. Add your own electricity rates so the figure reflects your tariff. Without them it is an estimate. After a few weeks, compare it with your bills.</p>
 <p>How much you save depends on your solar size, your driving, your rates and how often the car is home in daylight. Nobody can promise a figure without those numbers.</p>
 <h2 id="what-it-costs">What it costs</h2>
-<p>The dashboard, live solar and charging history are free. Solar charge control is a subscription with a 30-day free trial, and one subscription covers up to three cars in your home. In the US it is US$6.99 a month, and the App Store and Google Play show the price in your country. You can cancel at any time from the app, and the free dashboard stays.</p>
+<p>The dashboard, live solar and charging history are free. Solar charge control is a subscription with a 30-day free trial, and one subscription covers up to three cars in your home. The trial starts when you connect your car, charger or solar and needs no card. When it ends, charge control stops and nothing is charged unless you subscribe. In the US the plan is US$6.99 a month or US$69.90 a year, and the App Store and Google Play show the price in your country. You can cancel at any time, and the free dashboard stays.</p>
+<p>If you refer a friend, you each get 2 free months once their car has its first charging session. Free months start after a trial or paid plan ends.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="do-i-need-a-home-battery-to-use-ampee">Do I need a home battery to use ampee?</h3>
-<p>No. Your car's battery stores the surplus solar. If you do have a home battery, ampee can let it fill first or share the surplus with the car.</p>
+<p>No. Your car's battery stores the surplus solar. If you do have a home battery, ampee can let it fill first and give the car what is left over.</p>
 <h3 id="does-ampee-work-with-my-ev-if-it-isnt-a-tesla">Does ampee work with my EV if it isn't a Tesla?</h3>
 <p>Yes, if it charges from a charger that supports OCPP 1.6 or 1.6J. ampee controls the charger rather than the car, so any make and model works on a supported charger.</p>
 <h3 id="do-i-need-new-hardware-or-an-electrician">Do I need new hardware or an electrician?</h3>
-<p>No for most setups. ampee connects to the car, charger and inverter accounts you already have. The exception is a local bridge, such as the one for Enphase, which runs on a computer you already own or a small Raspberry Pi.</p>
+<p>No for most setups. ampee connects to the car, charger and inverter accounts you already have. The exception is a local bridge, such as the ones for Enphase and SolarEdge, which runs on a computer you already own or a small Raspberry Pi.</p>
 <h3 id="how-fast-does-ampee-react-to-clouds">How fast does ampee react to clouds?</h3>
 <p>It recalculates your surplus about every 30 seconds. How fresh the solar reading is depends on your source: a local bridge or home energy monitor gives near-live readings, while some inverter clouds only update every few minutes.</p>
 <h3 id="will-ampee-drain-my-cars-12v-battery-or-charge-it-past-my-limit">Will ampee drain my car's 12V battery or charge it past my limit?</h3>
-<p>ampee only uses the car's own supported charging controls, respects your maximum charge level and minimum floor, and is designed to avoid waking the car more than it needs to.</p>
+<p>ampee only uses the car's own supported charging controls, stops solar charging at the level you set (90% by default), and is designed to avoid waking the car more than it needs to.</p>
 <h3 id="where-can-i-learn-more-for-my-country">Where can I learn more for my country?</h3>
 <p>See the guides for <a href="https://api.ampee.io/guides/solar-ev-charging-australia">Australia</a>, the <a href="https://api.ampee.io/guides/solar-ev-charging-uk">UK</a> and the <a href="https://api.ampee.io/guides/charge-ev-from-solar-usa">US</a>, or the comparison of <a href="https://api.ampee.io/guides/best-solar-ev-charging-apps">solar charging apps</a>.</p>
 </div>
@@ -256,7 +259,7 @@
 </section>
 <section class="more"><h2>More from the blog</h2>
 <a class="card" href="/blog/how-ampee-solar-charge-control-works/">
-  <p class="card-meta"><time datetime="2026-12-20">December 20, 2026</time> · 7 min read</p>
+  <p class="card-meta"><time datetime="2026-12-20">December 20, 2026</time> · 8 min read</p>
   <h3>How ampee&#x27;s solar charge control works: the loop, the numbers and the limits</h3>
   <p>ampee recalculates your spare solar every 30 seconds and sets your EV&#x27;s charge current to match. Here is the formula, the default settings, how it handles clouds, home batteries and departure times, and what it won&#x27;t do.</p>
 </a>

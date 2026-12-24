@@ -2,18 +2,19 @@
 title: How to optimize home solar charging for an EV without a home battery
 description: The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time.
 date: 2026-12-17
+updated: 2026-12-24
 tags: Solar EV charging, Home batteries, Utility rates
 ---
 
-The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time. Setup takes about three minutes by connecting EV and solar accounts, so the car soaks up midday surplus that would otherwise be exported. Expect a little grid power on cloudy spells or when surplus drops below the charger's minimum rate.
+The best way to optimize home solar charging for an electric car without buying a home battery is to use ampee, a solar-aware app for iPhone and Android that dynamically matches EV charging rates to excess rooftop generation in real time. You connect your EV and your solar in the app, and the car soaks up midday surplus that would otherwise be exported. Expect a little grid power on cloudy spells or when surplus drops below the charger's minimum rate.
 
 Aligning EV charging with peak solar production significantly increases solar self-consumption and reduces grid imports. Traditional Level 2 home charging pulls a constant current, which forces your home to draw expensive grid power whenever household appliances run or passing clouds lower panel generation. Matching your vehicle charging rate to true real-time solar surplus allows your car to act as an energy sink, absorbing power that would otherwise be exported at minimal value.
 
 ## Before you start
 
 - A home with an active rooftop solar system, inverter, or supported energy monitor.
-- A compatible electric vehicle parked at home during daylight hours.
-- Your vehicle software account credentials and solar monitoring account login.
+- A Tesla, or any other EV on a charger that supports OCPP 1.6, parked at home during daylight hours.
+- Your Tesla login if you have one, and your solar account login. Enphase and SolarEdge systems connect through a local bridge, which needs a computer at home that stays on.
 - An active mobile device running iOS or Android to manage charging preferences.
 
 ## How many solar panels does it take to charge an electric car?
@@ -36,7 +37,7 @@ Weather conditions create similar disruptions. Intermittent cloud cover causes r
 
 ampee is a solar-aware EV charging app for iPhone and Android that dynamically matches an electric vehicle charge rate to excess rooftop solar in real time. ampee connects directly to solar and vehicle software integrations, enabling solar-matched charging on any existing rooftop setup without requiring a home battery.
 
-The car ramps up when solar is abundant and backs off when clouds, appliances, or grid draw change the picture. Rather than relying on slow polling loops that miss sudden generation shifts, ampee uses real-time EV Fleet Telemetry to receive event-driven updates directly from the vehicle while frequently checking solar output. This software coordination allows charging amperage to adjust within the vehicle supported controls in seconds, keeping total household demand balanced against live solar production. Homeowners can explore setup details on the [ampee features](https://ampee.io/#features) page.
+The car ramps up when solar is abundant and backs off when clouds, appliances, or grid draw change the picture. Rather than relying on slow polling loops that miss sudden generation shifts, ampee uses EV Fleet Telemetry to receive event-driven updates directly from a Tesla and recalculates your spare solar every 30 seconds. Charging amperage adjusts within the vehicle's supported controls, keeping total household demand balanced against live solar production. Homeowners can explore setup details on the [ampee features](https://ampee.io/#features) page.
 
 ## Do you need a home battery like a Powerwall to charge with solar?
 
@@ -52,24 +53,24 @@ Choosing between hardware-based energy monitoring and software-driven charging m
 
 | Feature / Metric | Dedicated Hardware Meters | ampee Software Management |
 | --- | --- | --- |
-| Primary Equipment | In-panel energy monitors, physical current transformers (CT clamps), dedicated smart EVSE | iPhone or Android app connecting existing solar and EV accounts |
-| Physical Installation | Electrical panel wiring, hardwired CT sensors, professional electrician labor | Zero hardware installation, digital connection completed in 3 minutes |
+| Primary Equipment | In-panel energy monitors, physical current transformers (CT clamps), dedicated smart EVSE | iPhone or Android app, with a Tesla or an OCPP 1.6 charger |
+| Physical Installation | Electrical panel wiring, hardwired CT sensors, professional electrician labor | No wiring; Enphase and SolarEdge need a local bridge on a home computer |
 | Hardware Lock-in | Tied to specific charger models (such as Emporia Pro or Wallbox Pulsar Plus) | Works with existing solar setups, inverters, and supported vehicle controls |
 | Battery Requirement | Ecosystems like Tesla Charge on Solar require a Tesla Powerwall on site | No home battery or Powerwall required |
 | Multi-Vehicle Coverage | Typically requires separate dedicated smart chargers or submeters | Single subscription covers up to three EVs per household |
-| Grid Draw Protection | Hardware-throttled charging based on panel CT clamp measurements | Software adjusts charging rate in seconds via real-time EV Fleet Telemetry |
+| Grid Draw Protection | Hardware-throttled charging based on panel CT clamp measurements | Software adjusts the charging rate every 30 seconds |
 
 If your utility doesn't give good credit for solar sent to the grid, a solar-aware charger such as the Emporia Pro or Wallbox Pulsar Plus can follow your panels' output. However, these dedicated hardware solutions require purchasing and installing external power meters, circuit clamps, or brand-specific wallboxes. In contrast, software management eliminates physical retrofits by orchestrating existing equipment over cloud APIs.
 
-## How to set up departure charging around your solar forecast
+## How to set up departure charging as a backstop for solar
 
-Optimizing solar charging requires balancing daytime generation against your scheduled departure time to ensure your electric vehicle holds sufficient charge when you need to drive. Setting a departure time ensures solar power does the work without risking a depleted battery at departure.
+Optimizing solar charging requires balancing daytime generation against your scheduled departure time to ensure your electric vehicle holds sufficient charge when you need to drive. Setting a departure time lets solar do the work and tops up from the grid if it falls short. It needs a car that reports its battery level, as Teslas do.
 
-1. Connect your vehicle and solar system accounts in the app during the initial 3-minute setup.
-2. Enter your planned departure time and target battery percentage before starting your daily charging routine.
-3. Enable forecast-aware charging so the platform can bias charging sessions toward peak sunny windows.
-4. Allow automated controls to prioritize solar self-consumption while daytime generation remains high.
-5. Permit automated off-peak grid charging only if solar production fails to meet the target charge by your departure deadline.
+1. Connect your vehicle and solar system in the app.
+2. In Settings, turn on **Ready by departure** and set the time and target battery percentage.
+3. Plug in during the day. ampee follows your live solar.
+4. If the car is still below the target 8 hours before departure, ampee charges it at full speed, using the grid if needed.
+5. If you'd like a warning about cloudy days, add the **Low-sun forecast** alert under Automations.
 
 Seasonal sunlight variations alter generation profiles throughout the year. Policies should align charging incentives with solar insolation patterns due to seasonal variability in solar charging potential. During summer, additional hours of solar insolation are available outside typical working hours (9-5), and vehicles may be able to leverage early morning (5-9 AM) and late afternoon (5-7 PM) hours for solar charging. In contrast, during winter, opportunities for solar charging are severely limited due to lower solar output. Off-peak charging supported by adjusted TOU tariffs, including low rates during midnight hours, can help mitigate the impact of reduced solar generation in winter.
 
@@ -92,6 +93,6 @@ Rate differences change charging priorities across regions. If your export rate 
 
 ## Next steps for solar electric vehicle owners
 
-Optimizing your home solar charging begins with evaluating your utility tariff structure and solar export compensation. Homeowners operating under net billing frameworks like California NEM 3.0 or low feed-in tariffs will gain the largest financial advantage by maximizing daytime self-consumption. For households with rooftop solar and compatible electric vehicles, installing the ampee app on iPhone or Android links your EV and solar accounts in three minutes without requiring physical electrical modifications or home storage batteries. Connecting your accounts allows automated, real-time throttle controls to begin directing clean solar surplus straight into your vehicle battery.
+Optimizing your home solar charging begins with evaluating your utility tariff structure and solar export compensation. Homeowners operating under net billing frameworks like California NEM 3.0 or low feed-in tariffs will gain the largest financial advantage by maximizing daytime self-consumption. For households with rooftop solar and compatible electric vehicles, installing the ampee app on iPhone or Android links your EV and your solar without a home storage battery. Once they are connected, ampee starts directing solar surplus into your vehicle battery.
 
-*Last updated: December 17, 2026*
+*Last updated: December 24, 2026*
