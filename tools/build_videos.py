@@ -18,6 +18,8 @@ import json
 import re
 from pathlib import Path
 
+from social import FOOTER_SOCIAL, SAME_AS
+
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "videos"
 SITE = "https://ampee.io"
@@ -102,12 +104,11 @@ def crumbs(*items: tuple[str, str]) -> dict:
 
 
 ORG = {
-    "@type": "Organization", "@id": f"{SITE}/#org", "name": "ampee", "url": f"{SITE}/",
+    "@type": "Organization", "@id": f"{SITE}/#org", "name": "ampee",
+    "legalName": "Ampee LLC", "url": f"{SITE}/",
     "logo": {"@type": "ImageObject", "url": f"{SITE}/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png"},
     "email": "hello@ampee.io",
-    "sameAs": ["https://apps.apple.com/app/id6787160832",
-               "https://play.google.com/store/apps/details?id=io.ampee.app",
-               "https://www.youtube.com/channel/UCx0sWiWxPe1uFBrGyN0pp4A"],
+    "sameAs": SAME_AS,
 }
 
 STYLE = """<style>
@@ -192,6 +193,7 @@ def page(title: str, desc: str, canonical: str, image: str, head: str, main: str
       <a href="mailto:hello@ampee.io">hello@ampee.io</a>
       <span>&copy; 2026 ampee</span>
     </nav>
+{FOOTER_SOCIAL}
   </div>
 </footer>
 </body>

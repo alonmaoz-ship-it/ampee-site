@@ -17,7 +17,12 @@ Every blog page also gets a Markdown copy at `<page>/index.md` (written by the b
 `rel="alternate" type="text/markdown"`, so AI agents can read the article without the page around it. The homepage
 and /security/ have hand-written copies (`index.md`, `security/index.md`): update them when you change those pages.
 Every page carries the site-wide Organization JSON-LD (`@id` https://ampee.io/#org, with logo and sameAs links to the
-App Store and Google Play listings); other schema nodes point at it by `@id`.
+store listings and ampee's social pages); other schema nodes point at it by `@id`.
+
+## Social pages
+`tools/social.py` holds the one list of ampee's own pages elsewhere (YouTube, Facebook, Instagram, LinkedIn). The blog and
+video builds put it in the footer and in `sameAs`; the homepage, /security/, /mcp/, `llms.txt` and `index.md` are edited by
+hand. `python3 tools/social.py` checks that they all agree. The ampee repo keeps the same list for the api.ampee.io pages.
 
 ## Videos (ampee.io/videos/)
 Google only indexes a video that is the main content of its own page, so every video has a watch page under `/videos/`,
