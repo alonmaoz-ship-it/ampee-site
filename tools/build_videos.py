@@ -212,6 +212,7 @@ def watch_page(v: dict) -> str:
     video = {
         "@type": "VideoObject", "@id": f"{url(v)}#video", "name": v["title"], "description": v["description"],
         "thumbnailUrl": [f"{SITE}{v['poster']}"], "uploadDate": f"{v['date']}T00:00:00-08:00",
+        "datePublished": v["date"], "dateModified": max(UPDATED, v["date"]),
         "duration": v["duration"], "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['yt']}",
         "url": url(v), "mainEntityOfPage": url(v), "inLanguage": "en", "isFamilyFriendly": True,
         "sameAs": f"https://www.youtube.com/watch?v={v['yt']}", "publisher": {"@id": f"{SITE}/#org"},
@@ -258,6 +259,7 @@ def main() -> None:
         "@type": "CollectionPage", "@id": f"{SITE}/videos/#webpage", "url": f"{SITE}/videos/", "name": LIST_TITLE,
         "description": LIST_DESC, "inLanguage": "en", "isPartOf": {"@id": f"{SITE}/#site"},
         "publisher": {"@id": f"{SITE}/#org"},
+        "datePublished": min(v["date"] for v in VIDEOS), "dateModified": max(UPDATED, *(v["date"] for v in VIDEOS)),
     }
     head = "\n".join([ld(ORG), ld(collection), ld(crumbs(("ampee", f"{SITE}/"), ("Videos", f"{SITE}/videos/")))])
     listing = ('<header class="blog-head"><h1>ampee videos</h1><p class="lede">Short videos on charging your car '
