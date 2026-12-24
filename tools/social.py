@@ -28,10 +28,16 @@ SOCIAL = [
 ]
 SAME_AS = STORES + [url for _, url in SOCIAL]
 
-# Second line of the footer on every page that uses blog.css.
+def icon_link(name: str, url: str, attrs: str = 'rel="me"') -> str:
+    """An icon that says where it goes: aria-label for screen readers and crawlers, title for a mouse."""
+    return (f'<a href="{url}" {attrs} aria-label="ampee on {name}" title="{name}">'
+            f'<svg width="17" height="17" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><use href="/images/social.svg#{name.lower()}"/></svg></a>')
+
+
+# Icon row at the end of the footer on every page that uses blog.css.
 FOOTER_SOCIAL = "\n".join(
-    ['    <nav class="footer-links footer-social" aria-label="ampee on social media">', "      <span>Follow ampee</span>"]
-    + [f'      <a href="{url}" rel="me">{name}</a>' for name, url in SOCIAL]
+    ['    <nav class="footer-social" aria-label="ampee on social media">']
+    + [f"      {icon_link(name, url)}" for name, url in SOCIAL]
     + ["    </nav>"])
 
 
@@ -60,7 +66,8 @@ def check() -> "list[str]":
             continue  # redirect pages, 404.html and the embedded savings card
         pages += 1
         for label, url in SOCIAL:
-            if not re.search(rf'<a [^>]*href="{re.escape(url)}"[^>]*rel="me[^>]*>{label}</a>', footer.group(0)):
+            link = rf'<a href="{re.escape(url)}" [^>]*rel="me[^>]* aria-label="ampee on {label}"[^>]*><svg [^>]*><use href="/images/social.svg#{label.lower()}"/>'
+            if not re.search(link, footer.group(0)):
                 problems.append(f"{name}: footer has no {label} link")
         orgs = [o for o in organizations(page) if o.get("@id") == "https://ampee.io/#org"]
         if len(orgs) != 1:
