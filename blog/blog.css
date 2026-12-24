@@ -122,8 +122,12 @@ main.wrap { max-width: 1200px; }
 .footer-links { display: flex; flex-wrap: wrap; gap: 8px 22px; font-size: 14px; color: var(--text-2); }
 .footer-links a { color: var(--text-2); }
 .footer-links a:hover { color: var(--text); }
+.footer-social { width: 100%; justify-content: flex-end; margin-top: -10px; }
+.footer-social span { color: var(--text-3); }
 
 @media (max-width: 860px) {
+  .footer-social { justify-content: flex-start; }
+  .footer-social span { width: 100%; }
   .nav { display: none; }
   .blog-head { padding-top: 48px; }
   body { font-size: 16.5px; }

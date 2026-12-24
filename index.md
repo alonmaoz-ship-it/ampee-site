@@ -102,4 +102,5 @@ ampee works within the EV's supported charging controls. It adjusts current rath
 - [FAQ](https://api.ampee.io/faq)
 - [About ampee](https://api.ampee.io/about)
 - [Security](https://ampee.io/security/)
+- Follow ampee: [YouTube](https://www.youtube.com/channel/UCx0sWiWxPe1uFBrGyN0pp4A), [Facebook](https://www.facebook.com/people/Ampee/61597774057856/), [Instagram](https://www.instagram.com/ampeellc/), [LinkedIn](https://www.linkedin.com/company/ampee)
 - Contact: hello@ampee.io

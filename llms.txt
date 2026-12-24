@@ -75,6 +75,12 @@
 - [iOS](https://apps.apple.com/app/id6787160832)
 - [Android](https://play.google.com/store/apps/details?id=io.ampee.app)
 
+## Social
+- [YouTube](https://www.youtube.com/channel/UCx0sWiWxPe1uFBrGyN0pp4A): ampee's channel, @ampeellc: a 25-second intro, an app tour and setup videos
+- [Facebook](https://www.facebook.com/people/Ampee/61597774057856/): ampee's Page: short videos, how-tos and updates
+- [Instagram](https://www.instagram.com/ampeellc/): ampee's account, @ampeellc
+- [LinkedIn](https://www.linkedin.com/company/ampee): ampee's company page
+
 ## Optional
 - [Full text of every guide](https://api.ampee.io/llms-full.txt): all guides in one plain-text file
 - [Can I charge my EV from solar at night without a battery?](https://api.ampee.io/guides/charge-ev-from-solar-at-night)

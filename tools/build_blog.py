@@ -46,6 +46,8 @@ from xml.sax.saxutils import escape as xml_escape
 
 import markdown
 
+from social import FOOTER_SOCIAL, SAME_AS
+
 ROOT = Path(__file__).resolve().parent.parent
 SRC = ROOT / "content" / "blog"
 OUT = ROOT / "blog"
@@ -58,9 +60,6 @@ BLOG_TITLE = "ampee blog"
 BLOG_DESCRIPTION = "Articles from ampee on charging an electric car from your own rooftop solar."
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FAQ_HEADINGS = {"faq", "faqs", "frequently asked questions"}
-IOS_APP = "https://apps.apple.com/app/id6787160832"
-ANDROID_APP = "https://play.google.com/store/apps/details?id=io.ampee.app"
-YOUTUBE = "https://www.youtube.com/channel/UCx0sWiWxPe1uFBrGyN0pp4A"  # ampee's YouTube channel (@ampeellc)
 
 
 class BuildError(Exception):
@@ -264,6 +263,7 @@ FOOTER = """<footer class="site-footer">
       <a href="mailto:hello@ampee.io">hello@ampee.io</a>
       <span>&copy; {year} ampee</span>
     </nav>
+{social}
   </div>
 </footer>"""
 
@@ -298,7 +298,7 @@ def page(*, title: str, description: str, canonical: str, og_type: str, image: s
 <main class="wrap">
 {body}
 </main>
-{FOOTER.format(logo=LOGO, year=2026)}
+{FOOTER.format(logo=LOGO, year=2026, social=FOOTER_SOCIAL)}
 </body>
 </html>
 """
@@ -309,16 +309,17 @@ ORG = {"@id": ORG_ID}
 
 # The company behind the site, on every page, so agents can tie each page to one
 # entity. Other nodes (publisher, author) point at it by @id. sameAs lists only
-# ampee's own official profiles (its app store listings).
+# ampee's own official pages: its app store listings and its social pages (tools/social.py).
 ORGANIZATION = {
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": ORG_ID,
     "name": "ampee",
+    "legalName": "Ampee LLC",
     "url": f"{SITE}/",
     "logo": {"@type": "ImageObject", "url": f"{SITE}{LOGO}"},
     "email": "hello@ampee.io",
-    "sameAs": [IOS_APP, ANDROID_APP, YOUTUBE],
+    "sameAs": SAME_AS,
 }
 
 
