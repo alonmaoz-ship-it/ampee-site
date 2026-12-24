@@ -30,6 +30,10 @@ written by `python3 tools/build_videos.py` from the list at the top of that file
 off every other page: the homepage tiles link to the watch pages (and play in place on a click). The homepage's moving
 background is an animated picture (`assets/*.avif`, with a `.jpg` still), not a `<video>`, for the same reason.
 
+## MCP server card
+`.well-known/mcp/server-card.json` tells AI clients where ampee's MCP server is. It carries the same values as
+`mcp/server.json`: change both together.
+
 ## Sitemaps
 `sitemap.xml` (the file robots.txt and Search Console point at) is a sitemap index with one sitemap per page type:
 - `sitemap-blog.xml`: every URL under /blog/. The blog build writes it; don't edit it by hand.
