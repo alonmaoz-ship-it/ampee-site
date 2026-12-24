@@ -1,0 +1,22 @@
+name: Temporary browser check
+on:
+  push:
+    branches: [claude/video-watch-pages-check]
+permissions:
+  contents: read
+jobs:
+  look:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with: {ref: main, path: _main}
+      - run: npm i --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: |
+          (cd _main && python3 -m http.server 8001 >/dev/null 2>&1 &)
+          python3 -m http.server 8002 >/dev/null 2>&1 &
+          sleep 1; node tools/check/look.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: {name: look, path: shots, retention-days: 1}
