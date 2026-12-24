@@ -1,0 +1,205 @@
+[
+ {
+  "name": "old",
+  "w": 1440,
+  "errs": [
+   "PAGE SyntaxError: Unexpected token '/'"
+  ],
+  "got": [
+   "200 Sh5UkeCQ8bSh8uRNa1Jzl6vIzFY.mp4",
+   "200 w8FczgB6XmwASJggVr9TAiTRhQ.mp4",
+   "206 w8FczgB6XmwASJggVr9TAiTRhQ.mp4"
+  ],
+  "videos": 3,
+  "ld": true,
+  "pics": [],
+  "terms": [
+   "http://api.ampee.io/terms"
+  ],
+  "nav": [
+   "index.html#how-it-works",
+   "index.html#features",
+   "index.html#faq",
+   "index.html#waitlist"
+  ]
+ },
+ {
+  "name": "old",
+  "w": 1000,
+  "errs": [
+   "PAGE SyntaxError: Unexpected token '/'"
+  ],
+  "got": [
+   "200 Sh5UkeCQ8bSh8uRNa1Jzl6vIzFY.mp4",
+   "200 w8FczgB6XmwASJggVr9TAiTRhQ.mp4",
+   "206 w8FczgB6XmwASJggVr9TAiTRhQ.mp4"
+  ],
+  "videos": 3,
+  "ld": true,
+  "pics": [],
+  "terms": [
+   "http://api.ampee.io/terms"
+  ],
+  "nav": [
+   "index.html#how-it-works",
+   "index.html#features",
+   "index.html#faq",
+   "index.html#waitlist"
+  ]
+ },
+ {
+  "name": "old",
+  "w": 390,
+  "errs": [
+   "PAGE SyntaxError: Unexpected token '/'"
+  ],
+  "got": [
+   "200 Sh5UkeCQ8bSh8uRNa1Jzl6vIzFY.mp4",
+   "200 w8FczgB6XmwASJggVr9TAiTRhQ.mp4",
+   "206 w8FczgB6XmwASJggVr9TAiTRhQ.mp4"
+  ],
+  "videos": 3,
+  "ld": true,
+  "pics": [],
+  "terms": [
+   "http://api.ampee.io/terms"
+  ],
+  "nav": [
+   "index.html#how-it-works",
+   "index.html#features",
+   "index.html#faq",
+   "index.html#waitlist"
+  ]
+ },
+ {
+  "name": "new",
+  "w": 1440,
+  "errs": [
+   "PAGE SyntaxError: Unexpected token '/'"
+  ],
+  "got": [
+   "200 Sh5UkeCQ8bSh8uRNa1Jzl6vIzFY.avif"
+  ],
+  "videos": 0,
+  "ld": false,
+  "pics": [
+   [
+    "Sh5UkeCQ8bSh8uRNa1Jzl6vIzFY.avif",
+    1080,
+    1440,
+    912
+   ],
+   [
+    "",
+    0,
+    0,
+    0
+   ],
+   [
+    "",
+    0,
+    0,
+    0
+   ]
+  ],
+  "terms": [
+   "https://api.ampee.io/terms"
+  ],
+  "nav": [
+   "/#how-it-works",
+   "/#features",
+   "/#faq",
+   "/#waitlist"
+  ],
+  "afterNav": [
+   "http://localhost:8002/#how-it-works",
+   3650
+  ],
+  "inline": [
+   "https://www.youtube-nocookie.com/embed/6DabbSZVnqg?autoplay=1&rel=0"
+  ],
+  "url": "http://localhost:8002/#how-it-works"
+ },
+ {
+  "name": "new",
+  "w": 1000,
+  "errs": [
+   "PAGE SyntaxError: Unexpected token '/'"
+  ],
+  "got": [
+   "200 w8FczgB6XmwASJggVr9TAiTRhQ.avif"
+  ],
+  "videos": 0,
+  "ld": false,
+  "pics": [
+   [
+    "",
+    0,
+    0,
+    0
+   ],
+   [
+    "w8FczgB6XmwASJggVr9TAiTRhQ.avif",
+    1080,
+    0,
+    0
+   ],
+   [
+    "w8FczgB6XmwASJggVr9TAiTRhQ.avif",
+    1080,
+    1000,
+    900
+   ]
+  ],
+  "terms": [
+   "https://api.ampee.io/terms"
+  ],
+  "nav": [
+   "/#how-it-works",
+   "/#features",
+   "/#faq",
+   "/#waitlist"
+  ]
+ },
+ {
+  "name": "new",
+  "w": 390,
+  "errs": [
+   "PAGE SyntaxError: Unexpected token '/'"
+  ],
+  "got": [
+   "200 w8FczgB6XmwASJggVr9TAiTRhQ.avif"
+  ],
+  "videos": 0,
+  "ld": false,
+  "pics": [
+   [
+    "",
+    0,
+    0,
+    0
+   ],
+   [
+    "w8FczgB6XmwASJggVr9TAiTRhQ.avif",
+    1080,
+    577,
+    844
+   ],
+   [
+    "w8FczgB6XmwASJggVr9TAiTRhQ.avif",
+    1080,
+    0,
+    0
+   ]
+  ],
+  "terms": [
+   "https://api.ampee.io/terms"
+  ],
+  "nav": [
+   "/#how-it-works",
+   "/#features",
+   "/#faq",
+   "/#waitlist"
+  ]
+ }
+]
