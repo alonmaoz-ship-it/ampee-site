@@ -113,7 +113,9 @@ ORG = {
 STYLE = """<style>
 .watch { max-width: 960px; margin: 0 auto; padding: 24px 0; }
 .watch h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; margin: 24px 0 8px; }
+.watch .byline { margin: 10px 0 24px; }
 .watch .prose { max-width: 720px; }
+.watch .prose p + p { margin-top: 1em; }
 .player { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; border: 1px solid var(--border); }
 .player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vcard { padding: 0; overflow: hidden; }
