@@ -54,7 +54,7 @@
  "@context": "https://schema.org",
  "@type": "WebPage",
  "datePublished": "2026-12-18",
- "dateModified": "2026-12-21",
+ "dateModified": "2026-12-24",
  "@id": "https://ampee.io/security/",
  "url": "https://ampee.io/security/",
  "name": "Security at ampee",
@@ -106,7 +106,7 @@
 <div class="prose">
 <h2>How we protect your account and data</h2>
 <ul>
-<li><strong>No ampee passwords.</strong> You sign in with Tesla, Google or Apple, or with a one-time code we email you. Sessions use signed tokens that we can revoke, and on the web they are kept in secure cookies that page scripts can't read.</li>
+<li><strong>No ampee passwords.</strong> You sign in with Google or Apple, or with a one-time code we email you, and connect your Tesla separately. Sessions use signed tokens that we can revoke, and on the web they are kept in secure cookies that page scripts can't read.</li>
 <li><strong>Credentials are encrypted twice.</strong> Vehicle tokens, inverter and energy-monitor credentials, and charger tokens are encrypted by our application before they are stored, on top of encryption at rest for the whole database. For Tesla we use Tesla's own Fleet API sign-in, so we never see your Tesla password, and you can remove ampee's access at any time from Tesla's Third-Party Apps page.</li>
 <li><strong>A locked-down cloud.</strong> ampee runs on Amazon Web Services. Our database is not reachable from the internet, all traffic is encrypted with HTTPS (TLS 1.2 or newer), and a web application firewall with rate limiting sits in front of our API.</li>
 <li><strong>No stored cloud keys in our build system.</strong> Our deploys and automated operations reach AWS with short-lived credentials, and each one gets its own narrowly scoped role.</li>

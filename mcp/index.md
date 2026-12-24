@@ -42,7 +42,7 @@ Add a remote MCP server with the URL https://api.ampee.io/mcp and the Streamable
 - "Pause charging." or "Go back to solar-only charging."
 - "Charge the car to 80% now." or "Set the solar charge limit to 90%."
 
-Reading your status, history, savings and the solar forecast uses ampee's latest readings, so it never wakes your car. Changing how your car charges only works if you allow control when you connect, and it uses the same checks as the buttons in the app.
+Reading your status, history, savings and the solar forecast uses ampee's latest readings, so it never wakes your car. Changing how your car charges only works if you allow control when you connect, and it uses the same checks as the buttons in the app, so it needs ampee's free trial or a plan.
 
 ## How your account stays safe
 

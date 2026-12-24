@@ -2,7 +2,7 @@
 
 ampee recalculates your spare solar every 30 seconds and sets your EV's charge current to match. Here is the formula, the default settings, how it handles clouds, home batteries and departure times, and what it won't do.
 
-By The ampee team. Published 2026-12-20.
+By The ampee team. Published 2026-12-20, updated 2026-12-24.
 Source: https://ampee.io/blog/how-ampee-solar-charge-control-works/
 
 ampee is an iPhone and Android app that sets your electric car's charge current to the solar power your home isn't using. Every 30 seconds it reads your solar production and home use, works out the spare power, turns it into amps and sends that to the car or charger. This page sets out exactly how that works, with the default numbers, so you can check what to expect from your own setup.
@@ -18,7 +18,7 @@ ampee runs one loop per car. Each pass:
 3. Turns that power into a whole number of amps.
 4. Sends the new current to the car (a Tesla) or to the charger (an OCPP 1.6 charger, for any other EV).
 
-The loop runs every 30 seconds. A Tesla also streams its charging state to ampee through Tesla's Fleet Telemetry, so when the car starts charging the loop runs at once rather than waiting for the next pass. If you press Boost or Resume in the app, ampee acts on it by the next pass.
+The loop runs every 30 seconds. A Tesla also streams its charging state to ampee through Tesla's Fleet Telemetry, so when the car starts charging the loop runs at once rather than waiting for the next pass. If you tap Boost or Solar in the app, ampee acts on it by the next pass.
 
 ## How spare solar is calculated
 
@@ -26,7 +26,7 @@ The spare power is:
 
 available = solar production − home use − buffer
 
-The buffer is a small safety margin so a brief dip doesn't pull power from the grid. It defaults to 200 W per car, and you can set it anywhere from 0 to 10,000 W.
+The buffer is a small safety margin so a brief dip doesn't pull power from the grid. It defaults to 200 W per car, and you can set it from 0 to 2,000 W (**Min surplus** in the app's advanced settings).
 
 To avoid chasing every flicker of the kettle or the fridge, ampee averages the available power over the last 8 passes. That average is dropped at once when solar jumps or falls by more than 800 W in one pass, or when home use jumps by more than 1,000 W, so a passing cloud or the dryer starting is handled on the next pass instead of minutes later.
 
@@ -48,7 +48,7 @@ Worked example on a single-phase 240 V home: solar 5,000 W, home use 1,500 W, bu
 | Setting | Default |
 |---|---|
 | Minimum current, OCPP chargers | 6 A (the lowest current the J1772 standard allows) |
-| Minimum current, Tesla | down to 2 A |
+| Minimum current, Tesla | 6 A, and it can be lowered to 2 A in the ampee web app |
 | Maximum current | 48 A, or 32 A on 230 V single-phase homes |
 
 ampee never sends a current outside the car's minimum and maximum.
@@ -64,8 +64,7 @@ Charging starts again when the spare power covers at least the minimum current. 
 
 - In solar mode, power flowing out of a home battery is always subtracted, so the car never charges from your battery.
 - If the battery discharges more than 1,500 W, ampee stops the car's charge on that pass.
-- With battery priority on, the battery fills first: the car only gets power beyond what the battery is taking, or, in the strict setting, nothing until the battery reaches its target (90% by default). A battery at 98% or more counts as full.
-- Battery assist is an opt-in setting that lets the car take up to 3,000 W from the battery on top of solar.
+- With battery priority on, the battery fills first: the car only gets power beyond what the battery is taking, until the battery reaches the level you set (90% by default). A battery at 98% or more counts as full.
 
 With more than one car at a home, ampee splits the spare power between them so their combined draw stays within it.
 
@@ -73,9 +72,13 @@ With more than one car at a home, ampee splits the spare power between them so t
 
 - **Solar:** follows spare solar, as above, up to a charge limit of 90% by default.
 - **Boost:** charges at the maximum current for 30 minutes, then goes back to solar.
-- **Overnight:** waits for the cheapest hour of your time-of-use rate, avoids the peak, and charges to 80% by default.
+- **Overnight:** waits until your time-of-use rate is outside its peak and partial-peak hours, then charges from the grid to 80% by default. With no peak hours saved, it starts at once.
 - **Charge to:** charges at the maximum current to a set level, then goes back to solar.
-- **Paused:** keeps the car from charging.
+- **Pause:** keeps the car from charging until you tap Solar.
+
+You can also add charging windows under Automations, and a grid top-up window for off-peak hours in Settings. In the web app, **Restart gap** (off by default) makes ampee wait, after solar fills the car to its limit, until the battery has dropped by the amount you set before it charges on solar again.
+
+**Battery safety floor:** if the battery of a car that reports its level drops below 10%, in any mode except Pause, ampee charges it from the grid back up to that level. You can change the level, or set it to 0 to turn this off.
 
 **Departure time:** if you set a departure time and level, and the car is below that level within 8 hours of departure, ampee switches to Charge to, which can use grid power, so the car is ready when you leave. With battery priority on, an automatic departure charge stays on solar only. Departure charging needs the car's battery level, which Teslas report and most cars on OCPP chargers don't.
 
@@ -89,7 +92,6 @@ How closely ampee can follow your solar depends on how fresh the readings are:
 | Sense and Emporia energy monitors | every 30-second pass |
 | Tesla Powerwall | every 60 seconds while charging with the app open, otherwise every 5 minutes |
 | Most inverter cloud services | every 5 minutes |
-| SolarEdge cloud | every 15 minutes, its own data resolution |
 
 Readings more than 2 minutes old are treated as stale. A stale cloud reading can only lower the current, never raise it, and if a solar source goes silent for about 90 seconds, ampee holds the car rather than guess.
 
@@ -106,12 +108,13 @@ The full list of supported cars, chargers, inverters and monitors is on the [int
 - Guarantee a full battery. On a cloudy day or with a small array, the car gets less.
 - Exceed the maximum current you set for the car.
 - Draw your home battery down in solar mode.
+- Change your charging because of a weather forecast. ampee follows the solar you have right now. It can send you an evening alert when tomorrow looks cloudy.
 
 ## FAQ
 
 ### How quickly does ampee react to a cloud?
 
-Within one 30-second pass when solar drops by more than 800 W, provided your solar readings are that fresh. With a 5-minute or 15-minute cloud source, ampee can only react as fast as the readings arrive, which is why a local bridge or an energy monitor gives a closer match.
+Within one 30-second pass when solar drops by more than 800 W, provided your solar readings are that fresh. With a 5-minute cloud source, ampee can only react as fast as the readings arrive, which is why a local bridge or an energy monitor gives a closer match.
 
 ### Does ampee need a home battery?
 
@@ -119,7 +122,7 @@ No. The car's own battery stores the spare solar. If you do have a home battery,
 
 ### Will the car pull power from the grid?
 
-ampee aims to take only spare solar, with a 200 W buffer by default, and rounds the current down. Short dips can still draw a little from the grid before the next pass catches them. Departure, Boost, Overnight and Charge to modes use grid power on purpose.
+ampee aims to take only spare solar, with a 200 W buffer by default, and rounds the current down. Short dips can still draw a little from the grid before the next pass catches them. Departure, Boost, Overnight and Charge to modes use grid power on purpose, and so does the battery safety floor (10% by default, for cars that report their battery level).
 
 ### What data does ampee use?
 
