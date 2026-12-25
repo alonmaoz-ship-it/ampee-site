@@ -678,7 +678,7 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 <p>ampee manages this volatility by recalculating your spare solar every 30 seconds, using the latest reading from your solar source. The vehicle ramps up when solar is abundant and backs off when clouds, appliances, or grid draw change the picture. By adjusting charging current within the vehicle's supported operating limits, ampee keeps grid imports during brief weather changes small. ampee follows live solar rather than a forecast, and it can send you an evening alert when tomorrow looks cloudy, so you can decide whether to top up.</p>
 <p>Certified EV chargers use about 40% less energy in standby than non-certified units, as reported by Plug and Range, but standby efficiency does not prevent grid draw during active charging. Dynamic throttling during solar generation dips is essential to protect against peak rate charges.</p>
 <ul>
-<li><strong>Good answer:</strong> Amperage adjustments occur within seconds of solar production shifts.</li>
+<li><strong>Good answer:</strong> Amperage adjustments start within about 30 seconds of a shift in solar production.</li>
 <li><strong>Red flag:</strong> Slow polling intervals that let the car pull high amperage from the utility grid for long stretches during cloud cover.</li>
 <li><strong>How to test it:</strong> Monitor your utility smart meter or home monitor while a heavy cloud covers your panels to confirm charging amperage reduces immediately.</li>
 </ul>
@@ -722,7 +722,7 @@ Phase 2: Departure buffer completion (if solar is insufficient)
 <tbody>
 <tr>
 <td>Real-Time Surplus Tracking</td>
-<td>Charging amperage adjusts in seconds to match excess rooftop solar output.</td>
+<td>Charging amperage adjusts about every 30 seconds to match excess rooftop solar output.</td>
 <td>Charger operates at a fixed amperage regardless of solar generation.</td>
 </tr>
 <tr>
