@@ -12,6 +12,10 @@ API = "https://api.ampee.io"
 GUIDES = sys.argv[2].split() if len(sys.argv) > 2 else sorted(p.name for p in (ROOT / "guides").iterdir() if p.is_dir())
 STATIC = ["solar-ev-charging", "chargehq-alternative", "integrations", "faq", "savings-calculator",
           "help", "about", "pricing", "privacy", "terms"]
+# Help article slugs: backend/app/kb/customer/*.md in the ampee repo (without .md).
+HELP = ["app-menus-and-screens", "automations-and-charging-windows", "claude-and-chatgpt", "connecting-your-charger",
+        "connecting-your-solar", "home-location-and-notifications", "how-ampee-charges", "more-than-one-car",
+        "plans-trial-and-billing", "refer-a-friend", "your-account"]
 
 def stub(path: str) -> str:
     url = API + path
@@ -35,7 +39,7 @@ def stub(path: str) -> str:
 </html>
 """
 
-paths = ["/guides"] + [f"/guides/{s}" for s in GUIDES] + [f"/{s}" for s in STATIC]
+paths = ["/guides"] + [f"/guides/{s}" for s in GUIDES] + [f"/{s}" for s in STATIC] + [f"/help/{s}" for s in HELP]
 for p in paths:
     out = ROOT / p.lstrip("/") / "index.html"
     out.parent.mkdir(parents=True, exist_ok=True)
