@@ -55,7 +55,7 @@ ampee manages this volatility by recalculating your spare solar every 30 seconds
 
 Certified EV chargers use about 40% less energy in standby than non-certified units, as reported by Plug and Range, but standby efficiency does not prevent grid draw during active charging. Dynamic throttling during solar generation dips is essential to protect against peak rate charges.
 
-- **Good answer:** Amperage adjustments occur within seconds of solar production shifts.
+- **Good answer:** Amperage adjustments start within about 30 seconds of a shift in solar production.
 - **Red flag:** Slow polling intervals that let the car pull high amperage from the utility grid for long stretches during cloud cover.
 - **How to test it:** Monitor your utility smart meter or home monitor while a heavy cloud covers your panels to confirm charging amperage reduces immediately.
 
@@ -101,7 +101,7 @@ Use this decision checklist to evaluate EV solar charging tools, hardware integr
 
 | Evaluation Criterion | Good Sign | Red Flag |
 | --- | --- | --- |
-| Real-Time Surplus Tracking | Charging amperage adjusts in seconds to match excess rooftop solar output. | Charger operates at a fixed amperage regardless of solar generation. |
+| Real-Time Surplus Tracking | Charging amperage adjusts about every 30 seconds to match excess rooftop solar output. | Charger operates at a fixed amperage regardless of solar generation. |
 | Hardware Independence | Connects to the inverter or monitor you already have (Fronius and Sense by account, SolarEdge by local bridge), as ampee does. | Requires purchasing proprietary wall chargers or expensive battery hardware. |
 | Cloud and Load Responsiveness | Throttles charging immediately when home appliances cycle on or clouds pass overhead. | Slow polling intervals permit extended periods of costly grid import. |
 | Cloudy-Day Planning | Warns you when tomorrow looks cloudy, so you can top up. | Follows rigid timer schedules and leaves you to find out. |
