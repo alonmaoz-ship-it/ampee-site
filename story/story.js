@@ -103,19 +103,21 @@ const Story=(()=>{
   // Text beside the house, or above it?
   const isWide=(W,H)=>(W>=860&&W/H>1.05)||(W>=600&&H<500);
   const clock=t=>{const h=((t%24)+24)%24,hh=Math.floor(h),mm=Math.floor((h-hh)*12)*5;return `${hh%12||12}:${String(mm).padStart(2,'0')} ${hh<12?'AM':'PM'}`};
+  // Wide screens: the text starts under the logo (same left edge as .say in story.css), the house after the headline's end.
+  const houseX=(W,min,size,left)=>Math.max(min,Math.max(left,W/2-660)+size*6.15+30);
   // Camera: fit the focus rectangle into the free part of the screen, bottom aligned.
   function camera(s,W,H){
-    const wide=isWide(W,H),low=H<500,A=wide?{x:W*(low?.46:.42),y:H*(low?.2:.17),w:W*(low?.53:.575),h:H*(low?.76:.72)}:{x:W*.0,y:H*.44,w:W,h:H*.405};
+    const wide=isWide(W,H),low=H<500,X=low?W*.46:houseX(W,W*.42,Math.min(100,W*.057,H*.12),W*.045),A=wide?{x:X,y:H*(low?.2:.17),w:W*(low?.99:.995)-X,h:H*(low?.76:.72)}:{x:W*.0,y:H*.44,w:W,h:H*.405};
     // On wide screens the text stands beside the house, so the camera moves in less.
     const [fx,fy,fw,fh]=wide?s.focus.map((v,i)=>lerp(WIDE[i],v,.16)):s.focus,k=Math.min(A.w/fw,A.h/fh);
     return {wide,A,k,x:A.x+A.w/2-(fx+fw/2)*k,y:A.y+A.h-(fy+fh)*k};
   }
-  return {frame,palette,camera,isWide,clock,KEYS,clamp,ease,lerp,kwh:E[1100]};
+  return {frame,palette,camera,houseX,isWide,clock,KEYS,clamp,ease,lerp,kwh:E[1100]};
 })();
 if(typeof module!=='undefined')module.exports=Story;
 /* ---- drawing layer (web only) ---- */
 if(typeof document!=='undefined'){
-const {frame,palette,camera,isWide,clock,clamp,ease,lerp}=Story;
+const {frame,palette,camera,houseX,isWide,clock,clamp,ease,lerp}=Story;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
 // Puts one state on one copy of the picture. box = {W,H,area} in CSS pixels; area is where the house may stand.
@@ -174,7 +176,7 @@ function still(box,u,area){
 const story=$('#story'),chapters=$$('.chapter',story),N=chapters.length;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sunrise=$('#sunrise');
-sunrise&&still(sunrise,0,(W,H)=>W>860?{x:W*.43,y:H*.14,w:W*.56,h:H*.76}:{x:0,y:H-W*.66,w:W,h:W*.6});
+sunrise&&still(sunrise,0,(W,H)=>{if(W<=860)return {x:0,y:H-W*.66,w:W,h:W*.6};const x=houseX(W,W*.43,Math.min(84,W*.052,H*.105),20);return {x,y:H*.14,w:W*.99-x,h:H*.76}});
 
 if(calm){
   document.documentElement.classList.add('calm');
