@@ -109,15 +109,15 @@ const Story=(()=>{
   function camera(s,W,H){
     const wide=isWide(W,H),low=H<500,X=low?W*.46:houseX(W,W*.42,Math.min(100,W*.057,H*.12),W*.045),A=wide?{x:X,y:H*(low?.2:.17),w:W*(low?.99:.995)-X,h:H*(low?.76:.72)}:{x:W*.0,y:H*.44,w:W,h:H*.405};
     // On wide screens the text stands beside the house, so the camera moves in less.
-    const [fx,fy,fw,fh]=wide?s.focus.map((v,i)=>lerp(WIDE[i],v,.16)):s.focus,k=Math.min(A.w/fw,A.h/fh);
+    const [fx,fy,fw,fh]=low?WIDE:wide?s.focus.map((v,i)=>lerp(WIDE[i],v,.16)):s.focus,k=Math.min(A.w/fw,A.h/fh);
     return {wide,A,k,x:A.x+A.w/2-(fx+fw/2)*k,y:A.y+A.h-(fy+fh)*k};
   }
-  return {frame,palette,camera,houseX,isWide,clock,KEYS,clamp,ease,lerp,kwh:E[1100]};
+  return {frame,palette,camera,isWide,clock,KEYS,clamp,ease,lerp,kwh:E[1100]};
 })();
 if(typeof module!=='undefined')module.exports=Story;
 /* ---- drawing layer (web only) ---- */
 if(typeof document!=='undefined'){
-const {frame,palette,camera,houseX,isWide,clock,clamp,ease,lerp}=Story;
+const {frame,palette,camera,isWide,clock,clamp,ease,lerp}=Story;
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 
 // Puts one state on one copy of the picture. box = {W,H,area} in CSS pixels; area is where the house may stand.
@@ -128,7 +128,7 @@ function painter(svg){
   const vars={};
   return (s,W,H,area)=>{
     const p=palette(s),c=camera(s,W,H);
-    if(area){const [fx,fy,fw,fh]=s.focus;c.A=area;c.k=Math.min(area.w/fw,area.h/fh);c.x=area.x+area.w/2-(fx+fw/2)*c.k;c.y=area.y+area.h-(fy+fh)*c.k}
+    if(area){const [fx,fy,fw,fh]=area.focus||s.focus;c.A=area;c.k=Math.min(area.w/fw,area.h/fh);c.x=area.x+area.w/2-(fx+fw/2)*c.k;c.y=area.y+area.h-(fy+fh)*c.k}
     p.led=s.car>0?(s.withAmpee?'#b7ef2a':'#ff5a45'):(s.plug>.95&&s.batt>79?'#38d27a':'#8b98a5');
     for(const n in p)if(vars[n]!==p[n]){vars[n]=p[n];svg.style.setProperty('--'+n,p[n])}
     set(k.bg,'width',W);set(k.bg,'height',H);
@@ -136,11 +136,14 @@ function painter(svg){
     set(k.Lfar,'transform',L(.6));set(k.Lmid,'transform',L(.8));set(k.Lnear,'transform',L(1));
     // sky, in screen space
     const hz=c.y+640*c.k,u=clamp(W/900,.62,1.25),tall=!c.wide;
-    const top=tall?c.A.y-20:0,sx=c.A.x+s.sun[0]*c.A.w,sy=lerp(top,hz,s.sun[1]);
+    const top=tall?(area&&area.sky?area.sky:c.A.y-20):0,sx=c.A.x+s.sun[0]*c.A.w,sy=lerp(top,hz,s.sun[1]);
     const r=u*s.sun[2]*(tall?.8:1);
     set(k.sun,'transform',`translate(${sx.toFixed(1)} ${sy.toFixed(1)}) scale(${r.toFixed(3)})`);
     set(k.stars,'opacity',s.night.toFixed(3));set(k.stars,'transform',`scale(${(W/1000).toFixed(3)} ${(H/900).toFixed(3)})`);
-    set(k.moon,'opacity',s.night.toFixed(3));set(k.moon,'transform',`translate(${(c.A.x+c.A.w*.84).toFixed(1)} ${(top+(hz-top)*(.1+.5*(1-s.night))+(tall?26:40)).toFixed(1)}) scale(${(u*1.05).toFixed(3)})`);
+    // On phones the moon climbs over the house and goes down again in the first night, and climbs in the last one.
+    const mq=clamp(s.u<5?(s.u-2.16)/.58:(s.u-7.1)/1.6),arc=tall&&area;
+    const mx=arc?lerp(s.u<5?.3:.72,s.u<5?.95:.94,mq):.84,my=arc?1-Math.sin(mq*Math.PI)*(s.u<5?.86:.9):.1+.5*(1-s.night);
+    set(k.moon,'opacity',s.night.toFixed(3));set(k.moon,'transform',`translate(${(c.A.x+c.A.w*mx).toFixed(1)} ${(top+(hz-top)*my+(tall?26:40)).toFixed(1)}) scale(${(u*1.05).toFixed(3)})`);
     set(k.c1,'transform',`translate(${(W*(tall?.2+.05*s.u:.5+.012*s.u)).toFixed(1)} ${(hz-(tall?70:170)*u).toFixed(1)}) scale(${(.55*u).toFixed(3)})`);
     set(k.c2,'transform',`translate(${(W*(1.02-.045*s.u)).toFixed(1)} ${(hz-(tall?120:250)*u).toFixed(1)}) scale(${(.42*u).toFixed(3)})`);
     const gone=ease(clamp(s.cover)),off=(1-gone)*(s.u<6?1:-1);
@@ -161,7 +164,7 @@ function painter(svg){
     return c;
   };
 }
-// A still copy of the picture (reduced motion, and the closing sunrise).
+// A still copy of the picture (reduced motion).
 let copies=0;
 function still(box,u,area){
   const src=$('#pic'),n='s'+(++copies)+'-';if(!src)return;
@@ -175,8 +178,6 @@ function still(box,u,area){
 
 const story=$('#story'),chapters=$$('.chapter',story),N=chapters.length;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const sunrise=$('#sunrise');
-sunrise&&still(sunrise,0,(W,H)=>{if(W<=860)return {x:0,y:H-W*.66,w:W,h:W*.6};const x=houseX(W,W*.43,Math.min(84,W*.052,H*.105),20);return {x,y:H*.14,w:W*.99-x,h:H*.76}});
 
 if(calm){
   document.documentElement.classList.add('calm');
@@ -185,24 +186,27 @@ if(calm){
   document.documentElement.classList.add('pin');
   const stage=$('.stage',story),svg=$('#pic'),paint=painter(svg),meter=$('.meter',story),nav=$('.nav');
   const out={};$$('[data-m]',story).forEach(e=>out[e.dataset.m]=e);
-  const tags=$$('.tag',story).map(e=>({e,at:e.dataset.at.split(',').map(Number),from:+e.dataset.from,to:+e.dataset.to}));
+  const tags=$$('.tag',story).map(e=>({e,at:e.dataset.at.split(',').map(Number),from:+e.dataset.from,to:+e.dataset.to,car:e.classList.contains('good')}));
   const txt=(e,v)=>{if(e&&e.textContent!==v)e.textContent=v};
-  let W,H,step,bottoms=[],meterTop,getTop,u=0,target=0,raf=0,live=true,top0=0;
+  let W,H,step,bottoms=[],meterTop,getTop,u=0,target=0,raf=0,live=true,top0=0,area=null;
   function measure(){
     W=stage.clientWidth;H=stage.clientHeight;step=Math.max(420,H*.82);
     story.style.height=(step*(N-1)+H+H*.25)+'px';top0=story.offsetTop;
     bottoms=chapters.map(c=>{const b=c.querySelector('.say');return b.offsetTop+b.offsetHeight});
-    meterTop=meter.offsetTop;getTop=$('.get',story).offsetTop;target=read();u=target;render();
+    meterTop=meter.offsetTop;getTop=$('.get',story).offsetTop;measureArea();target=read();u=target;render();
   }
   const read=()=>clamp((scrollY-top0)/step,0,N-1);
-  function areaAt(u){
-    if(isWide(W,H))return null;
-    const i=Math.min(N-2,Math.floor(u)),t=ease(u-i),b=lerp(bottoms[i],bottoms[i+1],t)+14,base=lerp(Math.min(getTop,meterTop),meterTop,ease(clamp(u*2)))-12,y=Math.min(b,base-H*.2);
-    return {x:-W*.02,y,w:W*1.04,h:base-y};
+  // Phones: one place for the house, the same in every chapter, so only the sky, the sun and the moon move.
+  const HOUSE=[70,344,790,470];
+  function measureArea(){
+    if(isWide(W,H)){area=null;return}
+    const base=Math.min(getTop,meterTop-38)-12,y=Math.min(Math.max(...bottoms)+14,base-H*.2);
+    area={x:-W*.02,y,w:W*1.04,h:base-y,focus:HOUSE};
   }
   const kw=x=>x.toFixed(1)+' kW';
   function render(){
-    const s=frame(u),c=paint(s,W,H,areaAt(u));
+    if(area){const i=Math.min(N-2,Math.floor(u));area.sky=lerp(bottoms[i],bottoms[i+1],ease(u-i))+12}
+    const s=frame(u),c=paint(s,W,H,area);
     chapters.forEach((el,i)=>{
       const d=u-i,o=clamp(1-(Math.abs(d)-.3)/.16),on=o>0;
       if(el._o!==o){el._o=o;el.style.opacity=o.toFixed(3);el.style.transform=`translateY(${(-d*36).toFixed(1)}px)`;el.classList.toggle('on',on);el.inert=!on}
@@ -218,7 +222,7 @@ if(calm){
     const n1=x=>x>.05?x.toFixed(1):'0';txt(out.home,n1(s.home));txt(out.car,n1(s.car));txt(out.grid,n1(Math.max(sell,buy)));txt(out.gridl,buy>.05?'From grid':'To grid');
     for(const t of tags){
       const o=clamp(Math.min((u-t.from)/.12,(t.to-u)/.12));t.e.style.opacity=o.toFixed(2);t.e.style.visibility=o?'visible':'hidden';
-      if(o){const w=t.e.offsetWidth,x=clamp(c.x+t.at[0]*c.k-w/2,10,W-w-10),y=Math.max(c.y+t.at[1]*c.k-t.e.offsetHeight-8,c.wide?80:c.A.y-4);t.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}
+      if(o){const w=t.e.offsetWidth,x=clamp(c.x+t.at[0]*c.k-w/2,10,W-w-10),y=area&&t.car?c.A.y+c.A.h+8:Math.max(c.y+t.at[1]*c.k-t.e.offsetHeight-8,area?area.sky-4:80);t.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}
     }
     txt(out.amps,s.car?`${s.amps} A`:'Waiting for sun');txt(out.batt,Math.round(s.batt)+'%');txt(out.batt2,Math.round(s.batt)+'%');txt(out.excess,Math.max(0,s.solar-s.home).toFixed(2)+' kW');
   }
@@ -242,5 +246,14 @@ if(calm){
 { // nav: clear over the picture, solid after it
   const nav=$('.nav');const f=()=>{const over=!calm&&scrollY<story.offsetTop+story.offsetHeight-80;if(nav._over!==over){nav._over=over;nav.classList.toggle('over',over);nav.classList.toggle('dark',over&&!!$('.stage').classList.contains('dark'))}};
   f();addEventListener('scroll',f,{passive:true});
+}
+{ // "Get the app": a phone goes straight to its own store, a computer gets a small window with a code to scan
+  const ua=navigator.userAgent,store=/Android/.test(ua)?'play.google':/iPhone|iPad|iPod/.test(ua)||(/Mac/.test(ua)&&navigator.maxTouchPoints>1)?'apps.apple':'';
+  const links=$$('a[href$="#start"]'),win=$('#getapp');
+  if(store){const to=$(`.store[href*="${store}"]`);if(to)links.forEach(a=>{a.href=to.href})}
+  else if(win&&win.showModal){
+    links.forEach(a=>a.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();e.stopPropagation();win.showModal()}));
+    win.addEventListener('click',e=>{if(e.target===win||e.target.closest('.x'))win.close()});
+  }
 }
 }
