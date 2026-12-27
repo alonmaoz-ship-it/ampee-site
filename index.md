@@ -77,23 +77,70 @@ The written reviews ampee has on the App Store, quoted as posted. App Store rati
 >
 > imvestor2, [App Store, US](https://apps.apple.com/us/app/id6787160832), Aug 5, 2026
 
+## Pricing
+
+Watch your solar for free. Charge on it for $6.99 a month. All prices are in USD.
+
+- **Free, $0 forever:** live dashboard (your solar, home use and charging), your exported surplus in kWh and dollars on days it adds up, charging history and the Stats tab with your solar savings. No card, no trial clock. ampee doesn't adjust your charging.
+- **ampee charge control, $6.99 a month per home** (or $69.90 a year, which is two months free): everything in Free, plus automatic solar-surplus charge control checked about every 30 seconds, smart schedules and departure charging, Boost, Overnight and charge-to-a-set-% buttons, rate plan suggestions when a cheaper one fits your charging, and home-battery-aware charging. One price covers every EV in your home, up to 3 cars. 30-day free trial, no card needed.
+
 ## What solar EV owners ask first
 
 ### What will ampee cost?
 
-Free, with no card: the Live dashboard (your solar, home use and charging), your charging history, and the Stats tab with your energy stats and solar savings. Active solar charge control is $6.99 USD a month per home (or $69.90 a year), with a 30-day free trial that needs no card, and that one price covers every EV in your home, up to 3 cars. Full pricing: https://api.ampee.io/pricing. To estimate your savings, use the [savings calculator](https://api.ampee.io/savings-calculator).
+Free, with no card: the Live dashboard (your solar, home use and charging), your charging history, and the Stats tab with your energy stats and solar savings. Active solar charge control is $6.99 USD a month per home (or $69.90 a year), with a 30-day free trial that needs no card, and that one price covers every EV in your home, up to 3 cars. Full pricing: https://api.ampee.io/pricing. To estimate your savings, use the [savings calculator](https://ampee.io/#calculator).
 
 ### Do I need a Powerwall?
 
-No. That's the point: ampee allows solar-matched EV charging for solar households that do not necessarily have a home battery.
+No. That’s the point: ampee allows solar-matched EV charging to solar households that do not necessarily have a home battery.
+
+### Which EVs work with ampee?
+
+Any EV can work with ampee. Teslas connect directly through your Tesla account, with no smart charger needed. Any other make or model works when it’s plugged into a supported OCPP 1.6 or 1.6J smart charger, because the control happens at the charger.
 
 ### Which solar systems are supported?
 
 ampee supports Tesla Powerwall / Gateway, Enphase and SolarEdge (local bridge), Fronius, Solis, GoodWe, SolaX, Sigenergy, AlphaESS, Growatt and Sungrow (Australia), Sense and Emporia Vue monitors, or Shelly and Home Assistant through ampee’s Push API as solar inputs. We stopped supporting the Enphase and SolarEdge cloud connections because their slow data made for a poor experience. The local bridge gives a much better one, and it runs on any computer at home that stays on. ampee support sets up the SolarEdge one with you. You don’t need a whole-home consumption meter or CT clamp: if your inverter reports production only, you pick your typical home use during setup and ampee leaves that much solar for the house. A Powerwall gateway, Sense, Emporia Vue or an inverter with its own consumption meter gives ampee live home use instead. For the car, Tesla owners connect their Tesla account; other EVs need an OCPP 1.6 or 1.6J smart charger. The current list is at https://api.ampee.io/integrations.
 
+### Do I need new hardware or an electrician?
+
+No. ampee is software that connects to systems you already have, with no rewiring and no on-site install. Enphase and SolarEdge owners need an always-on computer at home, such as a spare laptop or a Raspberry Pi, to run the local bridge. EVs other than a Tesla need a supported smart charger.
+
+### How do I set up ampee?
+
+Create an account with Google, Apple (on iPhone) or an emailed code. Connect your car or its smart charger, connect your solar or a home energy monitor, and set your electricity rate. For many setups that takes a few minutes, and ampee handles the charging from there.
+
+### What happens at night or when there’s no sun?
+
+When it’s following your solar, ampee waits for spare sun and doesn’t buy grid power, except to bring a car that has dropped below 10% back up to that level. If you need a certain level by a certain time, departure charging tops the car up from the grid in the last 8 hours if solar hasn’t got there, and Overnight charges during your plan’s off-peak hours.
+
+### Can I still charge right away when I need to?
+
+Yes. Boost charges at full speed for 30 minutes, and “Charge now to a set %” charges at full speed to the level you pick. After that, ampee goes back to following your solar.
+
+### Can I use it with more than one EV?
+
+Yes. ampee shares the spare solar between your cars, and one plan covers up to 3 in the same home.
+
+### How much can ampee save me?
+
+It depends on your solar size, your driving and your rates. An illustrative range is roughly $40-$60 a month per EV. For your own estimate, use the [savings calculator](https://ampee.io/#calculator).
+
 ### Is changing the charge rate safe for the battery?
 
-ampee works within the EV's supported charging controls. It adjusts current rather than forcing charging outside the car's normal limits.
+ampee works within EV’s supported charging controls. It adjusts current rather than forcing charging outside the car’s normal limits.
+
+### Is my data safe?
+
+Where a provider offers an official login with your consent, as Tesla does, ampee uses it. Some solar and monitor brands need your account login or an API key instead. The logins, keys and tokens we hold are encrypted at rest. ampee does not sell your personal or energy data, and you can delete your account and its data at any time. More on the [security page](https://ampee.io/security/).
+
+### Where is ampee available?
+
+In more than 40 countries across North America, Europe and Asia-Pacific, including the United States, Canada, Australia, New Zealand and the United Kingdom, on iPhone and Android. Rate lookup covers the US, Australia (Amber live prices) and the UK (Octopus Agile). In other countries you enter your own rates.
+
+### How do I cancel?
+
+Anytime, with no lock-in. Cancel where you subscribed: in Plan & billing on the web, or in your Apple or Google Play subscriptions. You keep charge control until the end of the period you paid for, and your dashboard and charging history stay free.
 
 ## More from ampee
 

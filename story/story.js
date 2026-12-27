@@ -174,7 +174,7 @@ function still(box,u,area){
 const story=$('#story'),chapters=$$('.chapter',story),N=chapters.length;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sunrise=$('#sunrise');
-sunrise&&still(sunrise,0,(W,H)=>W>860?{x:W*.42,y:H*.12,w:W*.56,h:H*.76}:{x:0,y:H-W*.66,w:W,h:W*.6});
+sunrise&&still(sunrise,0,(W,H)=>W>860?{x:W*.43,y:H*.14,w:W*.56,h:H*.76}:{x:0,y:H-W*.66,w:W,h:W*.6});
 
 if(calm){
   document.documentElement.classList.add('calm');
