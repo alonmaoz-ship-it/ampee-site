@@ -57,8 +57,8 @@ DEFAULT_AUTHOR = "The ampee team"
 DEFAULT_IMAGE = "/assets/IVAd1kq3HBDSqnIAhRdTppRK3o.png"
 LOGO = "/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png"
 BLOG_TITLE = "ampee blog"
-BLOG_DESCRIPTION = ("Articles from ampee on charging an electric car from your own rooftop solar: how to set it up, "
-                    "how the charge control works, and how to do it without a home battery.")
+BLOG_DESCRIPTION = ("Articles from ampee on charging an electric car from your own rooftop solar: getting set up, "
+                    "how the charge control works, and charging without a home battery.")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FAQ_HEADINGS = {"faq", "faqs", "frequently asked questions"}
 
