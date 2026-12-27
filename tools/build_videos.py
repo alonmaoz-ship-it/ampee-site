@@ -25,7 +25,7 @@ OUT = ROOT / "videos"
 SITE = "https://ampee.io"
 LIST_TITLE = "ampee videos"
 LIST_DESC = "Short videos on charging an electric car from your own rooftop solar with ampee: an intro, an app tour, one real sunny day, and moving over from ChargeHQ."
-UPDATED = "2026-12-24"
+UPDATED = "2026-12-26"
 
 # date = the day it went up on YouTube (Pacific time). body = paragraphs of HTML.
 VIDEOS = [
@@ -35,6 +35,7 @@ VIDEOS = [
         "title": "ampee: charge your EV with your own sunshine",
         "description": "A 25-second intro to ampee, the solar EV charging app: your car charges on spare solar with a Tesla or any OCPP charger, with no schedules to babysit.",
         "poster": "/images/video-promo-poster.jpg", "size": (1280, 720),
+        "alt": "Home with rooftop solar panels and an electric car charging in the open garage",
         "date": "2026-12-23", "duration": "PT25S", "length": "0:25",
         "body": [
             "ampee watches your home's live solar production and use, and sets your car's charge rate to the solar you have to spare. It works with a Tesla directly, or with any EV on a charger that supports OCPP.",
@@ -48,6 +49,7 @@ VIDEOS = [
         "title": "ampee app tour: Live, Automations, Stats and Settings in 80 seconds",
         "description": "A quick tour of the ampee app with real app screens and example data: the Live tab, commands, automations, charging history and settings.",
         "poster": "/images/video-app-tour-poster.jpg", "size": (1280, 720),
+        "alt": "ampee app Live screen showing solar powering the home and the car",
         "date": "2026-12-22", "duration": "PT1M19S", "length": "1:20",
         "body": [
             "The tour goes through the Live tab, where you see where your power is going, then commands, automations, your charging history and the settings. The screens are the real app with example data.",
@@ -61,6 +63,7 @@ VIDEOS = [
         "title": "Charging an EV on surplus solar: one real day, minute by minute",
         "description": "One real day of solar EV charging at an ampee home, recorded in 4-minute readings: the home battery fills first, then ampee sets the car's charge rate to the spare solar.",
         "poster": "/images/video-sunny-day-poster.jpg", "size": (1280, 720),
+        "alt": "Chart of one sunny day: solar output, home battery and car charging power",
         "date": "2026-12-22", "duration": "PT1M48S", "length": "1:49",
         "body": [
             "A real day of solar EV charging at our home, recorded by ampee on 18 July 2026 in 4-minute readings.",
@@ -74,6 +77,7 @@ VIDEOS = [
         "title": "ChargeHQ closed: how to move your solar EV charging to ampee",
         "description": "ChargeHQ closed on 7 September 2026. How ChargeHQ worked, how ampee compares, and the four steps to move your solar EV charging to ampee, including repointing a ChargeHQ push feed.",
         "poster": "/images/video-chargehq-poster.jpg", "size": (960, 540),
+        "alt": "ampee mascot beside a guide to solar EV charging after ChargeHQ closed",
         "date": "2026-12-22", "duration": "PT2M5S", "length": "2:05",
         "body": [
             "ChargeHQ closed on 7 September 2026. This two-minute walkthrough covers what ChargeHQ did, how ampee compares, and the four steps to switch.",
@@ -203,7 +207,7 @@ def page(title: str, desc: str, canonical: str, image: str, head: str, main: str
 
 def card(v: dict) -> str:
     w, h = v["size"]
-    return (f'<a class="card vcard" href="/videos/{v["slug"]}/"><img src="{v["poster"]}" alt="" loading="lazy" '
+    return (f'<a class="card vcard" href="/videos/{v["slug"]}/"><img src="{v["poster"]}" alt="{esc(v["alt"])}" loading="lazy" '
             f'width="{w}" height="{h}"><div class="vtext"><p class="card-meta">{v["length"]}</p>'
             f'<h2>{esc(v["title"])}</h2></div></a>')
 
