@@ -225,6 +225,8 @@ if(calm){
   function tick(){
     raf=0;const d=target-u;u=Math.abs(d)<.0008?target:u+d*.16;render();if(u!==target)raf=requestAnimationFrame(tick);
   }
+  // A link to a chapter makes the browser scroll the picture inside its own frame: keep it still.
+  stage.addEventListener('scroll',()=>{stage.scrollTop=stage.scrollLeft=0});
   const kick=()=>{target=read();if(!raf&&live)raf=requestAnimationFrame(tick)};
   addEventListener('scroll',kick,{passive:true});
   let rw=0;addEventListener('resize',()=>{if(innerWidth!==rw||Math.abs(stage.clientHeight-H)>90){rw=innerWidth;measure()}});
