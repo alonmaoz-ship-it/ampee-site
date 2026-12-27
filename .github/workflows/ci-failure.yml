@@ -15,6 +15,7 @@ on:
     workflows:
       - Blog build check
       - IndexNow ping
+      - Home page check
 
 permissions:
   actions: read

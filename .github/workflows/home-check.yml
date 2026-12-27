@@ -1,0 +1,22 @@
+name: Home page check
+
+# Tags in the home page's <head> that outside services read to confirm ampee owns the site. A rebuilt
+# index.html can drop them without anyone noticing.
+on:
+  pull_request:
+    paths:
+      - "index.html"
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - name: ChatGPT Business Hub tag is in the head
+        run: |
+          sed -n '1,/<\/head>/p' index.html | grep -q 'name="business-profile-verification"' || {
+            echo "::error::index.html lost the business-profile-verification meta tag"; exit 1; }

@@ -19,6 +19,10 @@ and /security/ have hand-written copies (`index.md`, `security/index.md`): updat
 Every page carries the site-wide Organization JSON-LD (`@id` https://ampee.io/#org, with logo and sameAs links to the
 store listings and ampee's social pages); other schema nodes point at it by `@id`.
 
+## Site ownership tags
+The home page's `<head>` carries the ChatGPT Business Hub tag (`business-profile-verification`). A rebuild of
+`index.html` from an older page drops it, so the "Home page check" workflow fails a pull request without it.
+
 ## Social pages
 `tools/social.py` holds the one list of ampee's own pages elsewhere (YouTube, Facebook, Instagram, LinkedIn). The blog and
 video builds put it in the footer (as icons from `images/social.svg`) and in `sameAs`; the homepage, /security/, /mcp/, `llms.txt` and `index.md` are edited by
