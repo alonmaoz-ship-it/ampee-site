@@ -25,7 +25,11 @@ OUT = ROOT / "videos"
 SITE = "https://ampee.io"
 LIST_TITLE = "ampee videos"
 LIST_DESC = "Short videos on charging an electric car from your own rooftop solar with ampee: an intro, an app tour, one real sunny day, and moving over from ChargeHQ."
-UPDATED = "2026-12-26"
+UPDATED = "2026-12-27"
+LIST_BODY = [
+    "ampee is an iPhone and Android app that matches your car's charge rate to the solar your home isn't using. It works with a Tesla directly, or with any EV on a charger that supports OCPP, and it doesn't need a home battery.",
+    'New to ampee? Read <a href="/blog/getting-started-with-ampee/">getting started</a>, browse the <a href="https://api.ampee.io/help">help articles</a>, or <a href="https://api.ampee.io/integrations">check that your solar, car and charger are supported</a>.',
+]
 
 # date = the day it went up on YouTube (Pacific time). body = paragraphs of HTML.
 VIDEOS = [
@@ -39,6 +43,8 @@ VIDEOS = [
         "date": "2026-12-23", "duration": "PT25S", "length": "0:25",
         "body": [
             "ampee watches your home's live solar production and use, and sets your car's charge rate to the solar you have to spare. It works with a Tesla directly, or with any EV on a charger that supports OCPP.",
+            "About every 30 seconds ampee works out how much solar your home isn't using. When there is more, the car charges faster. When a cloud passes or the house needs power, it slows down, and with no spare solar it pauses.",
+            "You don't need a home battery. The live dashboard, charging history and stats are free, and solar charge control has a 30-day free trial that needs no card.",
             "The app screens in the video show example data.",
             'Next: <a href="/videos/ampee-app-tour/">take the 80-second app tour</a>, or <a href="https://api.ampee.io/savings-calculator">estimate your savings</a>.',
         ],
@@ -81,7 +87,9 @@ VIDEOS = [
         "date": "2026-12-22", "duration": "PT2M5S", "length": "2:05",
         "body": [
             "ChargeHQ closed on 7 September 2026. This two-minute walkthrough covers what ChargeHQ did, how ampee compares, and the four steps to switch.",
-            "If you already push your solar data to ChargeHQ, you can point the same feed at ampee, with no new hardware.",
+            "The four steps take about 10 minutes:",
+            "1. Remove ChargeHQ's old access from your car and energy accounts. For a Tesla, that is its key on the car's Locks screen.<br>2. Install ampee from the App Store or Google Play, and connect your car.<br>3. Reconnect your inverter, or point your existing push feed at ampee.<br>4. Set your target and let the sun take over.",
+            "If you already push your solar data to ChargeHQ, you can point the same feed at ampee, with no new hardware. A Tesla connects directly. Other EVs need a charger that supports OCPP.",
             'Next: <a href="https://api.ampee.io/chargehq-alternative">the full ChargeHQ guide</a>.',
         ],
     },
@@ -190,6 +198,7 @@ def page(title: str, desc: str, canonical: str, image: str, head: str, main: str
       <a href="/videos/">Videos</a>
       <a href="https://api.ampee.io/guides">Guides</a>
       <a href="https://api.ampee.io/faq">FAQ</a>
+      <a href="https://api.ampee.io/help">Help</a>
       <a href="https://api.ampee.io/about">About</a>
       <a href="https://api.ampee.io/privacy">Privacy Policy</a>
       <a href="https://api.ampee.io/terms">Terms</a>
@@ -205,11 +214,11 @@ def page(title: str, desc: str, canonical: str, image: str, head: str, main: str
 """
 
 
-def card(v: dict) -> str:
+def card(v: dict, text: str = "") -> str:
     w, h = v["size"]
     return (f'<a class="card vcard" href="/videos/{v["slug"]}/"><img src="{v["poster"]}" alt="{esc(v["alt"])}" loading="lazy" '
             f'width="{w}" height="{h}"><div class="vtext"><p class="card-meta">{v["length"]}</p>'
-            f'<h2>{esc(v["title"])}</h2></div></a>')
+            f'<h2>{esc(v["title"])}</h2>' + (f"<p>{esc(text)}</p>" if text else "") + "</div></a>")
 
 
 def watch_page(v: dict) -> str:
@@ -241,6 +250,7 @@ def watch_page(v: dict) -> str:
 
 
 def to_md(fragment: str) -> str:
+    fragment = fragment.replace("<br>", "\n")
     text = re.sub(r'<a href="(/[^"]*)">(.*?)</a>', rf"[\2]({SITE}\1)", fragment)
     text = re.sub(r'<a href="([^"]*)">(.*?)</a>', r"[\2](\1)", text)
     return html.unescape(text)
@@ -268,10 +278,12 @@ def main() -> None:
     head = "\n".join([ld(ORG), ld(collection), ld(crumbs(("ampee", f"{SITE}/"), ("Videos", f"{SITE}/videos/")))])
     listing = ('<header class="blog-head"><h1>ampee videos</h1><p class="lede">Short videos on charging your car '
                'from your own rooftop solar.</p></header>\n<section class="cards">\n'
-               + "\n".join(card(v) for v in VIDEOS) + "\n</section>")
+               + "\n".join(card(v, v["description"]) for v in VIDEOS) + "\n</section>\n"
+               + '<div class="watch"><div class="prose">\n' + "\n".join(f"<p>{p}</p>" for p in LIST_BODY) + "\n</div></div>")
     write(OUT / "index.html", page(LIST_TITLE, LIST_DESC, f"{SITE}/videos/", VIDEOS[0]["poster"], head, listing))
     write(OUT / "index.md", f"# {LIST_TITLE}\n\n{LIST_DESC}\n\n"
-          + "\n".join(f"- [{v['title']}]({url(v)}) ({v['length']}): {v['description']}" for v in VIDEOS) + "\n")
+          + "\n".join(f"- [{v['title']}]({url(v)}) ({v['length']}): {v['description']}" for v in VIDEOS)
+          + "\n\n" + "\n\n".join(to_md(p) for p in LIST_BODY) + "\n")
 
     # The video lines of sitemap-pages.xml (the other lines are kept by hand).
     path = ROOT / "sitemap-pages.xml"
