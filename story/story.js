@@ -229,8 +229,8 @@ if(calm){
   addEventListener('scroll',kick,{passive:true});
   let rw=0;addEventListener('resize',()=>{if(innerWidth!==rw||Math.abs(stage.clientHeight-H)>90){rw=innerWidth;measure()}});
   new IntersectionObserver(([e])=>{live=e.isIntersecting;stage.classList.toggle('rest',!live);if(live)kick()}).observe(stage);
-  // links into a chapter (#how-it-works)
-  const go=(id,smooth)=>{const i=id==='top'?0:chapters.findIndex(c=>c.id===id);if(i<0)return false;scrollTo({top:top0+i*step,behavior:smooth?'smooth':'auto'});return true};
+  // links into the story; "How it works" starts it from the top, like the logo
+  const go=(id,smooth)=>{const i=id==='top'||id==='how-it-works'?0:chapters.findIndex(c=>c.id===id);if(i<0)return false;scrollTo({top:top0+i*step,behavior:smooth?'smooth':'auto'});return true};
   document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a)return;const id=a.getAttribute('href').split('#')[1];if(go(id,true)){e.preventDefault();try{history.replaceState(null,'','#'+id)}catch(_){}}});
   addEventListener('hashchange',()=>go(location.hash.slice(1)));
   measure();if(document.fonts&&document.fonts.ready)document.fonts.ready.then(measure);
