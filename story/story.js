@@ -193,8 +193,11 @@ if(calm){
     W=stage.clientWidth;H=stage.clientHeight;step=Math.max(420,H*.82);
     story.style.height=(step*(N-1)+H+H*.25)+'px';top0=story.offsetTop;
     bottoms=chapters.map(c=>{const b=c.querySelector('.say');return b.offsetTop+b.offsetHeight});
-    meterTop=meter.offsetTop;getTop=$('.get',story).offsetTop;measureArea();target=read();u=target;render();
+    dock();meterTop=meter.offsetTop;getTop=$('.get',story).offsetTop;measureArea();target=read();u=target;render();
   }
+  // The car's charge tag hangs from the panel on phones, so it needs to know how tall the panel is.
+  const dock=()=>{if(meter.offsetHeight)stage.style.setProperty('--mh',meter.offsetHeight+'px')};
+  new ResizeObserver(dock).observe(meter);
   const read=()=>clamp((scrollY-top0)/step,0,N-1);
   // Phones: one place for the house, the same in every chapter, so only the sky, the sun and the moon move.
   const HOUSE=[70,344,790,470];
@@ -222,7 +225,8 @@ if(calm){
     const n1=x=>x>.05?x.toFixed(1):'0';txt(out.home,n1(s.home));txt(out.car,n1(s.car));txt(out.grid,n1(Math.max(sell,buy)));txt(out.gridl,buy>.05?'From grid':'To grid');
     for(const t of tags){
       const o=clamp(Math.min((u-t.from)/.12,(t.to-u)/.12));t.e.style.opacity=o.toFixed(2);t.e.style.visibility=o?'visible':'hidden';
-      if(o){const w=t.e.offsetWidth,x=clamp(c.x+t.at[0]*c.k-w/2,10,W-w-10),y=area&&t.car?c.A.y+c.A.h+8:Math.max(c.y+t.at[1]*c.k-t.e.offsetHeight-8,area?area.sky-4:80);t.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}
+      const docked=!!area&&t.car&&W<860;if(t.docked!==docked){t.docked=docked;t.e.classList.toggle('docked',docked)}
+      if(o){const w=t.e.offsetWidth,x=clamp(c.x+t.at[0]*c.k-w/2,10,W-w-10),y=docked?0:area&&t.car?c.A.y+c.A.h+8:Math.max(c.y+t.at[1]*c.k-t.e.offsetHeight-8,area?area.sky-4:80);t.e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`}
     }
     txt(out.amps,s.car?`${s.amps} A`:'Waiting for sun');txt(out.batt,Math.round(s.batt)+'%');txt(out.batt2,Math.round(s.batt)+'%');txt(out.excess,Math.max(0,s.solar-s.home).toFixed(2)+' kW');
   }
