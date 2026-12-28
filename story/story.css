@@ -199,3 +199,12 @@ section.dark :focus-visible{outline-color:var(--lime)}
 .foot :focus-visible{outline-color:var(--lime)}
 .soc a{width:44px;height:44px;display:grid;place-items:center;border-radius:50%;background:#17382a;padding:0}.soc svg{width:20px;height:20px;fill:currentColor}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ---- country and price fields ---- */
+#calc select,.prices input{width:100%;height:50px;border:2px solid var(--line);border-radius:14px;font:600 18px Inter,sans-serif;padding:0 14px;background:var(--cream);color:var(--ink)}
+.prices{margin-top:22px;padding-top:22px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+.prices .ask+.ask{margin:0;padding:0;border:0}.prices+.ask{margin-top:22px;padding-top:22px;border-top:1px solid var(--line)}.prices .ask .q{flex-direction:column;gap:2px;justify-content:flex-start;font-size:15px}.prices .ask .q em{text-align:left}
+#auWrap[hidden],#zipWrap[hidden],#closed[hidden]{display:none}
+/* ---- ampee around the world ---- */
+.world .feats{border-top-color:var(--line)}.world .feats p{color:var(--mut)}.world .feats a{color:var(--green)}
+.world details{margin-top:36px;padding:20px 24px}.world summary{cursor:pointer;font-weight:700}.world details p{margin-top:12px;color:var(--mut)}
+@media(min-width:760px){.world .feats{grid-template-columns:repeat(3,1fr)}}
