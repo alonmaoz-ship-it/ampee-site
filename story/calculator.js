@@ -235,6 +235,8 @@ const AmpeeRegion=(()=>{
   }
   let cc=guess(),au=D.auZones[tzName()]||'NSW';
   function money(v,dp){
+    // Never more decimals than the currency uses (yen and won have none).
+    dp=Math.min(dp,new Intl.NumberFormat('en',{style:'currency',currency:D.cur[cc]}).resolvedOptions().maximumFractionDigits);
     const o={style:'currency',currency:D.cur[cc],minimumFractionDigits:dp,maximumFractionDigits:dp};
     // Dollars read as a local writes them ($, not A$); an unknown locale falls back to plain English.
     try{return new Intl.NumberFormat('en-'+cc,{...o,currencyDisplay:'narrowSymbol'}).format(v)}
