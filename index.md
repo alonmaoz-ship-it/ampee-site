@@ -2,7 +2,7 @@
 
 The solar EV charging app.
 
-ampee matches your EV's charge rate to excess home solar in real time, so NEM 3.0 export losses turn into miles instead of low-value grid credits. It is a phone app for iPhone and Android, built for EV and rooftop solar homes.
+ampee matches your EV's charge rate to excess home solar in real time, so the sun you’d have sold cheaply turns into miles. It is a phone app for iPhone and Android, built for EV and rooftop solar homes.
 
 Source: https://ampee.io/ (page text last updated 2026-12-27)
 
@@ -22,11 +22,11 @@ A 25-second intro, a quick tour of the app, and one real sunny day. A real day o
 
 ## Your solar is worth more in your EV than on the grid
 
-In California, exported solar can earn roughly $0.03/kWh, while imported electricity costs around $0.35/kWh in regular hours and around $0.60/kWh at peak. Exporting unused solar instead of using it for EV charging, or pulling from the grid unnecessarily, can mean roughly $40-$60/month per EV in lost value (an illustrative range; your figure depends on your system, driving and rates). ampee solves for both.
+Exported solar usually earns a small credit, while buying power back costs far more. In California, for example, exported solar can earn roughly $0.03/kWh while imported electricity costs around $0.35/kWh. Where the export price is as high as the buying price, charging from solar doesn’t save money. ampee is set up for 43 countries and territories, and the savings calculator on the page uses your country’s currency and typical prices.
 
 ## See what ampee could save you
 
-Plug in your solar and driving habits for a personalized estimate of your monthly savings. The estimate uses your US ZIP code’s rates (California rates by default), your solar size, how many big appliances run in the day, each car’s weekly miles and days at home in daylight, and whether you have a home battery. It values each solar kWh your car uses at the gap between your import price and your export credit. [Savings calculator](https://api.ampee.io/savings-calculator).
+Plug in your solar and driving habits for a personalized estimate of your monthly savings. The estimate uses typical electricity prices for your country, or your own prices (US visitors can look up their utility by ZIP code), your solar size, how many big appliances run in the day, each car’s weekly distance and days at home in daylight, and whether you have a home battery. It values each solar kWh your car uses at the gap between your import price and your export credit. [Savings calculator](https://api.ampee.io/savings-calculator).
 
 ## ampee reacts while your roof changes
 
@@ -79,16 +79,16 @@ The written reviews ampee has on the App Store, quoted as posted. App Store rati
 
 ## Pricing
 
-Watch your solar for free. Charge on it for $6.99 a month. All prices are in USD.
+Watch your solar for free. Charge on it for US$6.99 a month. Prices here are in US dollars; your app store shows the price in your own currency.
 
 - **Free, $0 forever:** live dashboard (your solar, home use and charging), your exported surplus in kWh and dollars on days it adds up, charging history and the Stats tab with your solar savings. No card, no trial clock. ampee doesn't adjust your charging.
-- **ampee charge control, $6.99 a month per home** (or $69.90 a year, which is two months free): everything in Free, plus automatic solar-surplus charge control checked about every 30 seconds, smart schedules and departure charging, Boost, Overnight and charge-to-a-set-% buttons, rate plan suggestions when a cheaper one fits your charging, and home-battery-aware charging. One price covers every EV in your home, up to 3 cars. 30-day free trial, no card needed.
+- **ampee charge control, US$6.99 a month per home** (or US$69.90 a year, which is two months free): everything in Free, plus automatic solar-surplus charge control checked about every 30 seconds, smart schedules and departure charging, Boost, Overnight and charge-to-a-set-% buttons, rate plan suggestions when a cheaper one fits your charging, and home-battery-aware charging. One price covers every EV in your home, up to 3 cars. 30-day free trial, no card needed.
 
 ## What solar EV owners ask first
 
 ### What will ampee cost?
 
-Free, with no card: the Live dashboard (your solar, home use and charging), your charging history, and the Stats tab with your energy stats and solar savings. Active solar charge control is $6.99 USD a month per home (or $69.90 a year), with a 30-day free trial that needs no card, and that one price covers every EV in your home, up to 3 cars. Full pricing: https://api.ampee.io/pricing. To estimate your savings, use the [savings calculator](https://ampee.io/#calculator).
+Free, with no card: the Live dashboard (your solar, home use and charging), your charging history, and the Stats tab with your energy stats and solar savings. Active solar charge control is US$6.99 a month per home (or US$69.90 a year), with a 30-day free trial that needs no card, and that one price covers every EV in your home, up to 3 cars. Full pricing: https://api.ampee.io/pricing. To estimate your savings, use the [savings calculator](https://ampee.io/#calculator).
 
 ### Do I need a Powerwall?
 
@@ -124,7 +124,7 @@ Yes. ampee shares the spare solar between your cars, and one plan covers up to 3
 
 ### How much can ampee save me?
 
-It depends on your solar size, your driving and your rates. An illustrative range is roughly $40-$60 a month per EV. For your own estimate, use the [savings calculator](https://ampee.io/#calculator).
+It depends on your solar size, your driving and your prices. The calculator starts from typical prices where you are, and you can put in your own: use the [savings calculator](https://ampee.io/#calculator).
 
 ### Is changing the charge rate safe for the battery?
 
@@ -136,7 +136,7 @@ Where a provider offers an official login with your consent, as Tesla does, ampe
 
 ### Where is ampee available?
 
-In more than 40 countries across North America, Europe and Asia-Pacific, including the United States, Canada, Australia, New Zealand and the United Kingdom, on iPhone and Android. Rate lookup covers the US, Australia (Amber live prices) and the UK (Octopus Agile). In other countries you enter your own rates.
+ampee is set up for 43 countries and territories: Australia, Austria, Belgium, Bulgaria, Canada, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hong Kong, Hungary, Ireland, Italy, Japan, Latvia, Lithuania, Luxembourg, Malaysia, Malta, Mexico, Netherlands, New Zealand, Norway, Poland, Portugal, Puerto Rico, Romania, Singapore, Slovakia, Slovenia, South Korea, Spain, Sweden, Switzerland, Taiwan, Thailand, United Kingdom, United States. Live price feeds cover Australia (Amber) and the UK (Octopus Agile), and US utility rates can be looked up by ZIP code. Elsewhere you enter your own prices.
 
 ### How do I cancel?
 
