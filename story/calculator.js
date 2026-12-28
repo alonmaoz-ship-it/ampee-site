@@ -287,7 +287,7 @@ const AmpeeRegion=(()=>{
     swap('yearly',s?money(s[1],2):'US$69.90');
     swap('zero',money(0,0));
     swap('priceLede',us?'All prices are in USD.':s?`Prices as listed on the App Store in ${where}.`:'Prices in US dollars. Your app store shows the price in your own currency.');
-    swap('youAre',i.open?`You’re seeing ampee for <b>${where}</b>.`:`You’re seeing ampee for <b>${where}</b>, where sign-up isn’t open yet.`);
+    swap('youAre',i.open?`You’re seeing ampee for <b>${where}</b>.`:`You’re seeing ampee for <b>${where}</b>, which it isn’t set up for yet.`);
   }
   return {
     info,paint,money,price,nameOf,inName,codes:Object.keys(D.cur),open:D.open,auStates:Object.keys(D.au),
@@ -400,7 +400,7 @@ const AmpeeRegion=(()=>{
   const byName=list=>list.map(c=>[c,R.nameOf(c)]).sort((a,b)=>a[1].localeCompare(b[1]));
   const group=(label,list)=>{const g=document.createElement('optgroup');g.label=label;for(const [c,n] of byName(list)){const o=document.createElement('option');o.value=c;o.textContent=n;g.appendChild(o)}return g};
   country.textContent='';
-  country.append(group('ampee is open here',R.open),group('Sign-up not open yet',R.codes.filter(c=>!R.open.includes(c))));
+  country.append(group('ampee is set up here',R.open),group('Not set up yet',R.codes.filter(c=>!R.open.includes(c))));
   country.addEventListener('change',()=>{R.set(country.value);region()});
   auState.textContent='';for(const s of R.auStates){const o=document.createElement('option');o.value=o.textContent=s;auState.appendChild(o)}
   auState.addEventListener('change',()=>{R.setState(auState.value);region()});
