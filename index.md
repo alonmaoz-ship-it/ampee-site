@@ -22,7 +22,7 @@ A 25-second intro, a quick tour of the app, and one real sunny day. A real day o
 
 ## Your solar is worth more in your EV than on the grid
 
-Exported solar usually earns a small credit, while buying power back costs far more. In California, for example, exported solar can earn roughly $0.03/kWh while imported electricity costs around $0.35/kWh. Where the export price is as high as the buying price, charging from solar doesn’t save money. ampee is set up for 43 countries and territories, and the savings calculator on the page uses your country’s currency and typical prices.
+Exported solar usually earns a small credit, while buying power back costs far more. In California, for example, exported solar can earn roughly $0.03/kWh while imported electricity costs around $0.35/kWh. Where the export price is as high as the buying price, charging from solar doesn’t save money. ampee is set up for nearly every country, and the savings calculator on the page uses your country’s currency and typical prices.
 
 ## See what ampee could save you
 
@@ -136,7 +136,7 @@ Where a provider offers an official login with your consent, as Tesla does, ampe
 
 ### Where is ampee available?
 
-ampee is set up for 43 countries and territories: Australia, Austria, Belgium, Bulgaria, Canada, Croatia, Cyprus, Czechia, Denmark, Estonia, Finland, France, Germany, Greece, Hong Kong, Hungary, Ireland, Italy, Japan, Latvia, Lithuania, Luxembourg, Malaysia, Malta, Mexico, Netherlands, New Zealand, Norway, Poland, Portugal, Puerto Rico, Romania, Singapore, Slovakia, Slovenia, South Korea, Spain, Sweden, Switzerland, Taiwan, Thailand, United Kingdom, United States. Live price feeds cover Australia (Amber) and the UK (Octopus Agile), and US utility rates can be looked up by ZIP code. Elsewhere you enter your own prices.
+ampee is set up for nearly every country. The exceptions are China, Cuba, Iran and North Korea. Live price feeds cover Australia (Amber) and the UK (Octopus Agile), and US utility rates can be looked up by ZIP code. Elsewhere you enter your own prices.
 
 ### How do I cancel?
 
