@@ -57,7 +57,8 @@ DEFAULT_AUTHOR = "The ampee team"
 DEFAULT_IMAGE = "/assets/IVAd1kq3HBDSqnIAhRdTppRK3o.png"
 LOGO = "/images/7bgV8BuHAgKbSQZxOM3LinuaD5s_209546.png"
 BLOG_TITLE = "ampee blog"
-BLOG_DESCRIPTION = "Articles from ampee on charging an electric car from your own rooftop solar."
+BLOG_DESCRIPTION = ("Articles from ampee on charging an electric car from your own rooftop solar: getting set up, "
+                    "how the charge control works, and charging without a home battery.")
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 FAQ_HEADINGS = {"faq", "faqs", "frequently asked questions"}
 
@@ -256,6 +257,7 @@ FOOTER = """<footer class="site-footer">
       <a href="/blog/">Blog</a>
       <a href="https://api.ampee.io/guides">Guides</a>
       <a href="https://api.ampee.io/faq">FAQ</a>
+      <a href="https://api.ampee.io/help">Help</a>
       <a href="https://api.ampee.io/about">About</a>
       <a href="https://api.ampee.io/privacy">Privacy Policy</a>
       <a href="https://api.ampee.io/terms">Terms</a>

@@ -6,3 +6,7 @@ Short videos on charging an electric car from your own rooftop solar with ampee:
 - [ampee app tour: Live, Automations, Stats and Settings in 80 seconds](https://ampee.io/videos/ampee-app-tour/) (1:20): A quick tour of the ampee app with real app screens and example data: the Live tab, commands, automations, charging history and settings.
 - [Charging an EV on surplus solar: one real day, minute by minute](https://ampee.io/videos/one-real-day-of-solar-ev-charging/) (1:49): One real day of solar EV charging at an ampee home, recorded in 4-minute readings: the home battery fills first, then ampee sets the car's charge rate to the spare solar.
 - [ChargeHQ closed: how to move your solar EV charging to ampee](https://ampee.io/videos/move-from-chargehq-to-ampee/) (2:05): ChargeHQ closed on 7 September 2026. How ChargeHQ worked, how ampee compares, and the four steps to move your solar EV charging to ampee, including repointing a ChargeHQ push feed.
+
+ampee is an iPhone and Android app that matches your car's charge rate to the solar your home isn't using. It works with a Tesla directly, or with any EV on a charger that supports OCPP, and it doesn't need a home battery.
+
+New to ampee? Read [getting started](https://ampee.io/blog/getting-started-with-ampee/), browse the [help articles](https://api.ampee.io/help), or [check that your solar, car and charger are supported](https://api.ampee.io/integrations).

@@ -1,6 +1,6 @@
 # ampee blog
 
-Articles from ampee on charging an electric car from your own rooftop solar.
+Articles from ampee on charging an electric car from your own rooftop solar: getting set up, how the charge control works, and charging without a home battery.
 
 Source: https://ampee.io/blog/
 
