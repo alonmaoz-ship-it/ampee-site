@@ -145,7 +145,7 @@
     <guid isPermaLink="true">https://ampee.io/blog/getting-started-with-ampee/</guid>
     <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
     <description>How to set up ampee once so your EV charges from spare rooftop solar on its own: check your car and charger, connect your solar, then let it run.</description>
-    <content:encoded><![CDATA[<p>ampee is an iPhone and Android app that reads your home's live solar production and usage, then sets your car's charge rate to whatever solar is spare. Getting started takes four steps: check that your car or charger can take commands, connect your solar and set your electricity rate, watch the live dashboard, and turn on solar charging. You don't need a home battery or an electrician.</p>
+    <content:encoded><![CDATA[<p>ampee is an iPhone and Android app that reads your home's live solar production and usage, then sets your car's charge rate to whatever solar is spare. Setup means checking that your car or charger can take commands, connecting your solar and setting your electricity rate. After that ampee runs the charging by itself, so you don't need to keep the app or web dashboard open. You don't need a home battery or an electrician.</p>
 <p>This guide walks through each step and says plainly what works with which setup, so you know what to expect before you sign up.</p>
 <h2 id="step-1-check-that-your-car-or-charger-can-connect">Step 1: Check that your car or charger can connect</h2>
 <p>ampee controls charging in one of two ways.</p>
@@ -164,10 +164,10 @@
 </ul>
 <p>Many inverters report only production, not how much your house is using. If yours is one of them, ampee asks you to pick the household profile that is closest to yours so it can estimate home usage. A whole-home monitor gives a measured figure instead.</p>
 <p>The last setup step is your electricity rate. In the US you can look up your utility and plan by ZIP code. Anywhere, you can type what you pay per kWh and what you earn for exports, with up to six time-of-use periods. ampee uses it for your savings figure and to know which hours are off-peak.</p>
-<h2 id="step-3-watch-the-live-dashboard-first">Step 3: Watch the live dashboard first</h2>
-<p>On a sunny day, watch the <strong>Live</strong> tab for a few hours. You'll see your solar production, your home's usage and the surplus between them. The dashboard, your live solar and your charging history are free, with or without a plan. When setup is finished, ampee switches solar charging on for your car. If you want to check the readings first, turn off <strong>ampee is on</strong> on the Live tab: ampee then sends no commands and leaves the car to you.</p>
-<h2 id="step-4-turn-on-solar-charging">Step 4: Turn on solar charging</h2>
-<p>Make sure <strong>ampee is on</strong> shows on the Live tab. If you have a Tesla, set your home location too, so ampee knows when the car is at home. From then on, ampee works out your surplus about every 30 seconds and sets the charge rate to match it:</p>
+<h2 id="step-3-check-your-readings-optional">Step 3: Check your readings (optional)</h2>
+<p>When setup is finished, ampee switches solar charging on for your car, so there is nothing more you have to do. If you are curious, open the <strong>Live</strong> tab on a sunny day to see your solar production, your home's usage and the surplus between them. The dashboard, your live solar and your charging history are free, with or without a plan. If you want to check the readings before ampee touches the car, turn off <strong>ampee is on</strong> on the <strong>Live</strong> tab: ampee then sends no commands and leaves the car to you.</p>
+<h2 id="step-4-let-it-charge-on-solar">Step 4: Let it charge on solar</h2>
+<p>Solar charging is on from the end of setup (the <strong>Live</strong> tab shows <strong>ampee is on</strong>). If you have a Tesla, set your home location too, so ampee knows when the car is at home. From then on, ampee works out your surplus about every 30 seconds and sets the charge rate to match it, from its own servers, whether or not the app is open:</p>
 <ul>
 <li>More spare solar means a faster charge.</li>
 <li>When a cloud passes or the house starts using more, the charge rate drops.</li>
