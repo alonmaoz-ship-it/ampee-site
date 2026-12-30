@@ -1,12 +1,12 @@
 ---
 title: Getting started with ampee for solar-aware EV charging
-description: How to set up ampee to charge your EV from spare rooftop solar without a home battery: check your car and charger, connect your solar, watch the live dashboard, then turn on solar charging and a departure time.
+description: How to set up ampee once so your EV charges from spare rooftop solar on its own: check your car and charger, connect your solar, then let it run.
 date: 2026-12-20
-updated: 2026-12-24
+updated: 2026-12-29
 tags: Getting started, Setup guide, Solar EV charging
 ---
 
-ampee is an iPhone and Android app that reads your home's live solar production and usage, then sets your car's charge rate to whatever solar is spare. Getting started takes four steps: check that your car or charger can take commands, connect your solar and set your electricity rate, watch the live dashboard, and turn on solar charging. You don't need a home battery or an electrician.
+ampee is an iPhone and Android app that reads your home's live solar production and usage, then sets your car's charge rate to whatever solar is spare. Setup means checking that your car or charger can take commands, connecting your solar and setting your electricity rate. After that ampee runs the charging by itself, so you don't need to keep the app or web dashboard open. You don't need a home battery or an electrician.
 
 This guide walks through each step and says plainly what works with which setup, so you know what to expect before you sign up.
 
@@ -32,13 +32,13 @@ Many inverters report only production, not how much your house is using. If your
 
 The last setup step is your electricity rate. In the US you can look up your utility and plan by ZIP code. Anywhere, you can type what you pay per kWh and what you earn for exports, with up to six time-of-use periods. ampee uses it for your savings figure and to know which hours are off-peak.
 
-## Step 3: Watch the live dashboard first
+## Step 3: Check your readings (optional)
 
-On a sunny day, watch the **Live** tab for a few hours. You'll see your solar production, your home's usage and the surplus between them. The dashboard, your live solar and your charging history are free, with or without a plan. When setup is finished, ampee switches solar charging on for your car. If you want to check the readings first, turn off **ampee is on** on the Live tab: ampee then sends no commands and leaves the car to you.
+When setup is finished, ampee switches solar charging on for your car, so there is nothing more you have to do. If you are curious, open the **Live** tab on a sunny day to see your solar production, your home's usage and the surplus between them. The dashboard, your live solar and your charging history are free, with or without a plan. If you want to check the readings before ampee touches the car, turn off **ampee is on** on the **Live** tab: ampee then sends no commands and leaves the car to you.
 
-## Step 4: Turn on solar charging
+## Step 4: Let it charge on solar
 
-Make sure **ampee is on** shows on the Live tab. If you have a Tesla, set your home location too, so ampee knows when the car is at home. From then on, ampee works out your surplus about every 30 seconds and sets the charge rate to match it:
+Solar charging is on from the end of setup (the **Live** tab shows **ampee is on**). If you have a Tesla, set your home location too, so ampee knows when the car is at home. From then on, ampee works out your surplus about every 30 seconds and sets the charge rate to match it, from its own servers, whether or not the app is open:
 
 - More spare solar means a faster charge.
 - When a cloud passes or the house starts using more, the charge rate drops.

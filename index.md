@@ -4,10 +4,11 @@ The solar EV charging app.
 
 ampee matches your EV's charge rate to excess home solar in real time, so the sun you’d have sold cheaply turns into miles. It is a phone app for iPhone and Android, built for EV and rooftop solar homes.
 
-Source: https://ampee.io/ (page text last updated 2026-12-27)
+Source: https://ampee.io/ (page text last updated 2026-12-29)
 
 - **No Powerwall required:** works with any solar setup, battery or none.
 - **3-minute setup:** connect your EV and solar accounts, then go.
+- **Set it up once:** charging then runs by itself, with no app or dashboard to keep open.
 - **Free to start:** free dashboard and a 30-day free trial of solar charge control.
 
 Download: [App Store](https://apps.apple.com/app/id6787160832) · [Google Play](https://play.google.com/store/apps/details?id=io.ampee.app)
@@ -81,7 +82,7 @@ The written reviews ampee has on the App Store, quoted as posted. App Store rati
 
 Watch your solar for free. Charge on it for US$6.99 a month. Prices here are in US dollars; your app store shows the price in your own currency.
 
-- **Free, $0 forever:** live dashboard (your solar, home use and charging), your exported surplus in kWh and dollars on days it adds up, charging history and the Stats tab with your solar savings. No card, no trial clock. ampee doesn't adjust your charging.
+- **Free, $0 forever:** live dashboard (your solar, home use and charging), your exported surplus in kWh and dollars on days it adds up, charging history and the Stats tab with your solar savings. No card, no trial clock. View only: automatic charging comes with the trial and the paid plan.
 - **ampee charge control, US$6.99 a month per home** (or US$69.90 a year, which is two months free): everything in Free, plus automatic solar-surplus charge control checked about every 30 seconds, smart schedules and departure charging, Boost, Overnight and charge-to-a-set-% buttons, rate plan suggestions when a cheaper one fits your charging, and home-battery-aware charging. One price covers every EV in your home, up to 3 cars. 30-day free trial, no card needed.
 
 ## What solar EV owners ask first
@@ -109,6 +110,10 @@ No. ampee is software that connects to systems you already have, with no rewirin
 ### How do I set up ampee?
 
 Create an account with Google, Apple (on iPhone) or an emailed code. Connect your car or its smart charger, connect your solar or a home energy monitor, and set your electricity rate. For many setups that takes a few minutes, and ampee handles the charging from there.
+
+### Do I need to keep the app or dashboard open?
+
+No. Set ampee up once and it charges your car on your spare solar by itself. The charging is run from ampee’s servers, so the app can stay closed and you don’t need the web dashboard at all. Just plug in as usual. Open ampee only if you want to see your solar, change a setting or charge right away, or if it asks you to sign in to your car or solar account again. Enphase and SolarEdge owners need the computer running their local bridge to stay on. Automatic charging needs the free trial or a plan.
 
 ### What happens at night or when there’s no sun?
 

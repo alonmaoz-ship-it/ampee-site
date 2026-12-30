@@ -144,7 +144,7 @@
     <link>https://ampee.io/blog/getting-started-with-ampee/</link>
     <guid isPermaLink="true">https://ampee.io/blog/getting-started-with-ampee/</guid>
     <pubDate>Sun, 20 Dec 2026 12:00:00 +0000</pubDate>
-    <description>How to set up ampee to charge your EV from spare rooftop solar without a home battery: check your car and charger, connect your solar, watch the live dashboard, then turn on solar charging and a departure time.</description>
+    <description>How to set up ampee once so your EV charges from spare rooftop solar on its own: check your car and charger, connect your solar, then let it run.</description>
     <content:encoded><![CDATA[<p>ampee is an iPhone and Android app that reads your home's live solar production and usage, then sets your car's charge rate to whatever solar is spare. Getting started takes four steps: check that your car or charger can take commands, connect your solar and set your electricity rate, watch the live dashboard, and turn on solar charging. You don't need a home battery or an electrician.</p>
 <p>This guide walks through each step and says plainly what works with which setup, so you know what to expect before you sign up.</p>
 <h2 id="step-1-check-that-your-car-or-charger-can-connect">Step 1: Check that your car or charger can connect</h2>
