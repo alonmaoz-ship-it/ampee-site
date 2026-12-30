@@ -243,7 +243,7 @@ HEADER = """<header class="site-header">
 CTA = """<section class="cta">
   <p class="eyebrow">Start free</p>
   <h2>Never waste sunshine again</h2>
-  <p>Download ampee, connect your car and solar, and start turning your extra sunshine into miles today.</p>
+  <p>Download ampee and connect your car and solar once. Your spare sunshine then charges the car automatically, with no dashboard to manage.</p>
   <div class="stores">
     <a class="store" href="https://apps.apple.com/us/app/id6787160832"><small>Download on the</small>App Store</a>
     <a class="store" href="https://play.google.com/store/apps/details?id=io.ampee.app"><small>Get it on</small>Google Play</a>

@@ -13,6 +13,6 @@ The four steps take about 10 minutes:
 3. Reconnect your inverter, or point your existing push feed at ampee.
 4. Set your target and let the sun take over.
 
-If you already push your solar data to ChargeHQ, you can point the same feed at ampee, with no new hardware. A Tesla connects directly. Other EVs need a charger that supports OCPP.
+If you already push your solar data to ChargeHQ, you can point the same feed at ampee, with no new hardware. A Tesla connects directly. Other EVs need a charger that supports OCPP. Once set up, charging runs automatically, with no dashboard to manage.
 
 Next: [the full ChargeHQ guide](https://api.ampee.io/chargehq-alternative).

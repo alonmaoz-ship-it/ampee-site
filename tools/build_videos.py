@@ -43,7 +43,7 @@ VIDEOS = [
         "date": "2026-12-23", "duration": "PT25S", "length": "0:25",
         "body": [
             "ampee watches your home's live solar production and use, and sets your car's charge rate to the solar you have to spare. It works with a Tesla directly, or with any EV on a charger that supports OCPP.",
-            "About every 30 seconds ampee works out how much solar your home isn't using. When there is more, the car charges faster. When a cloud passes or the house needs power, it slows down, and with no spare solar it pauses.",
+            "About every 30 seconds ampee works out how much solar your home isn't using. When there is more, the car charges faster. When a cloud passes or the house needs power, it slows down, and with no spare solar it pauses. Once set up it does this automatically, with no dashboard to manage.",
             "You don't need a home battery. The live dashboard, charging history and stats are free, and solar charge control has a 30-day free trial that needs no card.",
             "The app screens in the video show example data.",
             'Next: <a href="/videos/ampee-app-tour/">take the 80-second app tour</a>, or <a href="https://api.ampee.io/savings-calculator">estimate your savings</a>.',
@@ -58,7 +58,7 @@ VIDEOS = [
         "alt": "ampee app Live screen showing solar powering the home and the car",
         "date": "2026-12-22", "duration": "PT1M19S", "length": "1:20",
         "body": [
-            "The tour goes through the Live tab, where you see where your power is going, then commands, automations, your charging history and the settings. The screens are the real app with example data.",
+            "The tour goes through the Live tab, where you see where your power is going, then commands, automations, your charging history and the settings. The screens are the real app with example data. You don't need any of the commands for solar charging: once set up it runs automatically, with no dashboard to manage.",
             "The Live dashboard, your charging history and the Stats tab are free. Automatic solar charge control has a 30-day free trial.",
             'Next: <a href="/blog/getting-started-with-ampee/">getting started with ampee</a>, or <a href="https://api.ampee.io/pricing">see the pricing</a>.',
         ],
@@ -73,7 +73,7 @@ VIDEOS = [
         "date": "2026-12-22", "duration": "PT1M48S", "length": "1:49",
         "body": [
             "A real day of solar EV charging at our home, recorded by ampee on 18 July 2026 in 4-minute readings.",
-            "The home battery fills first, then the car takes the spare solar: about 7 kW at midday, turned down when the house needs more. That day, 43 of the 68 kWh of solar went into the car (whole home, estimated from the readings).",
+            "The home battery fills first, then the car takes the spare solar: about 7 kW at midday, turned down when the house needs more. That day, 43 of the 68 kWh of solar went into the car (whole home, estimated from the readings). Once set up, ampee does this automatically, with no dashboard to manage.",
             'Next: <a href="/blog/how-ampee-solar-charge-control-works/">how ampee\'s solar charge control works</a>.',
         ],
     },
@@ -89,7 +89,7 @@ VIDEOS = [
             "ChargeHQ closed on 7 September 2026. This two-minute walkthrough covers what ChargeHQ did, how ampee compares, and the four steps to switch.",
             "The four steps take about 10 minutes:",
             "1. Remove ChargeHQ's old access from your car and energy accounts. For a Tesla, that is its key on the car's Locks screen.<br>2. Install ampee from the App Store or Google Play, and connect your car.<br>3. Reconnect your inverter, or point your existing push feed at ampee.<br>4. Set your target and let the sun take over.",
-            "If you already push your solar data to ChargeHQ, you can point the same feed at ampee, with no new hardware. A Tesla connects directly. Other EVs need a charger that supports OCPP.",
+            "If you already push your solar data to ChargeHQ, you can point the same feed at ampee, with no new hardware. A Tesla connects directly. Other EVs need a charger that supports OCPP. Once set up, charging runs automatically, with no dashboard to manage.",
             'Next: <a href="https://api.ampee.io/chargehq-alternative">the full ChargeHQ guide</a>.',
         ],
     },
