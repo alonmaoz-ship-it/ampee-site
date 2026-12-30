@@ -2,6 +2,8 @@
 
 ampee has an MCP server, so you can connect it to Claude, ChatGPT or any other AI app that supports MCP. Then you can ask how your solar charging is going in plain words, and, if you allow it, have the assistant pause, boost or change charging for you.
 
+You don't need an assistant for charging to happen: once set up, ampee runs your solar charging automatically, with no dashboard to manage.
+
 Last updated December 2026
 
 Source: https://ampee.io/mcp/
