@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "io.ampee/ampee",
   "title": "ampee solar EV charging",
-  "description": "See and control solar EV charging with ampee: live solar, car status, sessions and savings.",
-  "version": "1.0.2",
+  "description": "Solar EV charging that runs by itself with ampee: see live solar and savings, or step in.",
+  "version": "1.0.3",
   "websiteUrl": "https://ampee.io/mcp",
   "icons": [
     {
