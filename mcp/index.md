@@ -4,7 +4,7 @@ ampee has an MCP server, so you can connect it to Claude, ChatGPT or any other A
 
 You don't need an assistant for charging to happen: once set up, ampee runs your solar charging automatically, with no dashboard to manage.
 
-Last updated December 2026
+Last updated January 2027
 
 Source: https://ampee.io/mcp/
 
@@ -18,9 +18,11 @@ Source: https://ampee.io/mcp/
 
 ### Claude (claude.ai, desktop and mobile)
 
-1. Open Customize, then Connectors, and choose Add custom connector.
-2. Paste https://api.ampee.io/mcp as the server URL and choose Add.
+1. On the web or in the desktop app, open Plugins in the sidebar, choose Add, then Add custom connector. If you see Customize instead of Plugins, open it, then Connectors.
+2. Name it ampee, paste https://api.ampee.io/mcp as the server URL, keep the sign-in settings Claude finds, and choose Add.
 3. Choose Connect, sign in with the email address you use for ampee, and choose what to allow.
+
+Once connected, ampee also works in the Claude mobile app when you sign in there with the same account.
 
 ### ChatGPT
 
