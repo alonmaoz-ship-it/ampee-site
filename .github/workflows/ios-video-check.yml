@@ -32,5 +32,5 @@ jobs:
           for mode in default inline watch; do
             echo "=== $mode"
             xcrun simctl launch --console-pty --terminate-running-process "$UDID" test.wv $mode > /tmp/$mode.log 2>&1 &
-            P=$!; sleep 60; shot $mode; grep -vE "SHOT" /tmp/$mode.log | head -40; kill $P 2>/dev/null || true; xcrun simctl terminate "$UDID" test.wv || true
+            P=$!; sleep 45; shot $mode; grep -vE "SHOT" /tmp/$mode.log | head -40; kill $P 2>/dev/null || true; xcrun simctl terminate "$UDID" test.wv || true
           done
