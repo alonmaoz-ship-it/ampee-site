@@ -1,0 +1,11 @@
+<!doctype html><meta name="viewport" content="width=device-width,initial-scale=1"><body style="margin:0;font:12px -apple-system">
+<div id="g" style="display:grid;grid-template-columns:1fr 1fr;gap:4px"></div><script>
+const L='https://ampee.io/videos/';
+const list=[['live-promo',L+'charge-your-ev-with-your-own-sunshine/video.mp4'],['live-tour',L+'ampee-app-tour/video.mp4'],['live-sunny',L+'one-real-day-of-solar-ev-charging/video.mp4'],['live-setup',L+'set-up-ampee-with-a-local-solar-bridge/video.mp4'],['live-chq',L+'move-from-chargehq-to-ampee/video.mp4'],['local-tour-as-is','/videos/ampee-app-tour/video.mp4'],['local-tour-remux','/ioscheck/tour-remux.mp4']];
+const log=m=>fetch('/log?'+encodeURIComponent(m));
+log('UA '+navigator.userAgent);
+for(const [n,src] of list){const d=document.createElement('div'),v=document.createElement('video');v.muted=true;v.playsInline=true;v.setAttribute('playsinline','');v.autoplay=true;v.controls=true;v.preload='auto';v.style.width='100%';
+for(const e of ['loadedmetadata','playing','error','stalled'])v.addEventListener(e,()=>log(n+' '+e+(v.error?' code='+v.error.code+' '+v.error.message:'')));
+v.src=src;d.append(v,n);g.append(d);v.play().catch(e=>log(n+' play() '+e.name));
+setTimeout(()=>log(n+' after35s ready='+v.readyState+' network='+v.networkState+' t='+v.currentTime.toFixed(1)+' w='+v.videoWidth+(v.error?' error='+v.error.code+' '+v.error.message:'')),35000);}
+</script>
