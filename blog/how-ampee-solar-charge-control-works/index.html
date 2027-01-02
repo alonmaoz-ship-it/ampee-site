@@ -63,7 +63,7 @@
  "datePublished": "2026-12-20",
  "dateModified": "2026-12-24",
  "inLanguage": "en",
- "wordCount": 1561,
+ "wordCount": 1574,
  "author": {
   "@id": "https://ampee.io/#org"
  },
@@ -172,7 +172,7 @@
 <p class="byline">By The ampee team · <time datetime="2026-12-20">December 20, 2026</time> · Updated <time datetime="2026-12-24">December 24, 2026</time> · 8 min read</p>
 </header>
 <div class="prose">
-<p>ampee is an iPhone and Android app that sets your electric car's charge current to the solar power your home isn't using. Every 30 seconds it reads your solar production and home use, works out the spare power, turns it into amps and sends that to the car or charger. This page sets out exactly how that works, with the default numbers, so you can check what to expect from your own setup.</p>
+<p>ampee is an iPhone and Android app that sets your electric car's charge current to the solar power your home isn't using. Every 30 seconds it takes the newest reading of your solar production and home use, works out the spare power, turns it into amps and sends that to the car or charger. This page sets out exactly how that works, with the default numbers, so you can check what to expect from your own setup.</p>
 <p>The figures below are ampee's defaults as of December 2026. Several of them, such as the buffer and the maximum current, can be changed per car in the app.</p>
 <h2 id="the-control-loop">The control loop</h2>
 <p>ampee runs one loop per car. Each pass:</p>
@@ -260,15 +260,23 @@
 <td>every 5 to 20 seconds, depending on the inverter</td>
 </tr>
 <tr>
-<td>Sense and Emporia energy monitors</td>
+<td>Sense energy monitor</td>
 <td>every 30-second pass</td>
 </tr>
 <tr>
-<td>Tesla Powerwall</td>
-<td>every 60 seconds while charging with the app open, otherwise every 5 minutes</td>
+<td>Emporia Vue energy monitor</td>
+<td>every minute</td>
 </tr>
 <tr>
-<td>Most inverter cloud services</td>
+<td>Tesla Powerwall</td>
+<td>every 60 seconds while charging, otherwise every 5 minutes</td>
+</tr>
+<tr>
+<td>Fronius and AlphaESS cloud</td>
+<td>every minute while charging</td>
+</tr>
+<tr>
+<td>Most other inverter cloud services</td>
 <td>every 5 minutes</td>
 </tr>
 </tbody>
