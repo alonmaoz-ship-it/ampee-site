@@ -10,7 +10,7 @@ class AppDelegate: UIResponder, UIApplicationDelegate, WKNavigationDelegate {
     window = UIWindow(frame: UIScreen.main.bounds)
     web = WKWebView(frame: window!.bounds, configuration: cfg); web.navigationDelegate = self
     let vc = UIViewController(); vc.view = web; window!.rootViewController = vc; window!.makeKeyAndVisible()
-    web.load(URLRequest(url: URL(string: ProcessInfo.processInfo.arguments.contains("watch") ? "http://127.0.0.1:8000/videos/ampee-app-tour/" : "http://127.0.0.1:8000/index.html#videos")!))
+    web.load(URLRequest(url: URL(string: ProcessInfo.processInfo.arguments.contains("watch") ? "https://ampee.io/videos/set-up-ampee-with-a-local-solar-bridge/?ioscheck=2" : "https://ampee.io/?ioscheck=2#videos")!))
     return true
   }
   func js(_ s: String, _ tag: String) { web.evaluateJavaScript(s) { r, e in NSLog("WV %@ %@", tag, "\(r ?? e?.localizedDescription ?? "")") } }
