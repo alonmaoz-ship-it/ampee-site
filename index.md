@@ -2,7 +2,7 @@
 
 The solar EV charging app.
 
-ampee matches your EV's charge rate to excess home solar in real time, so the sun you’d have sold cheaply turns into miles. It is a phone app for iPhone and Android, built for EV and rooftop solar homes.
+ampee matches your EV's charge rate to your spare home solar, so the sun you’d have sold cheaply turns into miles. It is a phone app for iPhone and Android, built for EV and rooftop solar homes.
 
 Source: https://ampee.io/ (page text last updated 2026-12-29)
 
@@ -37,7 +37,7 @@ With a Tesla, Fleet Telemetry lets ampee respond to charging changes as events. 
 
 Link your EV and your solar data: Tesla Powerwall / Gateway, Enphase and SolarEdge (local bridge), Fronius, Solis, GoodWe, SolaX, Sigenergy, AlphaESS, Growatt and Sungrow (Australia), Sense and Emporia Vue monitors, or Shelly and Home Assistant through ampee’s Push API.
 
-### Monitor excess in real time
+### Watch your spare solar
 
 ampee watches production, home usage, and charging state so it knows when solar would otherwise leave the house.
 
@@ -55,6 +55,22 @@ ampee is designed around existing solar households, not only the small slice tha
 - **Automations and alerts:** set charging windows, such as an overnight top-up or no charging at peak prices, and get an evening heads-up when tomorrow looks cloudy.
 - **Savings stats:** free in the app’s Stats tab: see solar kWh captured, export value avoided, and how much charging shifted into your roof's output.
 - **Push notifications:** know when solar charging starts, pauses, catches a cloud bank, or finishes before departure.
+
+## How fresh is your solar reading?
+
+ampee recalculates your charge rate about every 30 seconds, using the newest reading it has. How new that reading is depends on where it comes from.
+
+| Your solar source | ampee gets a new reading |
+| --- | --- |
+| Local bridge on your home network (Enphase, SolarEdge, Sungrow, SolaX, Sigenergy) | every 5 to 20 seconds |
+| Sense monitor | about every 30 seconds |
+| Emporia Vue monitor | about every minute |
+| Tesla Powerwall | about every minute while your car charges |
+| Fronius or AlphaESS cloud | checked about every minute while your car charges |
+| GoodWe, Solis, Growatt, Sungrow, SolaX, Sigenergy, FranklinWH or Solarman cloud | about every 5 minutes |
+| Push API (Home Assistant, Shelly or your own script) | as often as you send one |
+
+A maker’s cloud may itself update less often than ampee reads it. Checked January 2027.
 
 ## What ampee users say
 

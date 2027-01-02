@@ -6,7 +6,7 @@ updated: 2026-12-24
 tags: How it works, Solar surplus charging
 ---
 
-ampee is an iPhone and Android app that sets your electric car's charge current to the solar power your home isn't using. Every 30 seconds it reads your solar production and home use, works out the spare power, turns it into amps and sends that to the car or charger. This page sets out exactly how that works, with the default numbers, so you can check what to expect from your own setup.
+ampee is an iPhone and Android app that sets your electric car's charge current to the solar power your home isn't using. Every 30 seconds it takes the newest reading of your solar production and home use, works out the spare power, turns it into amps and sends that to the car or charger. This page sets out exactly how that works, with the default numbers, so you can check what to expect from your own setup.
 
 The figures below are ampee's defaults as of December 2026. Several of them, such as the buffer and the maximum current, can be changed per car in the app.
 
@@ -90,9 +90,11 @@ How closely ampee can follow your solar depends on how fresh the readings are:
 | Source | How often ampee gets a new reading |
 |---|---|
 | ampee local bridge (a small program on your home network) | every 5 to 20 seconds, depending on the inverter |
-| Sense and Emporia energy monitors | every 30-second pass |
-| Tesla Powerwall | every 60 seconds while charging with the app open, otherwise every 5 minutes |
-| Most inverter cloud services | every 5 minutes |
+| Sense energy monitor | every 30-second pass |
+| Emporia Vue energy monitor | every minute |
+| Tesla Powerwall | every 60 seconds while charging, otherwise every 5 minutes |
+| Fronius and AlphaESS cloud | every minute while charging |
+| Most other inverter cloud services | every 5 minutes |
 
 Readings more than 2 minutes old are treated as stale. A stale cloud reading can only lower the current, never raise it, and if a solar source goes silent for about 90 seconds, ampee holds the car rather than guess.
 
