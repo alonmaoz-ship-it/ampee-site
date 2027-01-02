@@ -2,7 +2,7 @@
 
 ChargeHQ closed on 7 September 2026. How ChargeHQ worked, how ampee compares, and the four steps to move your solar EV charging to ampee, including repointing a ChargeHQ push feed.
 
-Watch: https://ampee.io/videos/move-from-chargehq-to-ampee/ (2:05, also on [YouTube](https://www.youtube.com/watch?v=TNptpesy1L8))
+Watch: https://ampee.io/videos/move-from-chargehq-to-ampee/ (2:07)
 
 ChargeHQ closed on 7 September 2026. This two-minute walkthrough covers what ChargeHQ did, how ampee compares, and the four steps to switch.
 

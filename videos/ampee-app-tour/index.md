@@ -2,7 +2,7 @@
 
 A quick tour of the ampee app with real app screens and example data: the Live tab, commands, automations, charging history and settings.
 
-Watch: https://ampee.io/videos/ampee-app-tour/ (1:20, also on [YouTube](https://www.youtube.com/watch?v=VminMyLKcCU))
+Watch: https://ampee.io/videos/ampee-app-tour/ (1:20)
 
 The tour goes through the Live tab, where you see where your power is going, then commands, automations, your charging history and the settings. The screens are the real app with example data. You don't need any of the commands for solar charging: once set up it runs automatically, with no dashboard to manage.
 

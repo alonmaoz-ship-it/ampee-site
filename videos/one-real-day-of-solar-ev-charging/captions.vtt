@@ -1,0 +1,61 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:05.746
+This is one sunny day on our roof. Watch the car's charge rate follow the sun.
+
+2
+00:00:05.766 --> 00:00:16.614
+A real day of solar charging at our home, recorded by ampee on 18 July 2026. Each point is a 4-minute reading.
+
+3
+00:00:16.634 --> 00:00:25.413
+Morning. The panels ramp up, and the home battery takes the spare solar first. That's battery priority, a setting in ampee.
+
+4
+00:00:25.433 --> 00:00:31.347
+A cloud cut solar by half for a few minutes. The battery simply took less.
+
+5
+00:00:31.367 --> 00:00:36.880
+Once the battery passed its priority level, ampee started the car on the extra solar.
+
+6
+00:00:36.900 --> 00:00:43.214
+ampee kept the car slow while the battery finished filling, so neither one pulled from the grid.
+
+7
+00:00:43.234 --> 00:00:50.380
+Battery full. Now the spare solar goes to the car: about 7 kW, or 30 amps.
+
+8
+00:00:50.400 --> 00:00:58.480
+Through the middle of the day, the car takes what the house doesn't use, and very little goes back to the grid.
+
+9
+00:00:58.500 --> 00:01:03.014
+When the house used more, ampee turned the car down to match.
+
+10
+00:01:03.034 --> 00:01:09.547
+Big house loads come and go between 4-minute readings, so the grid number jumps both ways here.
+
+11
+00:01:09.567 --> 00:01:13.780
+As the sun drops, the charge rate falls with it.
+
+12
+00:01:13.800 --> 00:01:22.813
+In the evening a big load came on and the home battery started covering it. ampee stopped the car, so the battery didn't charge the car.
+
+13
+00:01:22.833 --> 00:01:28.680
+When the solar covered the house again, the car picked up the last of the surplus.
+
+14
+00:01:28.700 --> 00:01:35.413
+Then the sun ran out, and charging stopped on its own.
+
+15
+00:01:35.433 --> 00:01:50.914
+These are our home's numbers on one day. Yours depend on your system, your rates and when the car is home.

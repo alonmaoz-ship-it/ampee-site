@@ -19,7 +19,7 @@ A 25-second intro, a quick tour of the app, and one real sunny day. A real day o
 
 - [ampee in 25 seconds](https://ampee.io/videos/charge-your-ev-with-your-own-sunshine/) (0:25)
 - [A quick tour of the ampee app](https://ampee.io/videos/ampee-app-tour/) (1:20)
-- [Charging an EV on surplus solar: one real day](https://ampee.io/videos/one-real-day-of-solar-ev-charging/) (1:49)
+- [Charging an EV on surplus solar: one real day](https://ampee.io/videos/one-real-day-of-solar-ev-charging/) (1:51)
 
 ## Your solar is worth more in your EV than on the grid
 

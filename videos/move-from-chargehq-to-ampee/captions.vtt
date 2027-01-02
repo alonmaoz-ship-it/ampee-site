@@ -1,0 +1,69 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.380
+ChargeHQ switched off in September.
+
+2
+00:00:03.400 --> 00:00:10.450
+If your car's been charging from the grid since then, here's how to get it back on solar, often without rebuilding your setup.
+
+3
+00:00:10.470 --> 00:00:21.710
+Amber bought ChargeHQ in January 2025. On 6 July 2026 it announced the app would close, and it switched off on 7 September.
+
+4
+00:00:21.730 --> 00:00:28.880
+Amber says some of ChargeHQ's smart charging features are now part of Amber for EVs, for Amber customers.
+
+5
+00:00:28.900 --> 00:00:32.010
+ChargeHQ did a lot well.
+
+6
+00:00:32.030 --> 00:00:40.210
+It ran in the cloud, controlled Teslas through the car and other EVs through OCPP chargers, read many inverters,
+
+7
+00:00:40.230 --> 00:00:46.110
+and let you choose Solar Only or Solar plus Grid, with a home battery priority level.
+
+8
+00:00:46.130 --> 00:00:57.477
+ampee covers the same core idea: charge from spare solar. Here's how the main pieces line up.
+
+9
+00:00:57.497 --> 00:01:07.350
+Step one. Remove ChargeHQ's old access, so nothing stale stays connected. On a Tesla, its key is on the car's Locks screen.
+
+10
+00:01:07.370 --> 00:01:18.910
+Step two. Install ampee and connect your car. A Tesla needs no charger setup. An OCPP charger gets ampee's server URL and charger ID.
+
+11
+00:01:18.930 --> 00:01:23.410
+Step three is the one people dread, and it's short.
+
+12
+00:01:23.430 --> 00:01:33.350
+If you pushed solar data into ChargeHQ yourself, from Home Assistant, a Shelly or a script, change the URL to ampee's and swap in your ampee key.
+
+13
+00:01:33.370 --> 00:01:37.010
+The data format is the same, so nothing else changes.
+
+14
+00:01:37.030 --> 00:01:41.210
+When it says Receiving data, ampee can see your solar.
+
+15
+00:01:41.230 --> 00:01:48.250
+No push feed? Connect your inverter instead, or use the local bridge for Fronius or Enphase.
+
+16
+00:01:48.270 --> 00:01:56.813
+Step four. Set your target, your battery priority, and connect Amber if you're on it, so ampee can see live prices.
+
+17
+00:01:56.833 --> 00:02:06.947
+Then let the sun take over. Your live dashboard is free, and solar charge control has a 30-day free trial.

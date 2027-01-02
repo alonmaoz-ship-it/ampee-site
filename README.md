@@ -33,6 +33,7 @@ Google only indexes a video that is the main content of its own page, so every v
 written by `python3 tools/build_videos.py` from the list at the top of that file. Keep `VideoObject` data and players
 off every other page: the homepage tiles link to the watch pages (and play in place on a click). The homepage's moving
 background is an animated picture (`assets/*.avif`, with a `.jpg` still), not a `<video>`, for the same reason.
+The video files are served by this site, in `videos/<slug>/video.mp4` with `captions.vtt` beside it.
 
 ## MCP server card
 `.well-known/mcp/server-card.json` tells AI clients where ampee's MCP server is. It carries the same values as
