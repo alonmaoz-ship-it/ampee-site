@@ -134,6 +134,8 @@ ORG = {
     "sameAs": SAME_AS,
 }
 
+VERR = '<script>{const v=document.querySelector(".player video"),p=document.querySelector(".verr"),f=()=>{p.querySelector("span").textContent=v.error?v.error.code:4;p.hidden=false};v.addEventListener("error",f);v.querySelector("source").addEventListener("error",f);if(v.networkState===3)f()}</script>'
+
 STYLE = """<style>
 .watch { max-width: 960px; margin: 0 auto; padding: 24px 0; }
 .watch h1 { font-size: clamp(28px, 4vw, 40px); line-height: 1.12; letter-spacing: -0.03em; font-weight: 800; margin: 24px 0 8px; }
@@ -246,7 +248,9 @@ def watch_page(v: dict) -> str:
     body = "\n".join(f"<p>{p}</p>" for p in v["body"])
     others = "\n".join(card(o) for o in VIDEOS if o is not v)
     main = f"""<article class="watch">
-<div class="player"><video controls playsinline preload="metadata" poster="{v['poster']}" title="{esc(v['title'])}"><source src="video.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="captions.vtt"></video></div>
+<div class="player"><video controls playsinline preload="metadata" poster="{v['poster']}" title="{esc(v['title'])}"><source src="video.mp4?v=2" type="video/mp4"><track kind="captions" srclang="en" label="English" src="captions.vtt"></video></div>
+<p class="byline verr" hidden>This video didn&rsquo;t load (code <span></span>). <a href="video.mp4?v=2">Open the video file</a></p>
+{VERR}
 <h1>{esc(v['title'])}</h1>
 <p class="byline"><a href="/videos/">ampee videos</a> &middot; {v['length']}</p>
 <div class="prose">
