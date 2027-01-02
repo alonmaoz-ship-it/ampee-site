@@ -208,3 +208,6 @@ section.dark :focus-visible{outline-color:var(--lime)}
 .world .feats{border-top-color:var(--line)}.world .feats p{color:var(--mut)}.world .feats a{color:var(--green)}
 .world details{margin-top:36px;padding:20px 24px}.world summary{cursor:pointer;font-weight:700}.world details p{margin-top:12px;color:var(--mut)}
 @media(min-width:760px){.world .feats{grid-template-columns:repeat(3,1fr)}}
+.chapter .say .away{font-size:14px;margin-top:10px}
+.pin .chapter.on .away button{pointer-events:auto}
+.away button{font:inherit;font-weight:600;color:inherit;background:none;border:0;padding:6px 0;text-decoration:underline;cursor:pointer}
