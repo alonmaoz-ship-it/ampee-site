@@ -10,7 +10,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26, macos-27]
+        os: [macos-26]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
@@ -31,5 +31,5 @@ jobs:
           for mode in default inline; do
             echo "=== $mode"
             xcrun simctl launch --console-pty --terminate-running-process "$UDID" test.wv $mode > /tmp/$mode.log 2>&1 &
-            P=$!; sleep 50; shot $mode; grep -o "WV .*" /tmp/$mode.log; kill $P 2>/dev/null || true; xcrun simctl terminate "$UDID" test.wv || true
+            P=$!; sleep 60; shot $mode; grep -vE "SHOT" /tmp/$mode.log | head -40; kill $P 2>/dev/null || true; xcrun simctl terminate "$UDID" test.wv || true
           done
