@@ -1,0 +1,49 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:09.403
+Your Fronius inverter already knows how much solar you're making. Here's how to let your EV charge on it, with one command on a spare computer.
+
+2
+00:00:09.733 --> 00:00:16.203
+ampee is a solar-aware charging app for iPhone and Android. Install it and sign in.
+
+3
+00:00:16.533 --> 00:00:26.036
+First, your solar. Fronius can connect through Solar.web, or with a local bridge that reads the inverter on your home network, with no cloud key.
+
+4
+00:00:26.366 --> 00:00:30.670
+Open Bring your own meter and pick Fronius inverter.
+
+5
+00:00:30.000 --> 00:00:40.636
+Pick the device that will run the bridge. On a Raspberry Pi, ampee gives you a short command you can type on the Pi itself.
+
+6
+00:00:40.966 --> 00:00:53.603
+Run it on the Pi. It finds the inverter, installs the bridge and starts it, and it starts again by itself after a reboot. First turn on Solar API in the inverter's own settings.
+
+7
+00:00:53.933 --> 00:01:03.403
+Back in the app, the status turns to Receiving data. That's your live solar arriving, and ampee can start charging the car on the spare.
+
+8
+00:01:03.733 --> 00:01:13.903
+Now the car. A Tesla needs no smart charger, because ampee controls it through the car. Any other EV needs an OCPP charger.
+
+9
+00:01:14.233 --> 00:01:21.037
+Before you go to Tesla, ampee shows what each permission is for, and what it never touches.
+
+10
+00:01:21.367 --> 00:01:25.970
+Tap Sign in with Tesla, and log in on Tesla's own page.
+
+11
+00:01:26.300 --> 00:01:35.837
+Sync your cars, then add ampee's virtual key in the Tesla app. That key is what lets ampee start, stop and set the charge rate.
+
+12
+00:01:36.167 --> 00:01:43.933
+That's the whole setup. Watch a real day of solar charging on our channel next.

@@ -2,7 +2,7 @@
 
 A 25-second intro to ampee, the solar EV charging app: your car charges on spare solar with a Tesla or any OCPP charger, with no schedules to babysit.
 
-Watch: https://ampee.io/videos/charge-your-ev-with-your-own-sunshine/ (0:25, also on [YouTube](https://www.youtube.com/watch?v=6DabbSZVnqg))
+Watch: https://ampee.io/videos/charge-your-ev-with-your-own-sunshine/ (0:25)
 
 ampee watches your home's live solar production and use, and sets your car's charge rate to the solar you have to spare. It works with a Tesla directly, or with any EV on a charger that supports OCPP.
 

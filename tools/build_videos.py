@@ -24,23 +24,23 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "videos"
 SITE = "https://ampee.io"
 LIST_TITLE = "ampee videos"
-LIST_DESC = "Short videos on charging an electric car from your own rooftop solar with ampee: an intro, an app tour, one real sunny day, and moving over from ChargeHQ."
-UPDATED = "2026-12-27"
+LIST_DESC = "Short videos on charging an electric car from your own rooftop solar with ampee: an intro, an app tour, one real sunny day, setting up a local solar bridge, and moving over from ChargeHQ."
+UPDATED = "2027-01-01"
 LIST_BODY = [
     "ampee is an iPhone and Android app that matches your car's charge rate to the solar your home isn't using. It works with a Tesla directly, or with any EV on a charger that supports OCPP, and it doesn't need a home battery.",
     'New to ampee? Read <a href="/blog/getting-started-with-ampee/">getting started</a>, browse the <a href="https://api.ampee.io/help">help articles</a>, or <a href="https://api.ampee.io/integrations">check that your solar, car and charger are supported</a>.',
 ]
 
-# date = the day it went up on YouTube (Pacific time). body = paragraphs of HTML.
+# date = the day this version of the video went up (Pacific time). body = paragraphs of HTML.
+# Each video is served from its own folder: videos/<slug>/video.mp4 and captions.vtt.
 VIDEOS = [
     {
         "slug": "charge-your-ev-with-your-own-sunshine",
-        "yt": "6DabbSZVnqg",
         "title": "ampee: charge your EV with your own sunshine",
         "description": "A 25-second intro to ampee, the solar EV charging app: your car charges on spare solar with a Tesla or any OCPP charger, with no schedules to babysit.",
         "poster": "/images/video-promo-poster.jpg", "size": (1280, 720),
-        "alt": "Home with rooftop solar panels and an electric car charging in the open garage",
-        "date": "2026-12-23", "duration": "PT25S", "length": "0:25",
+        "alt": "The ampee app beside the words Your car follows the sun",
+        "date": "2027-01-01", "duration": "PT25S", "length": "0:25",
         "body": [
             "ampee watches your home's live solar production and use, and sets your car's charge rate to the solar you have to spare. It works with a Tesla directly, or with any EV on a charger that supports OCPP.",
             "About every 30 seconds ampee works out how much solar your home isn't using. When there is more, the car charges faster. When a cloud passes or the house needs power, it slows down, and with no spare solar it pauses. Once set up it does this automatically, with no dashboard to manage.",
@@ -51,12 +51,11 @@ VIDEOS = [
     },
     {
         "slug": "ampee-app-tour",
-        "yt": "VminMyLKcCU",
         "title": "ampee app tour: Live, Automations, Stats and Settings in 80 seconds",
         "description": "A quick tour of the ampee app with real app screens and example data: the Live tab, commands, automations, charging history and settings.",
         "poster": "/images/video-app-tour-poster.jpg", "size": (1280, 720),
-        "alt": "ampee app Live screen showing solar powering the home and the car",
-        "date": "2026-12-22", "duration": "PT1M19S", "length": "1:20",
+        "alt": "A house with rooftop solar and an electric car, titled A quick tour of the ampee app",
+        "date": "2027-01-01", "duration": "PT1M20S", "length": "1:20",
         "body": [
             "The tour goes through the Live tab, where you see where your power is going, then commands, automations, your charging history and the settings. The screens are the real app with example data. You don't need any of the commands for solar charging: once set up it runs automatically, with no dashboard to manage.",
             "The Live dashboard, your charging history and the Stats tab are free. Automatic solar charge control has a 30-day free trial.",
@@ -65,12 +64,11 @@ VIDEOS = [
     },
     {
         "slug": "one-real-day-of-solar-ev-charging",
-        "yt": "byaTCnWU_AQ",
         "title": "Charging an EV on surplus solar: one real day, minute by minute",
         "description": "One real day of solar EV charging at an ampee home, recorded in 4-minute readings: the home battery fills first, then ampee sets the car's charge rate to the spare solar.",
         "poster": "/images/video-sunny-day-poster.jpg", "size": (1280, 720),
-        "alt": "Chart of one sunny day: solar output, home battery and car charging power",
-        "date": "2026-12-22", "duration": "PT1M48S", "length": "1:49",
+        "alt": "A house with rooftop solar and an electric car, titled One sunny day, charging on solar",
+        "date": "2027-01-01", "duration": "PT1M51S", "length": "1:51",
         "body": [
             "A real day of solar EV charging at our home, recorded by ampee on 18 July 2026 in 4-minute readings.",
             "The home battery fills first, then the car takes the spare solar: about 7 kW at midday, turned down when the house needs more. That day, 43 of the 68 kWh of solar went into the car (whole home, estimated from the readings). Once set up, ampee does this automatically, with no dashboard to manage.",
@@ -78,13 +76,26 @@ VIDEOS = [
         ],
     },
     {
+        "slug": "set-up-ampee-with-a-local-solar-bridge",
+        "title": "Set up ampee with a local solar bridge: Fronius, Raspberry Pi and Tesla",
+        "description": "Connect a Fronius inverter to ampee with one command on a Raspberry Pi or spare computer, then add your car and ampee's virtual key.",
+        "poster": "/images/video-setup-poster.jpg", "size": (960, 540),
+        "alt": "A house with rooftop solar and an electric car, titled Set up ampee with a local solar bridge",
+        "date": "2027-01-01", "duration": "PT1M44S", "length": "1:44",
+        "body": [
+            "A local bridge reads your inverter on your home network, with no cloud key. This walkthrough sets one up for a Fronius inverter, then connects a Tesla.",
+            "Turn on Solar API in the inverter's own settings first. In ampee, open Bring your own meter, pick Fronius inverter, and run the command it gives you on a Raspberry Pi or another computer that stays on.",
+            "The app screens show example data, and the address and code in the terminal are placeholders. Enphase, SolarEdge, Sungrow and other systems are also supported. SolarEdge uses a local bridge that ampee support sets up with you.",
+            'Next: <a href="https://api.ampee.io/integrations">check that your solar, car and charger are supported</a>.',
+        ],
+    },
+    {
         "slug": "move-from-chargehq-to-ampee",
-        "yt": "TNptpesy1L8",
         "title": "ChargeHQ closed: how to move your solar EV charging to ampee",
         "description": "ChargeHQ closed on 7 September 2026. How ChargeHQ worked, how ampee compares, and the four steps to move your solar EV charging to ampee, including repointing a ChargeHQ push feed.",
         "poster": "/images/video-chargehq-poster.jpg", "size": (960, 540),
-        "alt": "ampee mascot beside a guide to solar EV charging after ChargeHQ closed",
-        "date": "2026-12-22", "duration": "PT2M5S", "length": "2:05",
+        "alt": "A house with rooftop solar and an electric car, titled ChargeHQ closed",
+        "date": "2027-01-01", "duration": "PT2M7S", "length": "2:07",
         "body": [
             "ChargeHQ closed on 7 September 2026. This two-minute walkthrough covers what ChargeHQ did, how ampee compares, and the four steps to switch.",
             "The four steps take about 10 minutes:",
@@ -130,7 +141,7 @@ STYLE = """<style>
 .watch .prose { max-width: 720px; }
 .watch .prose p + p { margin-top: 1em; }
 .player { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; border: 1px solid var(--border); }
-.player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .vcard { padding: 0; overflow: hidden; }
 .vcard img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .vcard .vtext { padding: 16px 20px 20px; }
@@ -226,18 +237,18 @@ def watch_page(v: dict) -> str:
         "@type": "VideoObject", "@id": f"{url(v)}#video", "name": v["title"], "description": v["description"],
         "thumbnailUrl": [f"{SITE}{v['poster']}"], "uploadDate": f"{v['date']}T00:00:00-08:00",
         "datePublished": v["date"], "dateModified": max(UPDATED, v["date"]),
-        "duration": v["duration"], "embedUrl": f"https://www.youtube-nocookie.com/embed/{v['yt']}",
+        "duration": v["duration"], "contentUrl": f"{url(v)}video.mp4",
         "url": url(v), "mainEntityOfPage": url(v), "inLanguage": "en", "isFamilyFriendly": True,
-        "sameAs": f"https://www.youtube.com/watch?v={v['yt']}", "publisher": {"@id": f"{SITE}/#org"},
+        "publisher": {"@id": f"{SITE}/#org"},
     }
     head = "\n".join([ld(ORG), ld(video),
                       ld(crumbs(("ampee", f"{SITE}/"), ("Videos", f"{SITE}/videos/"), (v["title"], url(v))))])
     body = "\n".join(f"<p>{p}</p>" for p in v["body"])
     others = "\n".join(card(o) for o in VIDEOS if o is not v)
     main = f"""<article class="watch">
-<div class="player"><iframe src="https://www.youtube-nocookie.com/embed/{v['yt']}?rel=0" title="{esc(v['title'])}" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>
+<div class="player"><video controls playsinline preload="metadata" poster="{v['poster']}" title="{esc(v['title'])}"><source src="video.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="captions.vtt"></video></div>
 <h1>{esc(v['title'])}</h1>
-<p class="byline"><a href="/videos/">ampee videos</a> &middot; {v['length']} &middot; <a href="https://www.youtube.com/watch?v={v['yt']}">Watch on YouTube</a></p>
+<p class="byline"><a href="/videos/">ampee videos</a> &middot; {v['length']}</p>
 <div class="prose">
 {body}
 </div>
@@ -265,8 +276,7 @@ def main() -> None:
     for v in VIDEOS:
         write(OUT / v["slug"] / "index.html", watch_page(v))
         write(OUT / v["slug"] / "index.md",
-              f"# {v['title']}\n\n{v['description']}\n\nWatch: {url(v)} ({v['length']}, also on "
-              f"[YouTube](https://www.youtube.com/watch?v={v['yt']}))\n\n"
+              f"# {v['title']}\n\n{v['description']}\n\nWatch: {url(v)} ({v['length']})\n\n"
               + "\n\n".join(to_md(p) for p in v["body"]) + "\n")
 
     collection = {

@@ -2,7 +2,7 @@
 
 One real day of solar EV charging at an ampee home, recorded in 4-minute readings: the home battery fills first, then ampee sets the car's charge rate to the spare solar.
 
-Watch: https://ampee.io/videos/one-real-day-of-solar-ev-charging/ (1:49, also on [YouTube](https://www.youtube.com/watch?v=byaTCnWU_AQ))
+Watch: https://ampee.io/videos/one-real-day-of-solar-ev-charging/ (1:51)
 
 A real day of solar EV charging at our home, recorded by ampee on 18 July 2026 in 4-minute readings.
 
