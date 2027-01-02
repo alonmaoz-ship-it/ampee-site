@@ -1,0 +1,20 @@
+name: Country check
+
+# A California visitor must see US dollars, and a country picked by hand must not outlast the visit.
+on:
+  pull_request:
+    paths: ["index.html", "story/**", "tools/country_check.js", ".github/workflows/country-check.yml"]
+  push:
+    branches: [main]
+    paths: ["index.html", "story/**", "tools/country_check.js", ".github/workflows/country-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: node tools/country_check.js

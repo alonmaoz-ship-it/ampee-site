@@ -16,6 +16,7 @@ on:
       - Blog build check
       - IndexNow ping
       - Home page check
+      - Country check
 
 permissions:
   actions: read
