@@ -134,7 +134,7 @@ ORG = {
     "sameAs": SAME_AS,
 }
 
-VERR = '<script>{const v=document.querySelector(".player video"),p=document.querySelector(".verr"),f=()=>{p.querySelector("span").textContent=v.error?v.error.code:4;p.hidden=false};v.addEventListener("error",f);v.querySelector("source").addEventListener("error",f);if(v.networkState===3)f()}</script>'
+VERR = '<script>{const b=document.querySelector(".player"),v=b.querySelector("video"),f=()=>{if(!b.contains(v))return;const a=document.createElement("a"),i=document.createElement("img"),s=document.createElement("span");a.href="video.mp4?v=2";a.setAttribute("aria-label","Play the video");i.src=v.poster;i.alt="";a.append(i,s);b.replaceChildren(a)};v.addEventListener("error",f);v.querySelector("source").addEventListener("error",f);if(v.networkState===3)f()}</script>'
 
 STYLE = """<style>
 .watch { max-width: 960px; margin: 0 auto; padding: 24px 0; }
@@ -144,6 +144,10 @@ STYLE = """<style>
 .watch .prose p + p { margin-top: 1em; }
 .player { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 18px; overflow: hidden; background: #000; border: 1px solid var(--border); }
 .player video { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.player a { position: absolute; inset: 0; display: block; }
+.player a img { width: 100%; height: 100%; object-fit: cover; }
+.player a span { position: absolute; left: 50%; top: 50%; width: 74px; height: 74px; margin: -37px; border-radius: 50%; background: #ffc52e; }
+.player a span::after { content: ""; position: absolute; left: 29px; top: 23px; border: solid transparent; border-width: 14px 0 14px 23px; border-left-color: #0d1f17; }
 .vcard { padding: 0; overflow: hidden; }
 .vcard img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; }
 .vcard .vtext { padding: 16px 20px 20px; }
@@ -249,7 +253,6 @@ def watch_page(v: dict) -> str:
     others = "\n".join(card(o) for o in VIDEOS if o is not v)
     main = f"""<article class="watch">
 <div class="player"><video controls playsinline preload="metadata" poster="{v['poster']}" title="{esc(v['title'])}"><source src="video.mp4?v=2" type="video/mp4"><track kind="captions" srclang="en" label="English" src="captions.vtt"></video></div>
-<p class="byline verr" hidden>This video didn&rsquo;t load (code <span></span>). <a href="video.mp4?v=2">Open the video file</a></p>
 {VERR}
 <h1>{esc(v['title'])}</h1>
 <p class="byline"><a href="/videos/">ampee videos</a> &middot; {v['length']}</p>
