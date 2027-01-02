@@ -1,5 +1,5 @@
 name: iPhone video check (test branch only)
-# Test branch only (claude/ios-video-check, never merge). Reads the live site and plays its videos in an iOS simulator.
+# Test branch only (claude/ios-video-check, never merge). Plays the live site's videos in an in-app browser on the iOS simulator.
 on:
   push:
     branches: ['claude/ios-video-check']
@@ -7,28 +7,29 @@ permissions:
   contents: read
 jobs:
   ios:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-27]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - name: What the live site serves
+      - name: Simulators on this machine
+        run: xcrun simctl list runtimes; ls -d /Applications/Xcode*.app
+      - name: In-app browser on the live home page
         run: |
-          for p in charge-your-ev-with-your-own-sunshine ampee-app-tour one-real-day-of-solar-ev-charging set-up-ampee-with-a-local-solar-bridge move-from-chargehq-to-ampee; do
-            U="https://ampee.io/videos/$p/video.mp4"; echo "== $p"
-            curl -sS -D - -o /tmp/v.mp4 "$U" | grep -iE '^(HTTP|content-type|content-length|content-encoding|accept-ranges|server|x-cache)' | tr -d '\r'
-            echo "same as repo: $(cmp -s /tmp/v.mp4 videos/$p/video.mp4 && echo yes || echo NO)"
-            curl -sS -D - -o /dev/null -r 0-1 -A 'AppleCoreMedia/1.0.0.22 (iPhone; U; CPU OS 18_0 like Mac OS X)' -H 'Accept-Encoding: identity' "$U" | grep -iE '^(HTTP|content-range|content-length|content-type)' | tr -d '\r'
-            curl -sS -D - -o /dev/null -r 100000-100099 "$U" | grep -iE '^(HTTP|content-range)' | tr -d '\r'
-          done
-      - name: Play them in iPhone Safari (simulator)
-        run: |
-          python3 ioscheck/server.py > /tmp/server.log 2>&1 &
           RT=$(xcrun simctl list runtimes -j | jq -r '[.runtimes[] | select(.isAvailable and (.name|startswith("iOS")))] | sort_by(.version) | last.identifier')
           TY=$(xcrun simctl list devicetypes -j | jq -r '[.devicetypes[] | select(.name|test("^iPhone 1[678]( Pro)?$"))] | sort_by(.name) | last.identifier')
           echo "$RT $TY"
           UDID=$(xcrun simctl create check "$TY" "$RT"); xcrun simctl boot "$UDID"; xcrun simctl bootstatus "$UDID" -b
+          mkdir -p /tmp/WV.app
+          xcrun -sdk iphonesimulator swiftc -target arm64-apple-ios17.0-simulator ioscheck/main.swift -o /tmp/WV.app/WV
+          printf '%s' '<?xml version="1.0" encoding="UTF-8"?><plist version="1.0"><dict><key>CFBundleIdentifier</key><string>test.wv</string><key>CFBundleExecutable</key><string>WV</string><key>CFBundleName</key><string>WV</string><key>CFBundlePackageType</key><string>APPL</string><key>UILaunchScreen</key><dict/></dict></plist>' > /tmp/WV.app/Info.plist
+          codesign -f -s - /tmp/WV.app; xcrun simctl install "$UDID" /tmp/WV.app
           shot() { xcrun simctl io "$UDID" screenshot /tmp/s.png >/dev/null 2>&1; sips -Z 1200 -s format jpeg -s formatOptions 70 /tmp/s.png --out /tmp/s.jpg >/dev/null; base64 -i /tmp/s.jpg | tr -d '\n' | fold -w 3000 | sed "s/^/SHOT $1 /"; echo; }
-          xcrun simctl openurl "$UDID" "http://127.0.0.1:8000/ioscheck/t.html"; sleep 60
-          shot page; cat /tmp/server.log
-          xcrun simctl openurl "$UDID" "https://ampee.io/videos/ampee-app-tour/video.mp4"; sleep 30; shot direct
-          xcrun simctl openurl "$UDID" "https://ampee.io/videos/ampee-app-tour/"; sleep 20; shot watch
+          for mode in default inline; do
+            echo "=== $mode"
+            xcrun simctl launch --console-pty --terminate-running-process "$UDID" test.wv $mode > /tmp/$mode.log 2>&1 &
+            P=$!; sleep 50; shot $mode; grep -o "WV .*" /tmp/$mode.log; kill $P 2>/dev/null || true; xcrun simctl terminate "$UDID" test.wv || true
+          done
